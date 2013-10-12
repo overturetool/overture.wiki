@@ -13,7 +13,7 @@ More specifically, the board has the following responsibilities
 * Answer questions on the code, whether from direct knowledge or by pointing to the right person
 * Approve code from remote collaborators
 * Provide feedback on major decisions
-* Maintain a code tasks list
+* Maintain a [code tasks list](wiki/Code-Tasks)
 * Assist on major code projects (ex: migration to GitHub)
 
 
