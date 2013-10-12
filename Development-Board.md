@@ -1,1 +1,43 @@
-Hi!
+The Overture development board is...
+
+Members
+-------
+Augusto Ribeiro, Nick Battle, Kenneth Lausdahl, Luis Diogo Couto, Joey Coleman
+
+Responsibilities
+----------------
+The Overture development board is the principal code advocate in the Overture project. 
+
+More specifically, the board has the following responsibilities
+
+* Answer questions on the code, whether from direct knowledge or by pointing to the right person
+* Approve code from remote collaborators
+* Provide feedback on major decisions
+* Maintain a code tasks list
+* Assist on major code projects (ex: migration to GitHub)
+
+
+Ongoing Issues:
+====================
+
+Code Licenses
+-------------
+
+It has been decided that we will use the following licensing setup:
+
+1. All code is GPL
+2. All contributions in the main Overture code repository must be GPL or they will be rejected
+3. All files must have a "(C) <year>, <somebody>"* assertion of ownership in the header comment
+4. All files point to a top level copy of the GPL and a LICENSES file.
+
+Current Status:
+We are compiling the lists of files that need a) sole Fujitsu copyright, b) sole Overture copyright and c) both notices.
+
+
+Moving to GitHub
+----------------
+The board is formulating an "on the record" position regarding this.
+
+Module List
+-----------
+We have finished compiling the list of modules and reps and are currently designing the summary template.
