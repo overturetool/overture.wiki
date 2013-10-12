@@ -1,3 +1,4 @@
+
 New VDM Interpreter
 -------------------
 Replace (maybe?) the current Quick Interpreter with a ghc-style interpreter. The user loads 1 project and all of it's definitions become available. This would be helpful for rapid prototyping style development. A command-line history would be sweet.
@@ -27,8 +28,20 @@ A series suggestions by the original plug-in authors. Need to check with them on
  * Cleanup "update CPU" hack in TraceFileRunner. 
 
 
+AST-Creator generates documentation
+---------------
+It should be possible to write javadoc content for the nodes of the ast.
+
+ASt creator should be extended in a way that allows users to write the javadoc 
+content for each node in seperate files and then point to that documentation in
+the main ast definition file. 
+
+
 
 Generic Fixing
 --------------
 Some features need to be improved:
-* Code COverage Coloring
+* Code Coverage Coloring
+
+
+More to come...
