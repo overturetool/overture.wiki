@@ -1,8 +1,6 @@
+Short for Great Overture Architecture (reference) Text
 
-
-Overture is chaos. This tries to enforce some order.
-
-Written and Maintained by: Luís Diogo Couto <ldcouto@gmail.com>
+Written and Maintained by: Luís Diogo Couto <ldcouto@gmail.com>. Comments welcome.
 
 Fixmes
 ------
@@ -20,4 +18,3 @@ platform
 architecture
 
 4.[IDE Modules](ide) will explain the IDE architecture (not sure how yet) 
-
