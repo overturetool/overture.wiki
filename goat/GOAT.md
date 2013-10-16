@@ -1,6 +1,6 @@
 Short for Great Overture Architecture (reference) Text
 
-Written and Maintained by: Luís Diogo Couto <ldcouto@gmail.com>. Comments welcome.
+Written and maintained by <ldcouto@gmail.com>. Comments welcome.
 
 Fixmes
 ------
