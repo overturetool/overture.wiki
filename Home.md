@@ -1,5 +1,3 @@
 Welcome to the overture wiki!
-
-For now, have a look at the Goat.
-
-[I'm a goat](/goat/goat.md)
+* [Overture Development Board](wiki/Development-Board)
+* [Architecture](goat/goat.md) 
