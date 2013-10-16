@@ -1,1 +1,4 @@
-Do everything..
+TODO:
+-----
+* doc and test information
+* The rest...
