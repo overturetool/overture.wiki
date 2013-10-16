@@ -1,4 +1,0 @@
-IDE Modules
-===========
-
-Do everything..
