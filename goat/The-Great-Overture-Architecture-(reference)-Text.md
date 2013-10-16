@@ -1,5 +1,4 @@
-The Great Overture Architecture (reference) Text
-================================================
+
 
 Overture is chaos. This tries to enforce some order.
 
