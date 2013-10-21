@@ -1,3 +1,3 @@
-Welcome to the overture wiki!
+Welcome to the Overture wiki!
 * [Overture Development Board](wiki/Development-Board)
-* [Architecture](wiki/goat) 
+* [Architecture](wiki/goat)
