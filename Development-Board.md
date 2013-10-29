@@ -43,3 +43,6 @@ The board decided Overture should be moved to GitHub. VDMJ will be moved under a
 Module List
 -----------
 We have finished compiling the list of modules and reps and are currently designing the summary template.
+
+The templates are finalized and up on GitHub. Luis will spend some time seeding the folders with stub files
+The files will simply point to the templates page so the maintainer can pick what he wants
