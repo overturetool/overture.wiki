@@ -36,7 +36,7 @@ We are compiling the lists of files that need a) sole Fujitsu copyright, b) sole
 
 Moving to GitHub
 ----------------
-The board decided Overture should be moved to GitHub. VDMJ will be moved under a Fujitsu organization repository though. The historic bugs will be moved to GitHub. Upon release 2.0.0 all the bugs should be validated and if they do not exist anymore than they should be removed.
+The board decided Overture should be moved to GitHub. The historic bugs will be moved to GitHub. Upon release 2.0.0 all the bugs should be validated and if they do not exist anymore than they should be removed.
 
 
 
