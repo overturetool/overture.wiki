@@ -46,3 +46,7 @@ We have finished compiling the list of modules and reps and are currently design
 
 The templates are finalized and up on GitHub. Luis will spend some time seeding the folders with stub files
 The files will simply point to the templates page so the maintainer can pick what he wants
+
+Documentation on the repository
+-----------
+We need to investigate the possibilities of removing the documentation from the Overture main repository into a documentation repository.
