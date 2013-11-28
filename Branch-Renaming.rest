@@ -49,10 +49,10 @@ Branch Name               Suggestion      Notes
 `kel-astv2-old-stuff`     cleanup-KEL     To be cleaned up by Kenneth and deleted
 `his`                     rename?         probably ok as is, but maybe rename to `his/development`
 `kel/astv2`               rename?         probably ok as is; but perhaps `kel/prob` would be more appropriate, looking at history
-`ldc/astntrw`             clarify         probably ok as is, as it has a `ldc/` prefix
-`pog-lpf`                 rename          LPF POG trial; Suggest rename to `ldc/pog-lpf` or similar
+`ldc/astntrw`             ok              tracking branch for the assistant rewrites. The plan is to use it to write some javadocs
+`ldc/pog-lpf`             ok rename          LPF POG trial; Renamed from pog-lpf
 `cpu-sleep`               rename?         maybe ok; rename to `cpusleep`?
-`dev-night`               rename?         ask LDC for info; rename to `ldc/dev-night`?
+`dev-night`               ok              branch for special code projects for the dev nights.
 `newpog`                  ok              New ast-based pog development
 `jwc/osgi`                live            Trialling OSGi-compliant core jars
 ========================= =============== =====
