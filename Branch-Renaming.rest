@@ -1,16 +1,41 @@
-Below is an inventory of the branches in the repo, and JWC's suggestions for their renaming.
+Basic Philosophy
+----------------
+
+There should be two groups of things at the "top-level" for branch naming:
+
+1. "Bare" branches
+
+  These are branches where their names are simple and unstructured.
+  There are two subgroups here:
+
+  * The `master`, `release`, `development`, `test` group of branches.
+  * Feature branches.
+
+2. "Folder" branches
+
+  These branches have structure; the first part acts as a prefix to allow for grouping.
+
+  * The personal branch prefixes, which are a person's initials
+    followed by a `/` then some further descriptor.
+
+  * Complex feature or sub-project branches, such as those for `vdmj`,
+    `symphony`, etc.
+
+
 
 v1.2.x-based Branches
 ---------------------
+
+Essentially we're achiving the set of branches based on Nick's VDMJ core.  This creates the `vdmj` branch prefix
 
 ======================= =============== =====
 Branch Name             Suggestion      Notes
 ----------------------- --------------- -----
 `development`           delete          v1.2.x/VDMJ dev branch; fully merged into dev-nick; delete
-`master`                rename          v1.2.x/VDMJ master branch; rename to vdmj/master
-`dev-nick`              rename          Nick's v1.2.x branch; rename to vdmj/development
-`VDMJ-Dynamic-Reconfig` archive         ask CBN for info; rename to vdmj/cbn/dynamic-reconfig?
-`VDMJ-RTValidation`     archive         ask CBN for info; rename to vdmj/cbn/rtvalidation?
+`master`                rename          v1.2.x/VDMJ master branch; rename to `vdmj/master`
+`dev-nick`              rename          Nick's v1.2.x branch; rename to `vdmj/development`
+`VDMJ-Dynamic-Reconfig` archive         ask CBN for info; rename to `cbn/vdmj-dynamic-reconfig`?
+`VDMJ-RTValidation`     archive         ask CBN for info; rename to `cbn/rtvalidation`?
 `HEAD`                  cleanup-JWC     JWC isn't sure why this exists
 ======================= =============== =====
 
@@ -21,11 +46,11 @@ Documentation Branches
 ======================= =============== =====
 Branch Name             Suggestion      Notes
 ----------------------- --------------- -----
-`docs`			rename		controlled by PGL, current with astv2; rename to docs/master
+`docs`			ok		controlled by PGL, current with astv2
 `pgl`			kill		PGL uses docs directly
-`clausbn`		rename		Rename to docs/cbn
+`clausbn`		rename		Rename to clausbn/docs
 `ss`			kill?		Shin Sahara used this to update the LRM at one point; based on v1.2.x; changes appear to be in docs already
-`swo`			rename		Rename to docs/swo
+`swo`			rename		Rename to swo/docs
 `docs-nick`		clarify		merged into version2-manual
 `version2-manual`	clarify		ask LDC
 ======================= =============== =====
@@ -37,26 +62,26 @@ ASTv2 branches
 ========================= =============== =====
 Branch Name               Suggestion      Notes
 ------------------------- --------------- -----
-`astv2-master`            rename          Rename to master
-`astv2-release`           rename          Rename to release; used for staging releases before moving master forward
-`astv2`                   rename          Rename to development 
+`astv2-master`            rename          Rename to `master`
+`astv2-release`           rename          Rename to `release`; used for staging releases before moving master forward
+`astv2`                   rename          Rename to `development` 
 `test`                    ok              Open branch to allow ad hoc builds; branch must always merge forward; highly unstable
-`assistant-rewrite`       rename          George Kanakis; rename to assistant-rewrite/gk
-`astv2-assistant-factory` rename          rename to assistant-rewrite/development (assistant-rewrite/master?)
-`astv2-gk                 kill?           George Kanakis; first go at assistant rewrite based on JWC's (poor) advice
-`astv2-clausbn`           rename          ask CBN for info; probably rename to cbn/development
-`astv2-pvj`               rename          ask PVJ for info; probably used to manage George; merge to assistants/development
-`astv2-pvj-codegen`       rename          rename to pvj/codegen
+`assistant-rewrite`       ok              George Kanakis; rename to `gk/assistant-rewrite`
+`astv2-assistant-factory` rename          rename to `assistant-rewrite`
+`astv2-gk`                kill?           George Kanakis; first go at assistant rewrite based on JWC's (poor) advice
+`astv2-clausbn`           rename          ask CBN for info; probably rename to `cbn/development`
+`astv2-pvj`               rename          ask PVJ for info; probably used to manage George; merge to `assistant-rewrite`
+`astv2-pvj-codegen`       rename          rename to `pvj/codegen`
 `astv2-astcreator`        cleanup-JWC     Needs to move to overturetool/astcreator repo; it's some of KEL's old extension changes
 `kel-astv2-old-stuff`     cleanup-KEL     To be cleaned up by Kenneth and deleted
-`his`                     rename?         probably ok as is, but maybe rename to his/development
-`kel/astv2`               rename?         probably ok as is; but perhaps kel/prob would be more appropriate, looking at history
-`ldc/astntrw`             clarify         probably ok as is, as it has a ldc/ prefix
-`pog-lpf`                 rename          LPF POG trial; Suggest rename to newpog/lpf or ldc/pog-lpf or similar
-`cpu-sleep`               rename?         maybe ok; rename to cpusleep/master?
-`dev-night`               rename?         ask LDC for info
-`newpog`                  rename          New ast-based pog development; rename to newpog/ldc
-`newpog-nick`             rename          Rename to newpog/nb (newpog/nick)
+`his`                     rename?         probably ok as is, but maybe rename to `his/development`
+`kel/astv2`               rename?         probably ok as is; but perhaps `kel/prob` would be more appropriate, looking at history
+`ldc/astntrw`             clarify         probably ok as is, as it has a `ldc/` prefix
+`pog-lpf`                 rename          LPF POG trial; Suggest rename to `ldc/pog-lpf` or similar
+`cpu-sleep`               rename?         maybe ok; rename to `cpusleep`?
+`dev-night`               rename?         ask LDC for info; rename to `ldc/dev-night`?
+`newpog`                  ok              New ast-based pog development
+`newpog-nick`             rename          Rename to `nb/newpog`
 `jwc/osgi`                live            Trialling OSGi-compliant core jars
 ========================= =============== =====
 
@@ -67,8 +92,8 @@ Tracking Branches
 ======================= =============== =====
 Branch Name             Suggestion      Notes
 ----------------------- --------------- -----
-compass/development     rename          Tracking branch for COMPASS/Symphony; rename to symphony/development
-compass/test            rename          Rename to symphony/test
-destecs                 rename          Tracking branch for DESTECS/Crescendo; rename to crescendo(/* ?)
+compass/development     rename          Tracking branch for COMPASS/Symphony; rename to `symphony/development`
+compass/test            rename          Rename to `symphony/test`
+destecs                 rename          Tracking branch for DESTECS/Crescendo; rename to `crescendo/development`
 ======================= =============== =====
 
