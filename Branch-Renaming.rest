@@ -24,7 +24,7 @@ There should be two groups of things at the "top-level" for branch naming:
 
 All branches must adhere to this naming scheme. You can do whatever you want inside your initials folder but any branches on the outside must follow the rules. If you want to mirror a feature branch do so with `abc/feature` instead of `feature-abc`.
 
-Also note that Git does allow you to have a folder branch and a leaf branch with the same name so don't create a plain initials branch or you will not be able to have a branch folder.
+Also note that Git does *not* allow you to have a folder branch and a leaf branch with the same name so don't create a plain initials branch or you will not be able to have a branch folder.
 
 
 
