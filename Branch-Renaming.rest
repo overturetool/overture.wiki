@@ -47,11 +47,10 @@ Documentation Branches
 Branch Name             Suggestion      Notes
 ----------------------- --------------- -----
 `docs`			ok		controlled by PGL, current with astv2
-`pgl`			kill		PGL uses docs directly
-`clausbn`		rename		Rename to clausbn/docs
+`pgl`			kill		PGL uses `docs` directly
+`clausbn`		rename		Rename to `cbn/docs`
 `ss`			kill?		Shin Sahara used this to update the LRM at one point; based on v1.2.x; changes appear to be in docs already
-`swo`			rename		Rename to swo/docs
-`docs-nick`		clarify		merged into version2-manual
+`swo`			rename		Rename to `swo/docs`
 `version2-manual`	clarify		ask LDC
 ======================= =============== =====
 
@@ -80,7 +79,6 @@ Branch Name               Suggestion      Notes
 `cpu-sleep`               rename?         maybe ok; rename to `cpusleep`?
 `dev-night`               rename?         ask LDC for info; rename to `ldc/dev-night`?
 `newpog`                  ok              New ast-based pog development
-`newpog-nick`             rename          Rename to `nb/newpog`
 `jwc/osgi`                live            Trialling OSGi-compliant core jars
 ========================= =============== =====
 
@@ -88,11 +86,13 @@ Branch Name               Suggestion      Notes
 Tracking Branches
 ----------------
 
+These track the version of Overture that other platforms --Symphony and Crescendo-- are using.
+
 ======================= =============== =====
 Branch Name             Suggestion      Notes
 ----------------------- --------------- -----
-compass/development     rename          Tracking branch for COMPASS/Symphony; rename to `symphony/development`
-compass/test            rename          Rename to `symphony/test`
-destecs                 rename          Tracking branch for DESTECS/Crescendo; rename to `crescendo/development`
+`compass/development`   rename          Tracking branch for COMPASS/Symphony; rename to `symphony/development`
+`compass/test`          rename          Rename to `symphony/test`
+`destecs`               rename          Tracking branch for DESTECS/Crescendo; rename to `crescendo/development`
 ======================= =============== =====
 
