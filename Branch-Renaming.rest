@@ -8,7 +8,7 @@ There should be two groups of things at the "top-level" for branch naming:
   These are branches where their names are simple and unstructured.
   There are two subgroups here:
 
-  * The `master`, `release`, `development`, `test` group of branches.
+  * The `master`, `release`, `development`, `test` group of branches.  (Note that `release` is intended to be a transient branch, and won't always be present.)
   * Feature branches.
 
 2. "Folder" branches
@@ -46,7 +46,6 @@ Branch Name               Suggestion      Notes
 `astv2-pvj`               rename          ask PVJ for info; probably used to manage George; merge to `assistant-rewrite`
 `astv2-pvj-codegen`       rename          rename to `pvj/codegen`
 `astv2-astcreator`        cleanup-JWC     Needs to move to overturetool/astcreator repo; it's some of KEL's old extension changes
-`kel-astv2-old-stuff`     cleanup-KEL     To be cleaned up by Kenneth and deleted
 `his`                     rename?         probably ok as is, but maybe rename to `his/development`
 `kel/astv2`               rename?         probably ok as is; but perhaps `kel/prob` would be more appropriate, looking at history
 `ldc/astntrw`             ok              tracking branch for the assistant rewrites. The plan is to use it to write some javadocs
