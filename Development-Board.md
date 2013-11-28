@@ -38,7 +38,9 @@ Moving to GitHub
 ----------------
 The board decided Overture should be moved to GitHub. The historic bugs will be moved to GitHub. Upon release 2.0.0 all the bugs should be validated and if they do not exist anymore than they should be removed.
 
-
+Branch Renaming
+---------------
+We're going to do a major renaming of the branches very soon; see [[Branch Renaming]].
 
 Module List
 -----------
