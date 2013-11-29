@@ -43,7 +43,6 @@ Branch Name          State       Notes
 `test`               ok          Open branch to allow ad hoc builds; branch must always merge forward; highly unstable
 `assistant-rewrite`  ok          George Kanakis; project to rewrite assistants as visitors; rename to `gk/assistant-rewrite`
 `astv2-clausbn`      rename      ask CBN for info; probably rename to `cbn/development`
-`astv2-astcreator`   cleanup-JWC Needs to move to overturetool/astcreator repo; it's some of KEL's old extension changes
 `his`                rename?     probably ok as is, but maybe rename to `his/main`
 `cpusleep`           ok          CPU sleep feature; managed by PVJ, from comments of JAE
 `newpog`             ok          New ast-based pog development
@@ -88,7 +87,7 @@ Branch Name State  Notes
 Tracking Branches
 ----------------
 
-These track the version of Overture that other platforms --Symphony and Crescendo-- are using.
+These track the version of Overture that other platforms –Symphony and Crescendo– are using.
 
 ======================= ===== =====
 Branch Name             State Notes
