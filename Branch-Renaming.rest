@@ -29,48 +29,47 @@ Also note that Git does *not* allow you to have a folder branch and a leaf branc
 
 
 v2.0.x-based Branches
-----------------------
+---------------------
 
 This is the the main set of branches. We are currently doing a lot of migration work on them.
 
-========================= =============== =====
-Branch Name               Suggestion      Notes
-------------------------- --------------- -----
-`master`                  ok              Main Overture branch
-`release`                 ok              Transient branch used for staging releases before moving master forward
-`development`             ok              Main development branch
-`test`                    ok              Open branch to allow ad hoc builds; branch must always merge forward; highly unstable
-`assistant-rewrite`       ok              George Kanakis; rename to `gk/assistant-rewrite`
-`astv2-gk`                kill?           George Kanakis; first go at assistant rewrite based on JWC's (poor) advice
-`astv2-clausbn`           rename          ask CBN for info; probably rename to `cbn/development`
-`astv2-astcreator`        cleanup-JWC     Needs to move to overturetool/astcreator repo; it's some of KEL's old extension changes
-`his`                     rename?         probably ok as is, but maybe rename to `his/main`
-`cpusleep`                ok              CPU sleep feature; managed by PVJ, from comments of JAE
-`newpog`                  ok              New ast-based pog development
-`jwc/osgi`                live            Trialling OSGi-compliant core jars
-`kel/astv2`               rename?         probably ok as is; but perhaps `kel/prob` would be more appropriate, looking at history
-`ldc/astntrw`             ok              tracking branch for the assistant rewrites. The plan is to use it to write some javadocs
-`ldc/dev-night`           ok              from the October dev-night
-`ldc/pog-lpf`             ok rename       LPF POG trial; Renamed from pog-lpf
-`pvj/main`                ok              PVJ's merging/bugfix branch
-`pvj/codegen`             ok              rename to `pvj/codegen`
-========================= =============== =====
+==================== =========== =====
+Branch Name          State       Notes
+-------------------- ----------- -----
+`HEAD`               ok          Special reference branch, points to `master`
+`master`             ok          Main Overture branch
+`release`            ok          Transient branch used for staging releases before moving master forward
+`development`        ok          Main development branch
+`test`               ok          Open branch to allow ad hoc builds; branch must always merge forward; highly unstable
+`assistant-rewrite`  ok          George Kanakis; project to rewrite assistants as visitors; rename to `gk/assistant-rewrite`
+`astv2-clausbn`      rename      ask CBN for info; probably rename to `cbn/development`
+`astv2-astcreator`   cleanup-JWC Needs to move to overturetool/astcreator repo; it's some of KEL's old extension changes
+`his`                rename?     probably ok as is, but maybe rename to `his/main`
+`cpusleep`           ok          CPU sleep feature; managed by PVJ, from comments of JAE
+`newpog`             ok          New ast-based pog development
+`jwc/osgi`           ok          Trialling OSGi-compliant core jars
+`kel/astv2`          rename?     probably ok as is; but perhaps `kel/prob` would be more appropriate, looking at history
+`ldc/astntrw`        ok          tracking branch for the assistant rewrites. The plan is to use it to write some javadocs
+`ldc/dev-night`      ok          from the October dev-night
+`ldc/pog-lpf`        ok          LPF POG trial; Renamed from pog-lpf
+`pvj/main`           ok          PVJ's merging/bugfix branch
+`pvj/codegen`        ok          rename to `pvj/codegen`
+==================== =========== =====
 
 
 v1.2.x-based Branches
 ---------------------
 
-Essentially we're archiving the set of branches based on Nick's VDMJ core.  This creates the `vdmj` branch prefix
+Essentially we're archiving the set of branches based on Nick's VDMJ core.  This uses the `vdmj` branch prefix.  We're not sure what to do with Claus' experimental branches.
 
-=========================== =============== =====
-Branch Name                 Suggestion      Notes
---------------------------- --------------- -----
-`vdmj/master`               ok              v1.2.x/VDMJ master branch
-`dev-nick`                  rename          Nick's v1.2.x branch; rename to `vdmj/development`
-`cbn/vdmj-dynamic-reconfig` archive         ok? ask CBN for info
-`cbn/vdmj-rtvalidation`     archive         ok? ask CBN for info
-`HEAD`                      cleanup-JWC     JWC isn't sure why this exists
-=========================== =============== =====
+=========================== ===== =====
+Branch Name                 State Notes
+--------------------------- ----- -----
+`vdmj/master`               ok    v1.2.x/VDMJ master branch
+`vdmj/development`          ok    Nick's v1.2.x/VDMJ branch
+`cbn/vdmj-dynamic-reconfig` ok?   ask CBN for info
+`cbn/vdmj-rtvalidation`     ok?   ask CBN for info
+=========================== ===== =====
 
 
 Documentation Branches
@@ -78,25 +77,24 @@ Documentation Branches
 
 Branches for documentation (duh!).
 
-======================= =============== =====
-Branch Name             Suggestion      Notes
------------------------ --------------- -----
-`docs`			ok		controlled by PGL, current with astv2
-`clausbn`		rename		Rename to `cbn/docs`
-`ss`			kill?		Shin Sahara used this to update the LRM at one point; based on v1.2.x; changes appear to be in docs already
-`swo/docs`		ok		SWO's docs branch
-======================= =============== =====
+=========== ====== =====
+Branch Name State  Notes
+----------- ------ -----
+`docs`      ok     controlled by PGL, current with astv2
+`clausbn`   rename Rename to `cbn/docs`
+`swo/docs`  ok     SWO's docs branch
+=========== ====== =====
 
 Tracking Branches
 ----------------
 
 These track the version of Overture that other platforms --Symphony and Crescendo-- are using.
 
-======================= =============== =====
-Branch Name             Suggestion      Notes
------------------------ --------------- -----
-`symphony/development`  ok              Tracking branch for COMPASS/Symphony
-`symphony/test`         ok              As above
-`crescendo/development` ok              Tracking branch for DESTECS/Crescendo
-======================= =============== =====
+======================= ===== =====
+Branch Name             State Notes
+----------------------- ----- -----
+`symphony/development`  ok    Tracking branch for COMPASS/Symphony
+`symphony/test`         ok    As above
+`crescendo/development` ok    Tracking branch for DESTECS/Crescendo
+======================= ===== =====
 
