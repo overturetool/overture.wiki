@@ -43,8 +43,8 @@ Branch Name               Suggestion      Notes
 `assistant-rewrite`       ok              George Kanakis; rename to `gk/assistant-rewrite`
 `astv2-gk`                kill?           George Kanakis; first go at assistant rewrite based on JWC's (poor) advice
 `astv2-clausbn`           rename          ask CBN for info; probably rename to `cbn/development`
-`astv2-pvj`               rename          ask PVJ for info; probably used to manage George; merge to `assistant-rewrite`
-`astv2-pvj-codegen`       rename          rename to `pvj/codegen`
+`pvj/main`                ok              PVJ's merging/bugfix branch
+`pvj/codegen`             ok              rename to `pvj/codegen`
 `astv2-astcreator`        cleanup-JWC     Needs to move to overturetool/astcreator repo; it's some of KEL's old extension changes
 `his`                     rename?         probably ok as is, but maybe rename to `his/development`
 `kel/astv2`               rename?         probably ok as is; but perhaps `kel/prob` would be more appropriate, looking at history
@@ -86,7 +86,7 @@ Branch Name             Suggestion      Notes
 `pgl`			kill		PGL uses `docs` directly
 `clausbn`		rename		Rename to `cbn/docs`
 `ss`			kill?		Shin Sahara used this to update the LRM at one point; based on v1.2.x; changes appear to be in docs already
-`swo`			rename		Rename to `swo/docs`
+`swo/docs`		ok		SWO's docs branch
 `version2-manual`	kill            Merge into main docs and then delete.
 ======================= =============== =====
 
