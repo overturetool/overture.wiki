@@ -41,13 +41,13 @@ Branch Name          State       Notes
 `release`            ok          Transient branch used for staging releases before moving master forward
 `development`        ok          Main development branch
 `test`               ok          Open branch to allow ad hoc builds; branch must always merge forward; highly unstable
-`assistant-rewrite`  ok          George Kanakis; project to rewrite assistants as visitors; rename to `gk/assistant-rewrite`
-`astv2-clausbn`      rename      ask CBN for info; probably rename to `cbn/development`
+`assistant-rewrite`  ok          George Kanakis; project to rewrite assistants as visitors
 `his`                rename?     probably ok as is, but maybe rename to `his/main`
 `cpusleep`           ok          CPU sleep feature; managed by PVJ, from comments of JAE
 `newpog`             ok          New ast-based pog development
+`cbn/code`           ok          CBN's dev branch
 `jwc/osgi`           ok          Trialling OSGi-compliant core jars
-`kel/astv2`          rename?     probably ok as is; but perhaps `kel/prob` would be more appropriate, looking at history
+`kel/astv2`          ok          KEL's dev branch
 `ldc/astntrw`        ok          tracking branch for the assistant rewrites. The plan is to use it to write some javadocs
 `ldc/dev-night`      ok          from the October dev-night
 `ldc/pog-lpf`        ok          LPF POG trial; Renamed from pog-lpf
@@ -61,14 +61,14 @@ v1.2.x-based Branches
 
 Essentially we're archiving the set of branches based on Nick's VDMJ core.  This uses the `vdmj` branch prefix.  We're not sure what to do with Claus' experimental branches.
 
-=========================== ===== =====
-Branch Name                 State Notes
---------------------------- ----- -----
-`vdmj/master`               ok    v1.2.x/VDMJ master branch
-`vdmj/development`          ok    Nick's v1.2.x/VDMJ branch
-`cbn/vdmj-dynamic-reconfig` ok?   ask CBN for info
-`cbn/vdmj-rtvalidation`     ok?   ask CBN for info
-=========================== ===== =====
+=========================== ======= =====
+Branch Name                 State   Notes
+--------------------------- ------- -----
+`vdmj/master`               ok      v1.2.x/VDMJ master branch
+`vdmj/development`          ok      Nick's v1.2.x/VDMJ branch
+`cbn/vdmj-dynamic-reconfig` archive CBN; old work on dynamic reconfig
+`cbn/vdmj-rtvalidation`     archive not CBN; investigate
+=========================== ======= =====
 
 
 Documentation Branches
@@ -80,7 +80,6 @@ Branches for documentation (duh!).
 Branch Name State  Notes
 ----------- ------ -----
 `docs`      ok     controlled by PGL, current with astv2
-`clausbn`   rename Rename to `cbn/docs`
 `swo/docs`  ok     SWO's docs branch
 =========== ====== =====
 
