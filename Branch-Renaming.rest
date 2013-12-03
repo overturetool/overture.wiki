@@ -42,7 +42,8 @@ Branch Name          State       Notes
 `development`        ok          Main development branch
 `test`               ok          Open branch to allow ad hoc builds; branch must always merge forward; highly unstable
 `assistant-rewrite`  ok          George Kanakis; project to rewrite assistants as visitors
-`his`                rename?     probably ok as is, but maybe rename to `his/main`
+`his/asyv2`          ok          Hiroshi's branch
+`his/code`           ok          Hiroshi's branch
 `cpusleep`           ok          CPU sleep feature; managed by PVJ, from comments of JAE
 `newpog`             ok          New ast-based pog development
 `cbn/code`           ok          CBN's dev branch
