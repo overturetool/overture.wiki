@@ -39,8 +39,8 @@ The board needs to decide its level of involvement in the Overture code tasks (s
 
 Branch Renaming
 ---------------
-We're going to do a major renaming of the branches very soon (see [[Branch Renaming]]).
-This work is mostly completed. The next step is to decide the level to enforce the new policy and whether someone will maintain the branch table.
+We're working through a major renaming of the branches (see [[Branch Renaming]]).
+This work is mostly completed. The next step is to decide the level of enforcement (will be high) policy and what to do with the branch table.
 
 Module List
 -----------
