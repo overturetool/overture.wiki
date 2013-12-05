@@ -1,8 +1,12 @@
-Welcome to the Overture wiki!
-* [Overture Development Board](wiki/Development-Board)
-* [Architecture](wiki/goat)
+Welcome to the Overture wiki! 
+
+Here are some links to get you started:
+* [Architecture Reference (WIP)](wiki/goat)
+* [[Survival Guide]]
+* [[Overture Development Board | Development-Board]]
 
 We've just moved the code repository from SourceForge to GitHub.  You may wish to check out:
 * [[GitHub Migration]]
 * [[GitHub Notifications]]
 * [[Branch Renaming]]
+
