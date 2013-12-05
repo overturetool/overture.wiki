@@ -1,4 +1,4 @@
-This document explains you how to debug VDM models remotely using the Overture tool.
+This page explains you how to debug VDM models remotely using the Overture tool.
 
 * Eclipse refers to the development environment containing all the maven projects for the AST version 2 code base.
 * Overture refers an instance of the Overture tool being executed as an Eclipse application from Eclipse.
