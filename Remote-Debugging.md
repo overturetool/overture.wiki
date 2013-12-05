@@ -7,7 +7,7 @@ Please read through the entire page before you try to do this yourself.
 
 ## Step 1 - Create a VDM launch configuration
 
-Setup a launch configuration for the VDM project you want to debug remotely and point it to an entry point as you would normally do. Then go to the ‘Develop’ tab and check the ‘Remote debug’ option as shown in the figure below.
+In Overture set up a launch configuration for the VDM project you want to debug remotely and point it to an entry point as you would normally do. Then go to the ‘Develop’ tab and check the ‘Remote debug’ option as shown in the figure below.
 
 ![](figures/remoteDebugging/step1_1.png)
 
