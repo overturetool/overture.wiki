@@ -13,7 +13,7 @@ Setup a launch configuration for the VDM project you want to debug remotely and 
 
 ## Step 2 - Launch configuration for remote interpretation
 
-Set up a debug configuration that enables you to execute the interpreter remotely. Such a debug configuration is shown in the figure below.
+In Eclipse set up a debug configuration that enables you to execute the interpreter remotely. Such a debug configuration is shown in the figure below.
 
 ![](figures/remoteDebugging/step2_1.png)
 
