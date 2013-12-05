@@ -9,7 +9,7 @@ Please read through the entire page before you try to do this yourself.
 
 Setup a launch configuration for the VDM project you want to debug remotely and point it to an entry point as you would normally do. Then go to the ‘Develop’ tab and check the ‘Remote debug’ option as shown in the figure below.
 
-INSERT FIGURE
+![](figures/remoteDebugging/step1_1.png)
 
 ## Step 2 - Launch configuration for remote interpretation
 
