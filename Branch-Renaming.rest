@@ -67,8 +67,8 @@ Branch Name                 State   Notes
 --------------------------- ------- -----
 `vdmj/master`               ok      v1.2.x/VDMJ master branch
 `vdmj/development`          ok      Nick's v1.2.x/VDMJ branch
-`ari/vdmj-rtvalidation`     archive Probably Augusto's; old work in the 1.2.x branch
-`cbn/vdmj-dynamic-reconfig` archive CBN; old work on dynamic reconfig
+`ari/vdmj-rtvalidation`     moved   Probably Augusto's; old work in the 1.2.x branch (moved to the `archive` repo)
+`cbn/vdmj-dynamic-reconfig` moved   CBN; old work on dynamic reconfig (moved to the `archive` repo)
 =========================== ======= =====
 
 
