@@ -27,7 +27,9 @@ One way to configure the remote execution of the interpreter is to have Eclipse 
 
 Now execute the VDM launch configuration like you normally would execute a debug configuration in Overture. When you do this Eclipse will output a string in the console. In my case it output:
 
-‘-h localhost -p 10000 -k 1 -w -q -vdmpp -r classic -c Cp1252 -e64 bmV3IEMoKS5vcCgp -default64 Qw== -consoleName LaunchConfigurationExpression -baseDir file:/C:/AU/runtime-Overture23/Tools file:/C:/AU/runtime-Overture23/Tools/C.vdmpp file:/C:/AU/runtime-Overture23/Tools/lib/IO.vdmpp’
+~~~
+-h localhost -p 10000 -k 1 -w -q -vdmpp -r classic -c Cp1252 -e64 bmV3IEMoKS5vcCgp -default64 Qw== -consoleName LaunchConfigurationExpression -baseDir file:/C:/AU/runtime-Overture23/Tools file:/C:/AU/runtime-Overture23/Tools/C.vdmpp file:/C:/AU/runtime-Overture23/Tools/lib/IO.vdmpp
+~~~
 
 Copy this string from the Eclipse console. The output as printed in the Eclipse console is shown in the figure below.
 
