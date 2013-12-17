@@ -52,7 +52,7 @@ Now all you need are some test inputs. These normally take the form of VDM files
 
 Running the tests
 --
-The framework is based on JUnit 3. You can either run it from Eclipse as any other test (`Run As > JUnit Test`). Or you can run it with Maven - simply `cd` to the module folder and invoke `mvn test`.
+The framework is based on JUnit 4. You can either run it from Eclipse as any other test (`Run As > JUnit Test`). Or you can run it with Maven - simply `cd` to the module folder and invoke `mvn test`.
 
 
 
