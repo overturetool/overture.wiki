@@ -9,7 +9,7 @@ Overture follows the Maven project structure so tests need to be in the same
 project as the code they are testing.
 
 The test code goes under `src/test/java/` and the test resources (input and
-result files) go under `src/testresources/`
+result files) go under `src/test/resources/`
 
 
 Start out by creating a test case class: 
@@ -37,17 +37,16 @@ public class MyTestSuite extends BaseTestSuite {
     public static Test suite() throws IllegalArgumentException, SecurityException, InstantiationException, 
         IllegalAccessException, InvocationTargetException, NoSuchMethodException, IOException 
     {
-    LexLocation.absoluteToStringLocation = false;
-    String name = "My Test Suite ";
-    String root = "\\src\\test\\resources\\<yourtestfolder>";
-    path to test resources ";
-    TestSuite test = createTestCompleteFile(name, root, MyTestCase.class, "");
-    return test;
+        LexLocation.absoluteToStringLocation = false;
+        String name = "My Test Suite ";
+        String root = "\\src\\test\\resources\\<yourtestfolder>";
+        TestSuite test = createTestCompleteFile(name, root, MyTestCase.class, "");
+        return test;
     }
 }
 ```
 
-Now all you need are some test inputs. These normally take the form of VDM files. Place them under `src/test/resources/`. The suite will automatically go through the root folder (and subfolder) you set and use any files in it as test inputs.  Files with the `.RESULT` extension are used to store test results.  
+Now all you need are some test inputs. These normally take the form of VDM files. Place them under `src/test/resources/`. The suite will automatically go through the root folder (and subfolders) you set and use any files in it as test inputs.  Files with the `.RESULT` extension are used to store test results.  
 
 
 Running the tests
