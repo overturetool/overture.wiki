@@ -1,3 +1,7 @@
+Code Tasks
+-----------
+The board will track the tasks and projects being contributed to Overture. This information will be maintained and regularly pruned on the [[Code-Tasks]] pages. The board will also support those working on these projects as possible.
+
 Branch Renaming
 ---------------
 Branch renaming complete. Branch info will be kept and maintained in [[Branches]]. The branch naming rules are to be followed and will be policed.
