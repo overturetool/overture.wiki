@@ -13,4 +13,8 @@ This is a list of the top level folders in the documentation directory in git, a
 |releaseNote|The various version release notes.|Keep|
 |releasePlanning|Attempts at a release plan. Now out of date.|Remove?|
 |sty|A LaTeX header for a typical Overture document.|Remove?|
-||||
+|techmemos|One document with suggestions for how to improve VDMJ. Mostly out of date.|Remove?|
+|tutorials|Overture tutorials for SL, PP and RT|Keep|
+|UserGuideOvertureIDE|The Overture IDE User Guide.|Keep|
+|VDM10LangMan|The Overture Language Reference Manual (owned by LB)|Keep or move|
+|VDMRTProcess|A document about how to go about developing RT models in Overture|Keep or move|
