@@ -1,0 +1,17 @@
+## Documentation
+This is a list of the top level folders in the documentation directory in git, and what the contain. The table below additionally indicates whether we should keep, remove or update each document.
+
+| Folder Name        | Contents           | Actions|
+|--------------------|--------------------|--------|
+|developmentDocs|This document describes the way Overture is implemented in Eclipse.|In progress|
+|examples|The VDM SL, PP, RT and Core examples|Keep|
+|graphics|Various graphical files, icons and splash images used to build Overture|Review|
+|OCP|The Overture Community Process - the Language Board process|Keep or move|
+|papers|Just one paper in here from Miguel.|Move to IHA repo?|
+|presentations|Several LaTeX presentations about Overture.|Review|
+|QuickOverviewVDMPPOperators|A two page summary of the language operators|Keep/Move?|
+|quickSheetMaven|A one pager about Maven build goals|Useful but update?|
+|releaseNote|The various version release notes.|Keep|
+|releasePlanning|Attempts at a release plan. Now out of date.|Remove?|
+|sty|A LaTeX header for a typical Overture document.|Remove?|
+||||
