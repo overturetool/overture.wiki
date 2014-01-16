@@ -10,9 +10,9 @@
 ### Installed software
 
 * OS X Server (presently version 2.2.2, via the App Store)
-* XCode (presently 5.0.2, via the App Store) --- be sure to open XCode, agree to the license, and install the command-line tools.
+* XCode (presently 5.0.2, via the App Store) — be sure to open XCode, agree to the license, and install the command-line tools.
 * The [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) (presently 1.7.0_25, directly downloaded)
-* The package manager [homebrew](http://brew.sh) --- this allows us to add everything else.  Installed with `brew install xxx` are:
+* The package manager [homebrew](http://brew.sh) — this allows us to add everything else.  Installed with `brew install xxx` are:
   - `jenkins`
   - `makensis`
 
