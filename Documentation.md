@@ -4,7 +4,7 @@ This is a list of the top level folders in the documentation directory in git, a
 |--------------------|--------------------|--------|-------------------|
 |developmentDocs|This document describes the way Overture is implemented in Eclipse.|In progress|
 |examples|The VDM SL, PP, RT and Core examples|Keep|
-|graphics|Various graphical files, icons and splash images used to build Overture|Review|
+|graphics|Various graphical files, icons and splash images used to build Overture|Review|moved|
 |OCP|The Overture Community Process - the Language Board process|Keep or move|
 |papers|Just one paper in here from Miguel.|Move to IHA repo?|deleted|
 |presentations|Several LaTeX presentations about Overture.|Review|deleted|
