@@ -9,7 +9,7 @@ This is a list of the top level folders in the documentation directory in git, a
 |papers|Just one paper in here from Miguel.|Move to IHA repo?|deleted|
 |presentations|Several LaTeX presentations about Overture.|Review|deleted|
 |QuickOverviewVDMPPOperators|A two page summary of the language operators|Keep/Move?|
-|quickSheetMaven|A one pager about Maven build goals|Useful but update?|
+|quickSheetMaven|A one pager about Maven build goals|Useful but update?|migrated to [[Maven Survival Guide]]|
 |releaseNote|The various version release notes.|Keep|
 |releaseplanning|Attempts at a release plan. Now out of date.|Remove?|deleted|
 |sty|A LaTeX header for a typical Overture document.|Remove?|deleted|

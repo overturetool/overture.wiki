@@ -4,3 +4,4 @@ This page links to essential information for developers. If you're lost, this is
 
 * [[Test Framework]]
 * [[Remote Debugging]]
+* [[Maven Survival Guide]]
