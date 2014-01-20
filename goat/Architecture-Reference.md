@@ -1,11 +1,4 @@
-Short for Great Overture Architecture (reference) Text
-
-Written and maintained by <ldcouto@gmail.com>. Comments welcome.
-
-Fixmes
-------
-* figure out struct of ide sections
-* everything else...
+##### Note: This document is still in (very) early stages of development. Please send any comments to <ldcouto@gmail.com>.
 
 Contents
 --------
