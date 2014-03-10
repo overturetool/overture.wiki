@@ -11,16 +11,58 @@ Some of the skeleton settings are in `overture_settings.xml`, and should be copp
 1. Ensure that your settings.xml is correctly configured with your Sonatype login details (see the `overture_settings.xml` in the root of the overture repository.
 2. Then do `mvn deploy`
 
+Once the deploy has finished, that snapshot will be available via the sonatype maven repos.
+
 ## Releasing to Maven Central
+
+Before anything else, make sure you've created a `release` branch at the point you wish to base the release on.
 
 First, the procedure at https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide is the primary source.  An actual release comes down to:
 
 ~~~
 mvn release:clean
-mvn release:prepare
+mvn release:prepare -DreleaseVersion=2.0.4 -DdevelopmentVersion=2.0.5-SNAPSHOT
 mvn release:perform
 ~~~
 
+The first is a straightforward clean; no harm done.
+
+The second preps for a release, which involves changing pom versions, tagging the git repo, and making a few commits.  I'm not 100% happy with what it does, as I have to come along behind it and update branches because of the `ide/` subtree.
+
+The third actually does the release build of the core jars --- this includes checking out the whole repository fresh from GitHub in the `<repo>/target` directory, then building in there.
+
+*Stuff on dealing with Sonatype in here*
+
+After all this has happened, some monkeying around with the branches, etc, needs to happen to get the `ide/` subtree up to date.  Start by resetting some branches (from the repo root):
+
+```
+git branch -f development
+git checkout -B release Release/2.0.4
+```
+
+This will move the main development branch pointer up to the 2.0.5-SNAPSHOT commit that `release:prepare` created, and then shift the release branch back *down* to the 2.0.4 version that was deployed out to Sonatype.
+
+Then, go into the `ide/` subtree and manually correct the paren pom version, add a `<version>2.0.3-SNAPSHOT</version>` to `ide/pom.xml`, then run:
+
+```
+mvn -Dtycho.mode=maven tycho-versions:set-version -DnewVersion=2.0.4
+```
+
+That will toast the `<version>` tag that was just added (which is fine), and update all of the relevant version numbers in the `ide/` subtree.  Also check `ide/product/overture.product` to make sure that the `osgi.instance.area.default` property is valid.  Commit this.
+
+The following git commands will then reset the Release tag and push the release branch and tag up to GitHub.
+
+```
+git tag -f Release/2.0.4
+git push -f origin release Release/2.0.4
+```
+
+Then it's a matter of doing
+
+```
+mvn -Dtycho.mode=maven clean
+mvn -Pall-platforms
+```
 
 
 ## References
