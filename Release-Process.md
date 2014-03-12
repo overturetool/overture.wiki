@@ -124,7 +124,7 @@ git remote add origin git@github.com:overturetool/p2.git
 git checkout -b development
 git add .
 git commit -m "Overture P2 artifacts for version <new>"
-git push origin development
+git push origin -f development
 ```
 
 
