@@ -6,7 +6,7 @@ The reference guide for the whole process is in [the guide in Sonatype's documen
 
 Some of the skeleton settings are in `overture_settings.xml`, and should be coppied into your local `~/.m2/settings.xml` file.
 
-## Snapshots deployment to sonatype
+## Snapshot Deployment to Sonatype
 
 1. Ensure that your settings.xml is correctly configured with your Sonatype login details (see the `overture_settings.xml` in the root of the overture repository.
 2. Then do `mvn deploy`
@@ -62,6 +62,69 @@ Then it's a matter of doing
 ```
 mvn -Dtycho.mode=maven clean
 mvn -Pall-platforms
+```
+
+## Deploying the Eclipse P2 Artefacts
+
+The last command will have built the standalone Overture/Eclipse RCP bundles, i.e. the IDE, and left the prompt in the `ide/` directory.  Next up is to deploy the freshly-built P2 repository to the `overturetool/p2` repository.
+
+__This operation is destructive!__
+
+GitHub has a "rule of thumb" limit of 1GB per repository, and the P2 repository that we build is about 128MB.  We'd blow that limit pretty quickly if we didn't restraint it.  So here's the layout we will use in `overture/p2`:
+
+* `master` branch: just a `README.md` file
+* `release` branch: the repository for the current release
+* `release-<version>` branches: only two of these, of which the `release` branch is a synonym.  The two releases are either:
+  * The current release and the previous release (most of the time)
+  * The current release and the next release (while prepping a new release)
+* `development` branch: the repository for whatever version development is at
+
+As long as we keep the over repository size below 200MB, we should be okay (probably).
+
+The procedure, assuming initally in the `ide/` directory, with three “variables” for the versions numbers, `old`, `cur`, and `new`, with the last being the one just built.
+
+```
+cd product/target/repository
+git init
+git remote add origin git@github.com:overturetool/p2.git
+```
+
+That will change into the repository directory, set up a fresh git repository, and add the GitHub `overturetool/p2` repository as a remote.
+
+```
+git checkout -b release-new
+git add .
+git commit -m "Overture P2 artifacts for version <new>"
+```
+
+This will get the new P2 repository committed into the local git repository.  Then we can delete the old release and push the new one up.
+
+```
+git push origin -f :release-<old>
+git push origin release-<new>
+```
+
+At this point it's possible to point Eclipse (and whatever else) at `https://github.com/overturetool/p2/raw/release-new/` as an update site to see if it works.
+
+Finally, this last pair of commands will make the `release` branch point to the same commit as `release-new`, and then the new P2 repository is deployed.
+
+```
+git branch release release-new
+git push origin release -f
+```
+
+Point Eclipse (or whatever) to <https://github.com/overturetool/p2/raw/release/> and carry on.
+
+For development deployments, it is sufficient to do
+
+```
+cd product/target/repository
+git init
+git remote add origin git@github.com:overturetool/p2.git
+git checkout -b development
+git add .
+git commit -m "Overture P2 artifacts for version <new>"
+git push origin development
 ```
 
 
