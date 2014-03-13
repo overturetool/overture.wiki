@@ -64,7 +64,9 @@ mvn -Dtycho.mode=maven clean
 mvn -Pall-platforms
 ```
 
-## Deploying the Eclipse P2 Artefacts
+## (nope!) Deploying the Eclipse P2 Artifacts (nope!)
+
+**As much fun as this was to figure out, this isn't the right solution.  The `overturetool/p2` repository has been deleted.**
 
 The last command will have built the standalone Overture/Eclipse RCP bundles, i.e. the IDE, and left the prompt in the `ide/` directory.  Next up is to deploy the freshly-built P2 repository to the `overturetool/p2` repository.
 
