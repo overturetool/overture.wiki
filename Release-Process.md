@@ -1,10 +1,24 @@
 # Release Process
 
+## Ensuring that the codebase is ready
+
+Start with a `mvn clean -PWith-IDE -Dtycho.mode=maven` --- this is not so much to actually clean the working directory, but rather to make sure that all of the `pom.xml` files are sound.  If that succeeds, follow it with a `git clean -dfx` to clean out everything; **beware: this will kill all of the Eclipse settings, too**.
+
+Then do `mvn -Dmaven.repo.local=repository` to build the core libraries; setting the repo variable will use a new repository, and force a fresh download of everything.  Follow that with `mvn -Dmaven.repo.local=repository -Pall-platforms -f ide/pom.xml` to build the Eclipse plugins.
+
+Assuming all that was fine, do a `mvn deploy` to push the final snapshot jars to Sonatype.
+
+## Updating version numbers
+
+This is actually done by the Maven `release:prepare` target.  Pick up from “Releasing to Maven Central” below.
+
+— — — —
+
 _Before you do anything with relases,_ you will need a login to access oss.sonatype.org; get it by signing up to their [issues tracker][issues.sonatype].
 
 The reference guide for the whole process is in [the guide in Sonatype's documentation][guide].  Check section 5 in that document to make sure you can run this; check the root `pom.xml` to make sure it complies with section 6 (it should!); and make sure your local `settings.xml` conforms with the stuff in section 7a.1
 
-Some of the skeleton settings are in `overture_settings.xml`, and should be coppied into your local `~/.m2/settings.xml` file.
+Some of the skeleton settings are in `overture_settings.xml`, and should be copied into your local `~/.m2/settings.xml` file.
 
 ## Snapshot Deployment to Sonatype
 
@@ -48,7 +62,9 @@ Then, go into the `ide/` subtree and manually correct the paren pom version, add
 mvn -Dtycho.mode=maven tycho-versions:set-version -DnewVersion=2.0.4
 ```
 
-That will toast the `<version>` tag that was just added (which is fine), and update all of the relevant version numbers in the `ide/` subtree.  Also check `ide/product/overture.product` to make sure that the `osgi.instance.area.default` property is valid.  Commit this.
+That will toast the `<version>` tag that was just added to the `pom.xml` (which is fine), and update all of the relevant version numbers in the `ide/` subtree.  Also check `ide/product/overture.product` to make sure that the `osgi.instance.area.default` property is valid.  Commit this.
+
+_Actually, relative to the last sentence, just merge in the `master` branch._
 
 The following git commands will then reset the Release tag and push the release branch and tag up to GitHub.
 
