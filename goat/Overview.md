@@ -57,15 +57,7 @@ be necessary. Consult the TC reference page when in doubt.
 
 From reading this page alone, you will have seen that there some terms (such
 as core, extension, plug-in, module) that are used with different meanings in different
-contexts. In general, this guide tries to follow the source code POG so the terms are usually taken with that meaning. In most cases, it should be easy to understand what meaning is being used form the context, but it's be aware of it.
-
-
-
-
-
-
-
-
+contexts. In most cases, the meaning should be clear from the context but it's worth being aware of.
 
 
 
