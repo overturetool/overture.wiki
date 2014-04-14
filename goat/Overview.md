@@ -1,4 +1,4 @@
-This page gives a brief overview of the architecture of the Overture platform.
+This page gives a brief overview of the architecture of the Overture platform. There are two ways of looking at Overture: from a pure source code perspective based around Maven modules and from a more conceptual perspective, based around distinct functionalities. There is some overlap between the two but they are worth distinguishing.
 
 Source Code POV
 ---
@@ -56,10 +56,8 @@ be necessary. Consult the TC reference page when in doubt.
 ###### A note on terminology
 
 From reading this page alone, you will have seen that there some terms (such
-as core, extension, plug-in, module) that are used with different in different
-contexts. In general, this guide tries to follow the source code so the terms
-are usually used with that meaning. In general, you can the meaning can be
-derived easily from context but it's worth being on the lookout for this.
+as core, extension, plug-in, module) that are used with different meanings in different
+contexts. In general, this guide tries to follow the source code POG so the terms are usually taken with that meaning. In most cases, it should be easy to understand what meaning is being used form the context, but it's be aware of it.
 
 
 
