@@ -1,6 +1,6 @@
 This page gives a brief overview of the architecture of the Overture platform.
 
-Code Organization
+Source Code POV
 ---
 
 The Overture code base is grouped in two main sets of (Maven) modules:
