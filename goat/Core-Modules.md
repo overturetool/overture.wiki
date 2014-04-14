@@ -5,7 +5,7 @@ Core Architecture Overview:
 
 The core modules are written in pure Java and all their dependencies are
 managed exclusively through Maven. This makes building and working on them a
-fairly straightforward process (see [Maven-Survival-Guide] for some quick Maven
+fairly straightforward process (see [[this link|Maven-Survival-Guide]] for some quick Maven
 instructions).
 
 The diagram below shows all core modules and the relations between them.
