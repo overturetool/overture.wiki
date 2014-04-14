@@ -1,4 +1,4 @@
-##### Note: This document is still in (very) early stages of development. Please send any comments to LDC.
+##### Note: This document is still in early stages of development.
 
 Contents
 --------
