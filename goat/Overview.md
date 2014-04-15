@@ -16,16 +16,16 @@ On the other hand, some of the IDE Modules implement functionalities that are
 not available in the Core set (examples include `uml2` and `latex`). More
 details can be found in the module overviews.
 
-There are some advantages to this approach, namely the fact that the actual
-functionalities of Overture are detached from Eclipse. Therefore, should we
-ever decide to build a new user interface, migration will be easier.
+There are some advantages to this approach, namely the fact that most of the
+actual functionalities of Overture are detached from Eclipse. Therefore, should
+we ever decide to change the IDE support, migration will be easier.
 
 In general, the development of new functionalities for Overture should follow
 this pattern: implement the actual functionality in a core module and implement
 its user interface in the form of an Eclipse Plug-in that provides access to the
-core module. Any external dependencies of your plug-in should be manged through
-Maven.  If that is not possible because you have, for example, Eclipse dependencies 
-then your module cannot go in the core set.
+core module. Any external dependencies of a plug-in should be manged through
+Maven. If that is not possible because due to, for example, Eclipse dependencies 
+then the module *cannot* go in the core set.
 
 
 
