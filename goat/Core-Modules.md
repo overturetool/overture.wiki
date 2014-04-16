@@ -22,9 +22,9 @@ How that AST came to be is of no importance.
 The following figure shows an overall of the modules and their
 interdependencies. It does not match the Maven modules on a 1 to 1 basis since
 it groups a few of them (for example ``Combinatorial Testing`` represents 2
-Maven modules) and omits a handful of legacy modules (the VDMJ compatibility
-tests). But it should give you a good idea of the overall architecture of the
-Overture core.
+Maven modules). But it should give you a good idea of the overall architecture of the
+Overture core. If you're curious, [here](goat/figures/coredeps) is the whole
+thing.
 
 ![Core Modules Architecture](goat/figures/idarch.png)
 
