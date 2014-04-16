@@ -26,7 +26,7 @@ Maven modules) and omits a handful of legacy modules (the VDMJ compatibility
 tests). But it should give you a good idea of the overall architecture of the
 Overture core.
 
-![](figures/idarch.png)
+![Core Modules Architecture](goat/figures/idarch.png)
 
 Each module is explained below but here are some notes that should jump out at
 you:
