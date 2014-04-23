@@ -23,7 +23,7 @@ The following figure shows an overall view of the modules and their
 interdependencies. It does not match the Maven modules on a 1 to 1 basis since
 it groups a few of them (for example ``Combinatorial Testing`` represents 2
 Maven modules). But it should give you a good idea of the overall architecture of the
-Overture core. If you're curious, [here](goat/figures/coredeps) is the whole
+Overture core. If you're curious, [here](goat/figures/coredeps.png) is the whole
 thing.
 
 ![Core Modules Architecture](goat/figures/idarch.png)
