@@ -215,7 +215,27 @@ of type checking a tree. For them, all trees are type correct.
 **Depends on:** | `AST`, `Test Framework`, `Parser`
 **Dependency of:** | `Pro B Solver`, `POG`, `Interpreter`, `Code Generator`
 
+
+
+
+
 #### Pretty Printer
+
+This module is used for printing an AST, ie, converting it to a `String`. The
+module depends only on the `AST` and can be used by any module that wishes
+to display a tree to the user. At the moment, that includes only the `POG`. The
+module is implemented mostly as a series of visitors that walk the tree and
+produce a `String` for any given node. 
+
+Please note however, that this module is woefully outdated and incomplete.
+It's functionality can be (badly) approximated by `toString()` methods in the
+AST nodes and that is what most modules end up using.
+
+|Relation|Modules |
+-----------|------
+**Depends on:** | `AST`
+**Dependency of:** | `POG`
+
 #### POG
 #### Combinatorial Testing
 #### Code Generator
