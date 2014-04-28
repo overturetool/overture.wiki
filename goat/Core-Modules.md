@@ -1,3 +1,8 @@
+Contents
+---
+
+
+
 Core Architecture Overview:
 ---
 
@@ -175,6 +180,41 @@ other plug-ins.
 
 
 #### Typechecker
+
+This module is the follow-up to the `parser` in almost all use cases for
+Overture. It is responsible for type checking an AST which consists of
+validating the types and setting them on all nodes across the tree. Much 
+like the `parser`, there are utility methods for type checking an AST but also
+for producing a type checked tree from a VDM source. These methods are used in
+similar contexts as the ones from the `parser` and suffer from the same issues.
+There is also the fact that it's possible to build a type checked tree directly
+through the `type checker` or in two steps by using first the `parser` and then
+the `type checker`. In general, this kind of duplication only serves to muddle
+things. There should be a single way to perform such a basic and standard task.
+
+Unlike with the `parser`, the `type checker` has additional utility methods
+that are used in the production code. These methods performs various kinds of
+functionalities such, for example, testing if a given union type contains a
+boolean type. Most of these utilities are exported through the assistant system
+so they do not pose as much of an extensibility issue. However, from a
+conceptual point of view, while many of these features are crucial, they are
+not features of the `type checker` itself but rather of the VDM type system.
+
+The `type checker` should be separated into two modules: a `type checker`
+module that is only responsible for validating a tree and that would contain
+much of the visitors and code for traversing a tree; and a `type system` module
+with the various utilities that would allow a developer to more easily
+interact with the VDM type system. It's possible that these modules would be
+tightly coupled and the `type checker` would surely make extensive use of the
+`type system`. But this would allow other modules to disconnect from the 
+`type checker` which would be important since the other modules have no notion
+of type checking a tree. For them, all trees are type correct.
+
+|Relation|Modules |
+-----------|------
+**Depends on:** | `AST`, `Test Framework`, `Parser`
+**Dependency of:** | `Pro B Solver`, `POG`, `Interpreter`, `Code Generator`
+
 #### Pretty Printer
 #### POG
 #### Combinatorial Testing
