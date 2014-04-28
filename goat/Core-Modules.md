@@ -19,7 +19,7 @@ example, the ``interpreter`` should only concern itself with executing an ATS.
 How that AST came to be is of no importance.
 
 
-The following figure shows an overall view of the modules and their
+The following figure gives an idealized an overall view of the modules and their
 interdependencies. It does not match the Maven modules on a 1 to 1 basis since
 it groups a few of them (for example ``Combinatorial Testing`` represents 2
 Maven modules). But it should give you a good idea of the overall architecture of the
@@ -123,11 +123,57 @@ study the VDM grammar, available in the VDM language manual that ships with
 Overture (it can also be found in the `documentation` folder of the
 repository).
 
-
+|Relation| Modules|
+-----------|------
+**Depends on:** | None
+**Dependency of:** | `Parser`, `Type Checker`, `Pretty Printer` ,`POG`, `Combinatorial Testing`, `Code Generator`, `Interpreter`, `Pro B Solver` 
 
 
 #### Test Framework
+
+This is a support module for testing purposes. Its main functionalities are
+are to process test inputs and compare/store test results. In order to use it,
+you must subclass a ``TestCase`` and a ``TestSuite`` classes and implement
+a handful of methods for result handling. The framework itself is quite
+generic and does not actually depend on any other modules so it's usage is not
+necessarily specific to Overture/VDM. However, the framework's handling of 
+result files is compatible with other VDM tools and so it enables the usage
+of additional tests. A crash user guide is available [[here|Test-Framework]].
+
+|Relation|Modules |
+-----------|------
+**Depends on:** | None
+**Dependency of:** | `Parser`, `Type Checker`, `POG`, `Combinatorial Testing`, `Code Generator`, `Interpreter`, `Pro B Solver` 
+
+
+
 #### Parser
+
+This module is responsible for constructing an AST from VDM source files. The
+Overture parser is handwritten and while quite efficient, is challenging to
+maintain. The `parser` provides utility classes and methods to turn an input
+(`String`, `File`...) into an AST. These are used by various modules and are, in
+general, problematic since the ``parser`` should not be depended upon
+by modules that have no concept of VDM sources.  Many of these usages are
+strictly for testing purposes since the only way to construct any but the most
+trivial AST is to write a VDM source and parse it. As such we have omitted
+these connections from the idealized diagram.
+
+The parser dependency issue should be alleviated by introducing a framework to
+directly manipulate the AST for testing purposes. In addition, the dependencies
+on the parser themselves should be made looser since at the moment they exist
+as static calls to `parser` methods which makes it harder to replace/change the
+`parser`. It also makes extending the modules problematic since the static
+calls cannot easily be hooked into. In general, there should be am intermediate
+facade module to provide parsing(and type checking) functionalities to all
+other plug-ins.
+
+|Relation|Modules |
+-----------|------
+**Depends on:** | `AST`, `Test Framework`
+**Dependency of:** | `POG`, `Code Generator`
+
+
 #### Typechecker
 #### Pretty Printer
 #### POG
