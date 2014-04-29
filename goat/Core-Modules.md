@@ -1,8 +1,3 @@
-Contents
----
-
-
-
 Core Architecture Overview:
 ---
 
