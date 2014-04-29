@@ -239,9 +239,3 @@ AST nodes and that is what most modules end up using.
 
 
 
-
-###### A note on testing
-
-
-###### A note on documentation
-
