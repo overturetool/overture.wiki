@@ -171,7 +171,7 @@ other plug-ins.
 |Relation|Modules |
 -----------|------
 **Depends on:** | `AST`, `Test Framework`
-**Dependency of:** | `POG`, `Code Generator`
+**Dependency of:** | `Type Checker`, `POG`, `Code Generator`
 
 
 #### Typechecker
