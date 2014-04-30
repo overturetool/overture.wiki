@@ -255,9 +255,13 @@ code smell.
 
 #### Combinatorial Testing
 
+This module is used to generate tests for a model, based on user-specified
+traces. The module is also responsible for executing the generated tests.
+
+
 |Relation|Modules |
 -----------|------
-**Depends on:** | `AST`, `Pretty Printer`, `Type Checker`, `Parser`, `Test Framework`
+**Depends on:** | `Interpreter`
 **Dependency of:** | None 
 
 
