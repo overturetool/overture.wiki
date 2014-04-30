@@ -240,8 +240,7 @@ AST nodes and that is what most modules end up using.
 This module is used for generating Proof Obligations for a VDM model that, if discharged, ensure the internal consistency of the model. The `POG` is particular
 in the sense that both its input and output are ASTs.
 
-The `POG` relies on the `type checker` for interacting with the VDM type system
-and the `Parser` for testing purposes, both of which are considered a bad
+The `POG` relies on the `Type Checker` for interacting with the VDM type system and the `Parser` for testing purposes, both of which are considered a bad
 code smell.
 
 |Relation|Modules |
@@ -266,6 +265,19 @@ traces. The module is also responsible for executing the generated tests.
 
 
 #### Code Generator
+
+This module is responsible for generating source code (Java/C++...) based
+off a VDM model. It is still in early stages of development and subject to
+heavy changes.
+
+The `Code Generator` relies on the `Type Checker` for interacting with the VDM type system and the `Parser` and `Interpreter` for testing purposes, all of which are considered a bad code smell.
+
+
+|Relation|Modules |
+-----------|------
+**Depends on:** | `AST`, `Parser`, `Type Checker`, `Interpreter`
+**Dependency of:** | None 
+
 #### Interpreter
 #### ProB Solver
 
