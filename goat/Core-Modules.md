@@ -278,8 +278,32 @@ The `Code Generator` relies on the `Type Checker` for interacting with the VDM t
 **Depends on:** | `AST`, `Parser`, `Type Checker`, `Interpreter`
 **Dependency of:** | None 
 
+
+
+
+
 #### Interpreter
+
+This module is responsible for executing VDM models and interacting with the
+user. Because it interacts with the user, it also implements significant
+portions of the command line interface, such as access to the `POG`. This
+is considered a code smell.
+
+
+|Relation|Modules |
+-----------|------
+**Depends on:** | `AST`, `Type Checker`, `POG`, `Test Framework`
+**Dependency of:** | `Combinatorial Testing`, `Pro B Solver`
+
+
+
+
+
 #### ProB Solver
 
 
 
+|Relation|Modules |
+-----------|------
+**Depends on:** | `AST`, `Type Checker`, `Interpreter` 
+**Dependency of:** | None 
