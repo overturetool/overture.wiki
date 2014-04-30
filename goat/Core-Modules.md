@@ -301,6 +301,13 @@ is considered a code smell.
 
 #### ProB Solver
 
+This module integrates Overture with the [Prob B](http://www.stups.uni-duesseldorf.de/ProB) tool to enable the execution of implicit VDM definitions.
+
+This module is composed of two sub-modules. One of them implements the actual
+Pro B connection. The other provides integration between the Pro B Connection
+and the `Interpreter` in order to execute the models. This is a potential
+alternative to organize the core modules with various integration modules
+instead of the single orchestration module.
 
 
 |Relation|Modules |
