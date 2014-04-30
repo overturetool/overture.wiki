@@ -231,8 +231,36 @@ AST nodes and that is what most modules end up using.
 **Depends on:** | `AST`
 **Dependency of:** | `POG`
 
+
+
+
+
 #### POG
+
+This module is used for generating Proof Obligations for a VDM model that, if discharged, ensure the internal consistency of the model. The `POG` is particular
+in the sense that both its input and output are ASTs.
+
+The `POG` relies on the `type checker` for interacting with the VDM type system
+and the `Parser` for testing purposes, both of which are considered a bad
+code smell.
+
+|Relation|Modules |
+-----------|------
+**Depends on:** | `AST`, `Pretty Printer`, `Type Checker`, `Parser`, `Test Framework`
+**Dependency of:** | None 
+
+
+
+
+
 #### Combinatorial Testing
+
+|Relation|Modules |
+-----------|------
+**Depends on:** | `AST`, `Pretty Printer`, `Type Checker`, `Parser`, `Test Framework`
+**Dependency of:** | None 
+
+
 #### Code Generator
 #### Interpreter
 #### ProB Solver
