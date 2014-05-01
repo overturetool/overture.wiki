@@ -10,4 +10,4 @@ platform
 3.[Core Modules](core-modules) walks trough the core modules and their overall
 architecture
 
-4.[IDE Modules](ide-modules) will explain the IDE architecture... somehow 
+4.[IDE Modules](ide-modules) explains the Eclipse-based IDE architecture 
