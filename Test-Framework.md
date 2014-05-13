@@ -57,20 +57,24 @@ The framework is based on JUnit 4. You can either run it from Eclipse as any oth
 
 Updating results
 --
-Test results are automatically generated and maintained by the framework. When you run the tests, you can either compare them to existing result files or generate new ones. To update results, simply add the following line to the `suite()` method:
+Test results are automatically generated and maintained by the framework. For the `type checker`, `interpreter` and `pog`, when you run the tests, you can either compare them to existing result files or generate new ones. To update results, simply execute the tests with the override property. 
 
-```java
-   org.overture.test.framework.Properties.recordTestResults=true;
-```
+To do this run the tests under Maven with `mvn test -Dtests.ID.override.TYPE`. You can also pass the
+property as a VM argument in Eclipse. The `ID` and `TYPE` fields are used to identify which tests you want to override results for. 
 
-Then run the tests (`mvn test`). The test output for that suite will overwrite the old results. Remember to set the property back to false (or simply remove the line).
+`ID` can be `tc` for the type checker, `po` for the POG and `interpreter` for the interpreter. `TYPE` refers to the type of tests you want to override such as `sl` or `all`. You can check the `getPropertyID()` method on the various test cases to find out more possibilities.
+
+So, for example, to regenerate all type checker test results use `-Dtests.tc.override.all`.
+Or, to regenerate all SL POG test results use `-Dtests.po.override.sl`.
+
+
 
 
 Expanding a test suite
 --
 Once a test suite is up an running, you may simply want to expand its coverage by adding more inputs to it. This is very easy. Simply go to that suite's relevant resource folder and create additional VDM files there.
-For reference, here are the main resource folders for the type checker, interpreter and POG modules. These three 
-use the test framework the most.
+For reference, here are the main resource folders for the type checker, interpreter and POG modules. These three use the test framework the most.
+
 * `src/test/resources/classes` for VDMpp files 
 * `src/test/resources/classesRT` for VDM-RT files
 * `src/test/resources/expressions` for files with plain VDM expressions (TC and interpreter only)
