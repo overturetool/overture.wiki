@@ -173,6 +173,7 @@ other plug-ins.
 **Depends on:** | `AST`, `Test Framework`
 **Dependency of:** | `Type Checker`, `POG`, `Code Generator`
 
+---
 
 #### Type Checker
 
