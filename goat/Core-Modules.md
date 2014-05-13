@@ -11,28 +11,28 @@ The ``AST`` is an in-memory representation of the VDM model being worked on.
 The ``Parser`` is responsible for reading a VDM source and constructing its
 tree.  The ``Type Checker`` is responsible for validating a tree. Practically
 all use cases for Overture involve a type checked AST. However, most modules
-should not need to should not need to interact with the ``Parser`` nor the
-``Type Checker`` (but see further below) but rather have a type checked AST
+should not need to interact with the ``Parser`` nor the
+``Type Checker`` (but see further below) and instead should have a type checked AST
 provided to them. The task of constructing this AST should fall to an overall
 core module and only comes into play when interacting with the user. For
-example, the ``interpreter`` should only concern itself with executing an ATS.
-How that AST came to be is of no importance.
+example, the ``interpreter`` should only concern itself with executing an AST.
+How that AST came to be is of no importance to the interpreter.
 
 
 The following figure gives an idealized an overall view of the modules and their
 interdependencies. It does not match the Maven modules on a 1 to 1 basis since
 it groups a few of them (for example ``Combinatorial Testing`` represents 2
-Maven modules). But it should give you a good idea of the overall architecture of the
+Maven modules), But it should give you a good idea of the overall architecture of the
 Overture core. If you're curious, [here](goat/figures/coredeps.png) is the whole
 thing.
 
 ![Core Modules Architecture](goat/figures/idarch.png)
 
-Each module is explained below but here are some notes that should jump out at
-you:
+Each module is explained below but there are some points worth making right
+away: 
 
-* Most modules interact only with the AST (either to build/analyze it) and with
-  the
+* Most modules should interact only with the AST (either to build/analyze it) and with
+  the `Test Framework`.
 * The ``Test Framework`` consists of some utility methods to use VDM sources as
   inputs and XML files as results. Most modules use it for testing, as
   expected.
@@ -98,7 +98,7 @@ Overture.  This module also has no impact on the Overture architecture.
 
 #### AST
 This is the central module of Overture. The ``AST`` module provides a series of
-classes that implement a AST for VDM. It consists mainly of node classes (the
+classes that implement an AST for VDM. It consists mainly of node classes (the
 ``INode`` hierarchy) that represent the nodes of the tree and a series
 of abstract visitors that can be subclassed in order to implement new
 functionality visitors. Both the nodes and visitors are generated automatically 
@@ -117,7 +117,7 @@ present in a VDM grammar.
 
 As for the tree itself, it is very large and complex (around 300 nodes). This
 is because VDM itself is a rather large language (3 dialects) with a lot of
-syntax and the Overture tree follows the grammar very closely, on a practically
+syntax and the Overture tree follows the grammar very closely, practically on a 
 1-to-1 basis.  As such the best way to familiarize yourself with the tree is to
 study the VDM grammar, available in the VDM language manual that ships with
 Overture (it can also be found in the `documentation` folder of the
@@ -164,7 +164,7 @@ directly manipulate the AST for testing purposes. In addition, the dependencies
 on the parser themselves should be made looser since at the moment they exist
 as static calls to `parser` methods which makes it harder to replace/change the
 `parser`. It also makes extending the modules problematic since the static
-calls cannot easily be hooked into. In general, there should be am intermediate
+calls cannot easily be hooked into. In general, there should be an intermediate
 facade module to provide parsing(and type checking) functionalities to all
 other plug-ins.
 
@@ -174,9 +174,9 @@ other plug-ins.
 **Dependency of:** | `Type Checker`, `POG`, `Code Generator`
 
 
-#### Typechecker
+#### Type Checker
 
-This module is the follow-up to the `parser` in almost all use cases for
+This module is used following the `parser` in almost all use cases for
 Overture. It is responsible for type checking an AST which consists of
 validating the types and setting them on all nodes across the tree. Much 
 like the `parser`, there are utility methods for type checking an AST but also
@@ -188,8 +188,8 @@ the `type checker`. In general, this kind of duplication only serves to muddle
 things. There should be a single way to perform such a basic and standard task.
 
 Unlike with the `parser`, the `type checker` has additional utility methods
-that are used in the production code. These methods performs various kinds of
-functionalities such, for example, testing if a given union type contains a
+that are used in the production code. These methods perform various kinds of
+functionalities such as, for example, testing if a given union type contains a
 boolean type. Most of these utilities are exported through the assistant system
 so they do not pose as much of an extensibility issue. However, from a
 conceptual point of view, while many of these features are crucial, they are
@@ -197,7 +197,7 @@ not features of the `type checker` itself but rather of the VDM type system.
 
 The `type checker` should be separated into two modules: a `type checker`
 module that is only responsible for validating a tree and that would contain
-much of the visitors and code for traversing a tree; and a `type system` module
+most of the visitors and code for traversing a tree; and a `type system` module
 with the various utilities that would allow a developer to more easily
 interact with the VDM type system. It's possible that these modules would be
 tightly coupled and the `type checker` would surely make extensive use of the
@@ -222,7 +222,7 @@ to display a tree to the user. At the moment, that includes only the `POG`. The
 module is implemented mostly as a series of visitors that walk the tree and
 produce a `String` for any given node. 
 
-Please note however, that this module is woefully outdated and incomplete.
+Please note however, that this module is very outdated and incomplete.
 It's functionality can be (badly) approximated by `toString()` methods in the
 AST nodes and that is what most modules end up using.
 

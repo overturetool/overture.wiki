@@ -1,11 +1,15 @@
-This page gives a brief overview of the architecture of the Overture platform. There are two ways of looking at Overture: from a pure source code perspective based around Maven modules and from a more conceptual perspective, based around distinct functionalities. There is some overlap between the two but they are worth distinguishing.
+This page gives a brief overview of the architecture of the Overture platform. The components or modules of the Overture architecture can be categorized according to two points of view on the code base: 
+* **Source Code POV:** each architecture module corresponds to a Maven module.
+* **Functionality POG:** more conceptual overview; blurs the lines between
+  modules and simply considers distinct, high-level functionalities.
 
 Source Code POV
 ---
 
 The Overture code base is grouped in two main sets of (Maven) modules:
 * Core Modules implement and provide the various functionalities of the tool
-* IDE Modules are responsible for the User Interface and are heavily based on plug-ins.
+* IDE Modules are responsible for the User Interface and are heavily based on 
+[Eclipse] [2] plug-ins.
 
 In theory this should enforce strong separation of concerns --- the Core
 modules implement functionality and the IDE Modules implement the user
@@ -16,7 +20,8 @@ On the other hand, some of the IDE Modules implement functionalities that are
 not available in the Core set (examples include `uml2` and `latex`). More
 details can be found in the module overviews.
 
-There are some advantages to this approach, namely the fact that most of the
+There are some advantages to the code into functionality modules and
+IDE modules. Namely the fact that most of the
 actual functionalities of Overture are detached from Eclipse. Therefore, should
 we ever decide to change the IDE support, migration will be easier.
 
@@ -24,8 +29,8 @@ In general, the development of new functionalities for Overture should follow
 this pattern: implement the actual functionality in a core module and implement
 its user interface in the form of an Eclipse Plug-in that provides access to the
 core module. Any external dependencies of a plug-in should be manged through
-Maven. If that is not possible because due to, for example, Eclipse dependencies 
-then the module *cannot* go in the core set.
+Maven. If that is not possible due to, for example, Eclipse dependencies that
+cannot be built with Maven, then the module *cannot* go in the core set.
 
 
 
@@ -36,7 +41,7 @@ In terms of functionality, Overture can be split into core functionalities
 and plug-ins (keep in mind that this is **not** the same as the core and IDE
 module sets). The core functionality is implemented by the parser, type checker
 and AST. The parser and type checker construct and validate an AST that
-represents the VDM module being worked on. These 3 modules are considered the
+represents the VDM model being worked on. These 3 modules are considered the
 core because they do not make sense on their own. Every functionality in
 Overture requires a valid AST to work and these 3 modules are responsible for
 providing it.
@@ -57,12 +62,13 @@ be necessary. Consult the TC reference page when in doubt.
 
 From reading this page alone, you will have seen that there some terms (such
 as core, extension, plug-in, module) that are used with different meanings in different
-contexts. In most cases, the meaning should be clear from the context but it's worth being aware of.
+contexts. In most cases, the meaning should be clear from the context but it's something worth being aware of.
 
 
 
 
 [1]: http://eclipse.org/tycho/
+[2]: http://eclipse.org
 
 
 
