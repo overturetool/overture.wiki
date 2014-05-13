@@ -91,10 +91,14 @@ Overture jar. They are not actually connected to any of the modules so their
 influence on the architecture is none. Still, they are mentioned for
 completeness' sake.
 
+---
+
 #### GUI Builder
 This is an externally developed that is currently being bundled together with
 Overture.  This module also has no impact on the Overture architecture.
 
+
+---
 
 #### AST
 This is the central module of Overture. The ``AST`` module provides a series of
@@ -129,6 +133,8 @@ repository).
 **Dependency of:** | `Parser`, `Type Checker`, `Pretty Printer` ,`POG`, `Combinatorial Testing`, `Code Generator`, `Interpreter`, `Pro B Solver` 
 
 
+---
+
 #### Test Framework
 
 This is a support module for testing purposes. Its main functionalities are
@@ -146,6 +152,8 @@ of additional tests. A crash user guide is available [[here|Test-Framework]].
 **Dependency of:** | `Parser`, `Type Checker`, `POG`, `Combinatorial Testing`, `Code Generator`, `Interpreter`, `Pro B Solver` 
 
 
+
+---
 
 #### Parser
 
@@ -215,6 +223,8 @@ of type checking a tree. For them, all trees are type correct.
 
 
 
+---
+
 #### Pretty Printer
 
 This module is used for printing an AST, ie, converting it to a `String`. The
@@ -236,6 +246,8 @@ AST nodes and that is what most modules end up using.
 
 
 
+---
+
 #### POG
 
 This module is used for generating Proof Obligations for a VDM model that, if discharged, ensure the internal consistency of the model. The `POG` is particular
@@ -253,6 +265,8 @@ code smell.
 
 
 
+---
+
 #### Combinatorial Testing
 
 This module is used to generate tests for a model, based on user-specified
@@ -264,6 +278,8 @@ traces. The module is also responsible for executing the generated tests.
 **Depends on:** | `Interpreter`
 **Dependency of:** | None 
 
+
+---
 
 #### Code Generator
 
@@ -283,6 +299,8 @@ The `Code Generator` relies on the `Type Checker` for interacting with the VDM t
 
 
 
+---
+
 #### Interpreter
 
 This module is responsible for executing VDM models and interacting with the
@@ -299,6 +317,8 @@ is considered a code smell.
 
 
 
+
+---
 
 #### ProB Solver
 
