@@ -16,9 +16,9 @@ Here is a quick example of a  root visitor dispatching to 3 subvisitors:
 
 public class RootVisitor extends AnalysisAdaptor {
 
-	AnalysisAdaptor expVisitor = new ExampleExpVisitor(this);
-	AnalysisAdaptor defVisitor = new ExampleDefVisitor(this);
-	AnalysisAdaptor stmVisitor = new ExampleStmVisitor(this);
+	AnalysisAdaptor expVisitor = new ExpVisitor(this);
+	AnalysisAdaptor defVisitor = new DefVisitor(this);
+	AnalysisAdaptor stmVisitor = new StmVisitor(this);
 
 	@Override
 	public void defaultPExp(PExp node) throws AnalysisException {
