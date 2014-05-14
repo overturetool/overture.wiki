@@ -64,7 +64,7 @@ Almost all Overture modules need to to interact with the ``AST``. However,
 direct interaction with the tree is **highly discouraged**. This should be
 done with the visitor pattern. The ``AST`` contains a series of abstract
 visitors and interfaces that can be subclassed as necessary. See the 
-[[Visitor Guide|Visitor-Guide]] for details of how to build and use visitors.
+[[Visitor Guide|Visitor-How-To]] for details of how to build and use visitors.
 
 The base functionality of most modules is implemented as a series of visitors.
 For, example the ``Type Checker`` consists of visitors that 
