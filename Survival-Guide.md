@@ -4,7 +4,7 @@ This page links to essential information for developers. If you're lost, this is
 
 
 ### Coding
-* [[Visitor How To]] 
+* [[General Information on Visitors | Visitor-How-To]] 
 * [[Organizing Visitors]]
  
 
