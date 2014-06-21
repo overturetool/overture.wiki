@@ -1,4 +1,3 @@
-
 Overture has a fairly large code base (near 500k LoC) spread across
 multiple modules and implementing many different functionalities. It's easy
 for new (and even experienced developers) to get lost.  This document
@@ -24,7 +23,15 @@ how your plug-in fits into the overall architecture.
 
 History
 ---
-Coming soon...
+In order to help raise the popularity of formal modeling techniques in industrial
+software engineering projects, a group of people (namely John Fitzgerald,
+Paul Mukherjee, Peter Gorm Larsen, Nico Plat and Marcel Verhoef)
+started in 2003 the initiative of the Overture project. The objective of the
+Overture project is to provide an industrial-strength, open source tool set to
+allow the use of precise abstract models (expressed in the Overture Modeling
+Language) in software development, and to foster an environment that
+allows researchers and other interested parties to experiment with modifications
+and extensions to the tool. 
 
 
 
