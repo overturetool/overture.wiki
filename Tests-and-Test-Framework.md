@@ -1,6 +1,6 @@
-This page is a quick guide on how to use the overture test framework. The framework is quite idiosyncratic for a variety of reasons but once you get the hang of it, it can be quite useful.  The test framework is in `core/testframework`. Have a look around if you have any questions.  
+This page is a quick guide on how to write tests for overture. Mostly, you will rely on the Test Framework. The framework is quite idiosyncratic for a variety of reasons but once you get the hang of it, it can be quite useful.  The test framework is in `core/testframework`. Have a look around if you have any questions.  
 
-We plan to develop a new one but until then this should help.
+We plan to develop a new one but until then this should help. Some developers also use custom test frameworks for their stuff. But we should standardize testing at some point.
 
 
 Setting up a test suite
@@ -83,4 +83,4 @@ For reference, here are the main resource folders for the type checker, interpre
 
 UI Testing
 ---
-If running the tests on a terminal with no graphics enabled then disable the UI test profile `ui-tests`. The maven argument for this is `-P ui-tests`. For example": `mvn tests -P !ui-tests` .
+If running the tests on a terminal with no graphics enabled then disable the UI test profile `ui-tests`. The maven argument for this is `-P ui-tests`. For example": `mvn tests -P !ui-tests`.
