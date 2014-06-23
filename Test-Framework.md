@@ -81,5 +81,6 @@ For reference, here are the main resource folders for the type checker, interpre
 * `src/test/resources/modules` for VDM-SL files
 
 
-
-
+UI Testing
+---
+If running the tests on a terminal with no graphics enabled then disable the UI test profile `ui-tests`. The maven argument for this is `-P ui-tests`. For example": `mvn tests -P !ui-tests` .
