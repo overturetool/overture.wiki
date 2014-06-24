@@ -53,7 +53,9 @@ Running the tests
 --
 The framework is based on JUnit 4. You can either run it from Eclipse as any other test (`Run As > JUnit Test`). Or you can run it with Maven - simply `cd` to the module folder and invoke `mvn test`.
 
+To run tests with additional input sources from outside the repository, use `mvn test -DexternalTestsPath=/path/to/tests/`
 
+If running the tests on a terminal with no graphics enabled then disable the UI test profile `ui-tests`. The maven argument for this is `-P ui-tests`. For example": `mvn test -P !ui-tests`.
 
 Updating results
 --
@@ -80,7 +82,3 @@ For reference, here are the main resource folders for the type checker, interpre
 * `src/test/resources/expressions` for files with plain VDM expressions (TC and interpreter only)
 * `src/test/resources/modules` for VDM-SL files
 
-
-UI Testing
----
-If running the tests on a terminal with no graphics enabled then disable the UI test profile `ui-tests`. The maven argument for this is `-P ui-tests`. For example": `mvn tests -P !ui-tests`.
