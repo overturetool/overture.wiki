@@ -5,7 +5,7 @@ Clone the main Overture repository ([overture](https://github.com/overturetool/o
 git clone https://github.com/overturetool/overture.git <target directory>
 ~~~
 
-The development branch should be checked out after cloning but, if not, you can switch to it with:
+The development branch should already be checked out after you clone. In case it isn't, you can switch to it with:
 ~~~
 git checkout development
 ~~~
