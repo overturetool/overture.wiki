@@ -14,3 +14,5 @@ This page links to essential information for developers. If you're lost, this is
 
 ### Building
 * [[Maven Survival Guide]]
+* [[Checking out and Building Overture]]
+* [[Eclipse Setup]]
