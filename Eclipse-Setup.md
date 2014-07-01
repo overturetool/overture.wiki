@@ -41,6 +41,8 @@ There are many projects in Overture so it is worth it to organize them into Ecli
 *plugins - projects in <tt> /ide/plugins </tt>
 *ide - the main ide projects mentioned above
 
+
+
 http://wiki.overturetool.org/index.php/Development_Environment
 
 http://wiki.overturetool.org/index.php/Building_the_Overture_Platform_in_Eclipse
