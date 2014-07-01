@@ -17,7 +17,12 @@ It is required that the tool have been build using maven as described at [the ch
 Start Eclipse with Maven support and create a workspace. Then:
 
 1. Open `Files->Import...` and then select `Maven/Existing Maven Projects`
-2. Select the projects of interest to import. We recommend to '''only import the leafs of the tree''' to minimize the number of imported projects (the roots are empty projects anyway)[[Image:EclipseMavenImportProjects.png|thumb|Maven Projects Import dialog]] Also keep in mind that there are multiple dependencies among projects so you must import a complete set of projects for the tool to compile in Eclipse.
+2. Select the projects of interest to import. We recommend to '''only import the leafs of the tree''' to 
+minimize the number of imported projects (the roots are empty projects anyway)
+
+![](https://raw.githubusercontent.com/wiki/overturetool/overture/figures/800px-EclipseMavenImportProjects.png) 
+
+Also keep in mind that there are multiple dependencies among projects so you must import a complete set of projects for the tool to compile in Eclipse.
  1. From the core projects, import the following: 
    * ast
     * parser
@@ -41,8 +46,13 @@ There are many projects in Overture so it is worth it to organize them into Ecli
 *plugins - projects in <tt> /ide/plugins </tt>
 *ide - the main ide projects mentioned above
 
+## Troubleshooting
+* The project configuration is out of sync.
+ * This is fixed by selecting the project and using the context menu: `Maven->Update Project configuration`.
+* Dependency errors such as `import cannot be resolved` , `Bundle cannot be resolved`, etc.
+ * You have not imported all of a project's dependencies. Check the pom.xml files for the projects with errors and make sure you have imported all their dependencies.
 
-
+<!-- imported from
 http://wiki.overturetool.org/index.php/Development_Environment
 
-http://wiki.overturetool.org/index.php/Building_the_Overture_Platform_in_Eclipse
+http://wiki.overturetool.org/index.php/Building_the_Overture_Platform_in_Eclipse -->
