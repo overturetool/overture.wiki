@@ -13,6 +13,6 @@ This page links to essential information for developers. If you're lost, this is
 * [[Remote Debugging]]
 
 ### Building
-* [[Maven Survival Guide]]
 * [[Checkout and Build Overture]]
 * [[Eclipse Setup]]
+* [[Maven Survival Guide]]
