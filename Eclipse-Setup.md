@@ -1,4 +1,45 @@
-Import from
+## Eclipse Setup
+1. Download the standard version of Eclipse available at [Eclipse.org](http://www.eclipse.org/downloads)
+2. Unzip and launch eclipse
+3. Go to `Help->Install New Software...` and install the following:
+  1. m2e - Maven Integration for Eclipse
+  2. (optional) UML2 Extender SDK
+  3. (optional) Graphical Editing Framework GEF
+
+### Other Recommended Plugins: 
+* FindBugs Update site http://findbugs.cs.umd.edu/eclipse
+* Sleak Update site http://www.eclipse.org/swt/updates/3.8 more info [here](http://www.eclipse.org/swt/tools.php)
+
+## Overture Import into Eclipse
+It is required that the tool have been build using maven as described at [the check out page](https://github.com/overturetool/overture/wiki/Checking-out-and-Building-Overture)
+
+
+Start Eclipse with Maven support and create a workspace. Then:
+
+1. Open `Files->Import...` and then select `Maven/Existing Maven Projects`
+2. Select the projects of interest to import. We recommend to '''only import the leafs of the tree''' to minimize the number of imported projects (the roots are empty projects anyway)[[Image:EclipseMavenImportProjects.png|thumb|Maven Projects Import dialog]] Also keep in mind that there are multiple dependencies among projects so you must import a complete set of projects for the tool to compile in Eclipse.
+ 1. From the core projects, import the following: 
+   * ast
+    * parser
+    * typechecker
+    * any other desired projects and their dependencies. 
+ 2. From the ide projects, import the following:
+    * core
+    * ui
+    * builders.vdmj
+    * parsers.vdmj
+    * vdmpp projects (core, ui, debug)
+    * vdmrt projects (core, ui, debug)
+    * vdmsl projects (core, ui, debug)
+    * product
+    * any other desired projects
+
+
+There are many projects in Overture so it is worth it to organize them into Eclipse working sets. We recommend the following setup:
+*core - All projects imported from <tt>/core</tt>
+*features - projects in <tt> /ide/features</tt> 
+*plugins - projects in <tt> /ide/plugins </tt>
+*ide - the main ide projects mentioned above
 
 http://wiki.overturetool.org/index.php/Development_Environment
 
