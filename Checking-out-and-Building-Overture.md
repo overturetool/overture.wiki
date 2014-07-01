@@ -7,6 +7,8 @@ git checkout development
 ~~~
 
 ## Building the Tool
+The build system used is Maven and requires version 3.x. 
+
 To build the core binaries, type the following command from the project root:
 ~~~
 mvn install -PWith-IDE
