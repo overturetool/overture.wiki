@@ -49,7 +49,7 @@ This pages list the various branches in the project. If you start a new branch o
 
 ### VDMJ Branches
 
-* These branches are based on Nick Battle's VDMJ core and have more or less been archived. While we shake out the last bugs in the new codebase, and while Nick transitions, we're using the `vdmj/` branch prefix to track changes in the VDMJ code.  Eventually we expect this to move into the `overturetool/cold-storage` repository.*
+*These branches are based on Nick Battle's VDMJ core and have more or less been archived. While we shake out the last bugs in the new codebase, and while Nick transitions, we're using the `vdmj/` branch prefix to track changes in the VDMJ code.  Eventually we expect this to move into the `overturetool/cold-storage` repository.*
 
 | Branch Name        | Owner         | Notes |
 |--------------------|---------------|-------|
