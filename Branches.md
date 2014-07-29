@@ -17,7 +17,7 @@ This pages list the various branches in the project. If you start a new branch o
 |---------------------|-----------------|-------|
 | `cpusleep`          | @peter-wvj      | CPU sleep feature in VDM-RT
 | `docs`              | @pglvdm         | Documentation for the Overture Tool
-| `newpog`            | @ldcouto        | New AST-based POG development
+| `prettyprinter`     | @ldcouto        | Visitor-based pretty printer
 
 
 ### User Branch Prefixes
