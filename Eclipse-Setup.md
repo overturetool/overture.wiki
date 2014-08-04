@@ -11,7 +11,7 @@
 * Sleak Update site http://www.eclipse.org/swt/updates/3.8 more info [here](http://www.eclipse.org/swt/tools.php)
 
 ## Overture Import into Eclipse
-It is required that the tool have been build using maven as described at [the check out page](https://github.com/overturetool/overture/wiki/Checking-out-and-Building-Overture)
+It is required that the tool have been build using maven as described at [the check out page](https://github.com/overturetool/overture/wiki/Checkout-and-Build-Overture)
 
 
 Start Eclipse with Maven support and create a workspace. Then:
