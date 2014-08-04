@@ -1,7 +1,7 @@
 ## Eclipse Setup
 1. Download the standard version of Eclipse available at [Eclipse.org](http://www.eclipse.org/downloads)
 2. Unzip and launch eclipse
-3. Go to `Help->Install New Software...` and install the following from the update site for the downloaded version of eclipse (http://download.eclipse.org/releases/ "current version"):
+3. Go to `Help->Install New Software...` and install the following from the update site for the downloaded version of eclipse (http://download.eclipse.org/releases/ "current version name"):
   1. m2e - Maven Integration for Eclipse
   2. (optional) UML2 Extender SDK
   3. (optional) Graphical Editing Framework GEF
