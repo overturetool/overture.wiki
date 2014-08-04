@@ -4,7 +4,7 @@
 3. Go to `Help->Install New Software...` and install the following:
   1. m2e - Maven Integration for Eclipse
   2. (optional) UML2 Extender SDK
-  3. (optional) Graphical Editing Framework GEF
+  3. (optional) Graphical Editing Framework GEF (http://download.eclipse.org/tools/gef/updates/releases/)
 
 ### Other Recommended Plugins: 
 * FindBugs Update site http://findbugs.cs.umd.edu/eclipse
