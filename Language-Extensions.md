@@ -1,5 +1,5 @@
 ## TOC
-1. [Introduction](Language-Extensions#Introduction)
+1. [Introduction](Language-Extensions#introduction)
 * [Grammar Definitions Extension](Language-Extensions#Grammar-Definition-Extension)
 * [AST Extension](Language-Extensions#AST-Extension)
 * [Parser Extension](Language-Extensions#Parser-Extension)
