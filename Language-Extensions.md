@@ -4,7 +4,7 @@
 * [AST Extension](Language-Extensions#ast-extension)
 * [Parser Extension](Language-Extensions#parser-extension)
 * [Type Checker Extension](Language-Extensions#type-checker-extension)
-* [Misc Notes](Language-Extensions#Final-Notes)
+* [Misc Notes](Language-Extensions#final-notes)
 
 
 
@@ -23,7 +23,7 @@ At this point, your definitions should correctly show up in the AST and you can 
 about the environment in concurrent executions) but that's not terribly important right now.
 
 
-# Grammar Definition Extension
+# Grammar Definitions Extension
 The VDM grammar is defined in the language manual (can be found in the documentation folder and also
 ships as part of Overture). If you are extending the language, it's nice to define how exactly the extension looks like. It's enough to do this as a note. Simply copy the affected grammar and add your changes in **bold**. If you add entire new definitions to the grammar, add them in regular font.
 
