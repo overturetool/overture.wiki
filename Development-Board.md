@@ -13,7 +13,7 @@ More specifically, the board has the following responsibilities
 * Answer questions on the code, whether from direct knowledge or by pointing to the right person
 * Approve code from remote collaborators
 * Provide feedback on major decisions
-* Track and maintain information on Overture [[Code Tasks]]
+* Track the [Code Tasks](https://github.com/overturetool/overture/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
 * Assist on major code projects (ex: migration to GitHub)
 
 
