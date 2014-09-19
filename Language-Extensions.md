@@ -1,9 +1,9 @@
 ## TOC
 1. [Introduction](Language-Extensions#introduction)
-* [Grammar Definitions Extension](Language-Extensions#Grammar-Definition-Extension)
-* [AST Extension](Language-Extensions#AST-Extension)
-* [Parser Extension](Language-Extensions#Parser-Extension)
-* [Type Checker Extension](Language-Extensions#Type-Checker-Extension)
+* [Grammar Definitions Extension](Language-Extensions#grammar-definition-extension)
+* [AST Extension](Language-Extensions#ast-extension)
+* [Parser Extension](Language-Extensions#parser-extension)
+* [Type Checker Extension](Language-Extensions#type-checker-extension)
 * [Misc Notes](Language-Extensions#Final-Notes)
 
 
@@ -14,10 +14,10 @@ In addition to contributing new plugins to Overture, you can also extend the VDM
 
 Essentially, you have to:
 
-1. [extend the relevant grammar definitions](Language-Extensions#1.-Grammar-Definition-Extension)
-* [add the new nodes to the AST](Language-Extensions#1.-Grammar-Definition-Extension)
-* [extend the parser to construct your new definitions](Language-Extensions#1.-Grammar-Definition-Extension)
-* [extend the type checker to validate the definitions](Language-Extensions#1.-Grammar-Definition-Extension)
+1. extend the relevant grammar definitions
+* add the new nodes to the AST]
+* extend the parser to construct your new definitions
+* extend the type checker to validate the definitions
 
 At this point, your definitions should correctly show up in the AST and you can use them for whatever purpose you want. Let's go through each of the above steps in detail. As an example, we'll add a new element to the language: a rely condition (keyword `rely`). This condition applies only to operations and has the same syntax as a post condition. Its use is related to concurrency (it describes the assumptions an operation can make
 about the environment in concurrent executions) but that's not terribly important right now.
