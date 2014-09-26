@@ -1,4 +1,4 @@
-Language Extension guide:✔
+Language Extension guide:[[done | Language-Extensions]]
 ---
 * explain basic, common steps, behind adding a language extension to overture
 * specify the new grammar
@@ -6,7 +6,7 @@ Language Extension guide:✔
 * update parser and TC
 * use R/G as example
 
-Visitor Guide:
+Visitor Guide: [[done | Visitor-Guide]]
 ---
 * explain idea of visitor pattern and how to apply a visitor
 * distinguish between case/default/etc. and how the narrower one gets applied 
