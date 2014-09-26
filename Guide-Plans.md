@@ -1,4 +1,4 @@
-Language Extension guide:[[done | Language-Extensions]]
+Language Extensions:[[done | Language-Extensions]]
 ---
 * explain basic, common steps, behind adding a language extension to overture
 * specify the new grammar
