@@ -1,3 +1,11 @@
+Language Extension guide:✔
+---
+* explain basic, common steps, behind adding a language extension to overture
+* specify the new grammar
+* extend the AST specification
+* update parser and TC
+* use R/G as example
+
 Visitor Guide:
 ---
 * explain idea of visitor pattern and how to apply a visitor
