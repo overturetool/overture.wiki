@@ -7,6 +7,14 @@ Visitor Guide:
 * mention the create return value methods since they always have to be implemented
 
 
+Tour of the AST:
+---
+* Relate it to the VDM grammar
+* Discuss the main families
+* Distinguish between children and graphs
+* Importance of preserving the AST (clone a lot!)
+* *weird* side-effects when setting new nodes 
+
 Advanced Visitor Guide:
 ---
 * talk about the difference between subclassing and implementing interfaces
