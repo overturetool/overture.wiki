@@ -7,6 +7,10 @@ Visitor Guide:
 * mention the create return value methods since they always have to be implemented
 
 
+Exercise Project:
+---
+Special Eclipse project with pre-loaded code and tests to perform the tutorial exercises.
+
 Tour of the AST:
 ---
 * Relate it to the VDM grammar
