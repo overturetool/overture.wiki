@@ -1,4 +1,3 @@
-
 *Note: This guide assumes basic knowledge of the structure of the Overture AST.
 An AST guide is forthcoming but until then the best source is the VDM language
 manual, bundled with the tool or available in the `documentation` folder of
@@ -29,7 +28,7 @@ marked as a visitor in order for the AST classes to accept it. The easiest
 way to do this is to subclass the `AnalysisAdaptor` class in the
 `org.overture.ast.analysis` package of the AST module.\*
 
-*\*: There are various mechanisms for declaring visitors and we will discuss 
+\* *: There are various mechanisms for declaring visitors and we will discuss 
 them later. For now, the basic one is enough.*
 
 
