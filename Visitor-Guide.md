@@ -29,8 +29,8 @@ marked as a visitor in order for the AST classes to accept it. The easiest
 way to do this is to subclass the `AnalysisAdaptor` class in the
 `org.overture.ast.analysis` package of the AST module.\*
 
-<!--*\*: There are various mechanisms for declaring visitors and we will discuss -->
-<!--them later. For now, the basic one is enough.*-->
+*\*: There are various mechanisms for declaring visitors and we will discuss 
+them later. For now, the basic one is enough.*
 
 
 Cases
