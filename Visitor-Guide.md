@@ -105,7 +105,7 @@ While you can do this by direct invocation of the case method, it's better to
 just reapply the visitor, like this:
 
 ```java
-caseASampleNode(APlusNumericBinaryExp node) throws AnalysisException {
+caseAPlusNumericBinaryExp(APlusNumericBinaryExp node) throws AnalysisException {
 // do stuff...
 node.getLeft().apply(this);
 }
@@ -114,6 +114,7 @@ node.getLeft().apply(this);
 **Exercise 3:** Write a visitor that, for any arbitrary numeric expression,
 calculates how many terms the expression has. Handle the result as before.
 
+*Check back soon for solutions to exercises*
 
 Additional types of visitors
 ---
