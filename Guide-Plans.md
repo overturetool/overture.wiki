@@ -35,6 +35,11 @@ Advanced Visitor Guide:
 * how to do tree transformations: give an example
 * how to use the depth-first visitor
 
+Test Framework
+---
+* main features of the new test framework
+* how to use it 
+* recommended testing practices
 
 IO Guide:
 ---
