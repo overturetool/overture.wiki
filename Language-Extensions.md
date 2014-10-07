@@ -10,24 +10,24 @@
 
 # Introduction 
 
-In addition to contributing new plugins to Overture, you can also extend the VDM language itself. Each extension is its own thing so no guide can hope to cover them all. However, for language-based extensions there are multiple steps that should be common to all extensions. These consist of actually getting your extended language to show up in the tool so you can then use it. This guide will help you do that.
+In addition to contributing new plugins to Overture, you can also extend the VDM language itself. For language-based extensions there are multiple steps that are common to all extensions. These consist of actually getting your extended language to show up in the tool so you can then use it. This guide will help you do that.
 
 Essentially, you have to:
 
-1. extend the relevant grammar definitions
-* add the new nodes to the AST]
-* extend the parser to construct your new definitions
-* extend the type checker to validate the definitions
+1. Add the definitions of your extension to the VDM grammar
+* Add the new nodes to the AST
+* Extend the parser to construct your new definitions
+* Extend the type checker to validate the definitions
 
-At this point, your definitions should correctly show up in the AST and you can use them for whatever purpose you want. Let's go through each of the above steps in detail. As an example, we'll add a new element to the language: a rely condition (keyword `rely`). This condition applies only to operations and has the same syntax as a post condition. Its use is related to concurrency (it describes the assumptions an operation can make
+Let's go through each of the above steps in detail. As an example, we'll add a new element to the language: a rely condition (keyword `rely`). This condition applies only to operations and has the same syntax as a post condition. Its use is related to concurrency (it describes the assumptions an operation can make
 about the environment in concurrent executions) but that's not terribly important right now.
 
 
 # Grammar Definitions Extension
 The VDM grammar is defined in the language manual (can be found in the documentation folder and also
-ships as part of Overture). If you are extending the language, it's nice to define how exactly the extension looks like. It's enough to do this as a note. Simply copy the affected grammar and add your changes in **bold**. If you add entire new definitions to the grammar, add them in regular font.
+ships with the Overture). If you are extending the language, it's nice to define how exactly the extension looks like. It's enough to do this as a note. Simply copy the affected grammar and add your changes in **bold**. If you add entire new definitions to the grammar, add them in regular font.
 
-Here are the operations definitions, enriched with our new rely condition:
+Here are the operation definitions, extended with the new rely condition:
 <pre>
 explicit operation definition = identifier, ':', operation type,
 identifier, parameters, '==', operation body,
@@ -49,7 +49,7 @@ Now that we know how our new extension affects the grammar, we can begin to
 implement it in the tool. The first step is to add it to the AST specification
 file. The details of how the specification file is defined are beyond this
 guide. We will simply locate the appropriate nodes (in this case, operation
-definitions) and add the new entries.
+definitions) and add the new fields.
 
 First, we add them to the explicit operation definition:
 
@@ -68,11 +68,12 @@ First, we add them to the explicit operation definition:
   =  {explicit}
        [parameterPatterns]:pattern* 
        (paramDefinitions):definition*
+ (...)
+  |   {implicit}
+
 </pre>
 
-Implicit operations are defined with recourse to the specification statement,
-so rather than adding the rely condition to operation definition, we add it
-to the statement:
+Implicit operations are constructed using the specification statement so we will also have to add the rely condition to it:
 
 <pre>
 stm {-> package='org.overture.ast.statements'
@@ -80,13 +81,17 @@ stm {-> package='org.overture.ast.statements'
   |  (type):type}
   =   
    (...) 
-    |   {specification} [externals]:clause.external* [precondition]:exp [postcondition]:exp <b>[relycondition]:exp</b> [errors]:case.error*
+    | {specification} 
+       [externals]:clause.external* 
+       [precondition]:exp 
+       [postcondition]:exp 
+    <b>[relycondition]:exp</b>
     (...)
     ; 
 </pre>
 
-After this is done, we need to run `mvn clean install` in the overture core so
-that a new AST is generated with our rely condition present in explicit and
+After this is done, we need to run `mvn clean install` in `root/core/` so
+that a new AST is generated with the rely condition present in explicit and
 implicit operations. 
 
 The final step is to update the AST factory in
@@ -95,7 +100,7 @@ can construct the new versions of the nodes.
 
 Below, you can see the new version of the method for creating explicit
 operation definitions. Note that it already receives the rely condition as an
-expression. The parser will be constructing that.
+expression. The parser will be extended to construct that.
 
 ```java
   public static AExplicitOperationDefinition newAExplicitOperationDefinition(
@@ -124,23 +129,20 @@ that is the other AST node we changed.
 
 # Parser Extension
 
-Now that we have our AST nodes and the factory methods to create them, it's
-time to do just that. We need to change the parser so it recognizes the new
-rely condition and calls the new version of the factory method.
+Now that we have our AST nodes and the factory methods to create them, we need to change the parser so it recognizes the new rely condition and calls the new version of the factory method.
 
 Since we added a new keyword, the first thing we should do is add it to the
 list of recognized tokens.  This is done by editing the
 `core/ast/src/main/java/org/overture/ast/lex/VDMToken.java` file. It's just a
-big enum so we add our new entry like so:
+big enum so we add the new entry like so:
 
 ```
 RELY("rely","rely",VDM_SL)
 ```
 
 `RELY` is the name of our enum entry. The first `"rely"` indicates that it's a
-keyword and what that keyword is. The second `"rely"` is the displayed name of
-the token which is just the keyword's name (this distinction is a lot more
-relevant for non-keyword tokens),
+keyword and what that keyword is. The second `"rely"` is the token that is read and the third entry
+is the VDM dialect where the keyword can be used. For comparison, the plus token is  `PLUS(null, "+", VDM_SL, VDM_PP, VDM_RT)`.
 
 Now the lexer will recognize `rely` as a keyword. All that's left to do is
 change the parser. Since we made changes to definitions, we need to edit
@@ -177,6 +179,7 @@ for rely condition:
       postcondition = getExpressionReader().readExpression();
     }
 //...
+    return AstFactory.newAExplicitOperationDefinition(idToName(funcName), type, parameters, precondition, postcondition, relyCondition, body);
 ```
 
 Once again, a similar process needs to be done for specification statements by
