@@ -4,7 +4,7 @@
 * [AST Extension](Language-Extensions#ast-extension)
 * [Parser Extension](Language-Extensions#parser-extension)
 * [Type Checker Extension](Language-Extensions#type-checker-extension)
-* [Misc Notes](Language-Extensions#final-notes)
+* [Final Notes](Language-Extensions#final-notes)
 
 
 
@@ -197,19 +197,19 @@ handwrite the new parser code for it.
 # Type Checker Extension
 
 Now that the parser produces our new definitions, we need the type checker 
-to verify them. This step will mostly likely vary a bit between extensions. But
-the general principle will always be the same. You need to add code to the type
-checker so that it visits and checks your new nodes. If your extensions is just
-a new field in an existing node, it will be quite simple. If it's an entirely
+to type check them. This step will mostly likely vary a bit between extensions. But
+the general principle will always be the same. We need to add code to the type
+checker so that it visits and checks the nodes for the language extension. If the extension is just
+a new field in an existing node, it be easier. If it's an entirely
 new node, then you will have to add some more code, including possibly one or 
 more visitor cases.
 
 Our specific extension consists of a new field  in operation definitions so
 we will only need to change existing methods. We begin by looking at the 
 definition visitor in the type checker:
-`core/typechecker/src/.../typechecker/visitor/TypeCheckerDefinitionVisitor.java`a.
+`core/typechecker/src/.../typechecker/visitor/TypeCheckerDefinitionVisitor.java`.
 
-The case we are interested in is ' caseAExplicitOperationDefinition(...)`. It
+The case we are interested in is `caseAExplicitOperationDefinition(...)`. It
 is very large but we only need to make some small changes. Unlike the parser,
 the order does not have to be so precise since we are working on a structured
 data type (it makes no difference whether you type check the rely condition
@@ -217,7 +217,7 @@ before or after the post condition, for example).
 
 It is only important that we type check our condition after the operation
 parameters have been type checked and added to the environment since the 
-parameters can show up in the rely condition. So, to be safe, we will type
+parameters can show up in the rely condition. Thus, we will type
 check the rely condition after the post condition. We add the following
 code to the method mentioned above:
 
@@ -248,34 +248,24 @@ code to the method mentioned above:
 // ...
 ```
 The code we just added is essentially the same as the one that type checks
-post conditions (again, we made an easy choice with our initial extension). 
+post conditions. 
 Basically, it sets up a new environement for the rely condition and type checks
-it. The condition must be boolean and so we also check that the type produced by
+it. The condition must be a predicate and so we also check that the type produced by
 type checking the condition is a boolean.
 
 However, if you make these changes and try to type check a specification with a 
 rely condition, it will not work. This is because the initial check of
-`node.getRelydef() !=null` will always fail. The rely definition is not there.
+`node.getRelydef() !=null` will always be false. The rely definition is not there.
 Even though we already changed the parser.
 
-The reason for this is something called implicit definitions. Whenever a model
-defines a pre/post or a rely condition for an operation, it is also
-impliciting defining a function called `pre_op`/`post_op`/`rely_op`. This
-function is used for quoting these conditions elsewhere in the model.
+The reason for this is something called implicitly defined functions. Whenever a model
+defines a pre/post or a rely condition for an operation, it also implicitly defines 
+a function called `pre_op`/`post_op`/`rely_op`. This function is used for quoting these conditions elsewhere in the model.
 
-These implicit definitions are attached to the main operation definition in the
-AST and the type checker uses their existence (or inexistence) to decide
-whether it needs to type check the pre/post/rely conditions.
-
-The parser does not create the implicit definitions. This is done during the
+The parser does not create these special implicit definitions. This is done during the
 type check process in an initial phase called implicit definitions. We need to
 extend that part of the type checker so that it also creates a definition for
-our rely condition.\*
-
-**Please note that the word 'implicit' does not refer to implicit operations. It
-just means that there are a few function definitions in the model that were not 
-explictly constructed by the user. In fact, an implicit operation also has
-implicit definitions for its pre/post/rely conditions. Confusing, no?*
+the rely condition..
 
 The type checker constructs the implicit definitions in the implicit definition
 finder class:
@@ -311,8 +301,8 @@ does not have the after state or the result as parameters).
 
 At this point, we are finally done. If we try to parse and TC a model with our
 new extension it should go smoothly. Now that we have the extension in the AST,
-it's time to use it for something. Of course, that depends entirely on what
-each extension so this is where this guide sign off.
+it's time to use it for something. If the extension requires evaluation, that's done in the `interpreter` module and that is also implemented as a visitor so
+it should be possible to take from here.
 
 
 # Final Notes
@@ -321,7 +311,8 @@ After we've added the new nodes to the AST specification file, we can
 make `toString()` methods for them (very useful for debugging).
 This is done by editing the
 `core/ast/src/main/java/ast/util/ToStringUtil.java` and
-`core/ast/src/main/resources/overtureII.astv2.tostring` files.
+`core/ast/src/main/resources/overtureII.astv2.tostring` files. For reference, he
+is the entry for the rely condition:
 
 Throughout this work, the changes we make are bound to introduce Java type errors in
 the code base. For example, when we change the factory methods, we will have a
@@ -336,7 +327,7 @@ right track.
 
 Most of this guide was written off work done to extend Overture with rely
 and guarantee conditions. If you check out the branch `ldc/argog` you can see
-most of this done on the actual code base. It starts at #9842056. Keep in mind
+most of this done on the actual code base. It starts at commit `#9842056`. Keep in mind
 that it is neither as simple nor as well-ordered as what this guide presents.
 
 On an absolutely final note, since this has run very long, if you want your
