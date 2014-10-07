@@ -26,6 +26,7 @@ Tour of the AST:
 * Distinguish between children and graphs
 * Importance of preserving the AST (clone a lot!)
 * *weird* side-effects when setting new nodes 
+* how to use the AST specification file
 
 Advanced Visitor Guide:
 ---
