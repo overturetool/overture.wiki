@@ -3,13 +3,26 @@ An AST guide is forthcoming but until then the best source is the VDM language
 manual, bundled with the tool or available in the `documentation` folder of
 the repository.*
 
+## TOC
+1. [Introduction](Visitor-Guides#introduction)
+* [Visitor Basics](Visitor-Guides#visitor-basics)
+* [Cases](Visitor-Guides#cases)
+* [More On Cases](Visitor-Guides#more-on-cases)
+* [Cross-case dispatching](Visitor-Guides#cross-case-dispatching)
+* [Additional types of visitors](Visitor-Guides#additional-types-of-visitors)
+* [Final Notes](Visitor-Guides#final-notes)
 
+
+Introduction
+---
 Visitors are one of the most important concepts in Overture development. This
 guide will teach you the basic ideas of the visitor implementation in Overture
 and how to use it to implement functionalities. For more general information
 about the visitor pattern,
 [Wikipedia](http://en.wikipedia.org/wiki/Visitor_pattern) is a nice place to
 start.
+
+
 
 
 Visitor basics
