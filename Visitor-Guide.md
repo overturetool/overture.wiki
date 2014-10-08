@@ -4,13 +4,13 @@ manual, bundled with the tool or available in the `documentation` folder of
 the repository.*
 
 ## TOC
-1. [Introduction](Visitor-Guides#introduction)
-* [Visitor Basics](Visitor-Guides#visitor-basics)
-* [Cases](Visitor-Guides#cases)
-* [More On Cases](Visitor-Guides#more-on-cases)
-* [Cross-case dispatching](Visitor-Guides#cross-case-dispatching)
-* [Additional types of visitors](Visitor-Guides#additional-types-of-visitors)
-* [Final Notes](Visitor-Guides#final-notes)
+1. [Introduction](Visitor-Guide#introduction)
+* [Visitor Basics](Visitor-Guide#visitor-basics)
+* [Cases](Visitor-Guide#cases)
+* [More On Cases](Visitor-Guide#more-on-cases)
+* [Cross-case dispatching](Visitor-Guide#cross-case-dispatching)
+* [Additional types of visitors](Visitor-Guide#additional-types-of-visitors)
+* [Final Notes](Visitor-Guide#final-notes)
 
 
 Introduction
