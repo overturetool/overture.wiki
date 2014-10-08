@@ -42,12 +42,12 @@ way to do this is to subclass the `AnalysisAdaptor` class in the
 `org.overture.ast.analysis` package of the AST module.\*
 
 \* *: There are various mechanisms for declaring visitors and we will discuss 
-them later. For now, the basic one is enough.*
+them later. For now, the basic one suffices.*
 
 
 Cases
 ---
-Once we have subclassed the Adaptor, we can apply the visitor right away but
+Once we have subclassed the `AnalysisAdaptor`, we can apply the visitor right away but
 nothing will happen. We need to add some behavior to the visitor and we do this
 by implementing cases. Cases are implemented by overriding the existing methods
 in the `AnalysisAdaptor`. Take a look at it now and see how many cases we have!
@@ -58,6 +58,7 @@ For example, the `caseASetEnumSetExp` method is executed when the visitor is
 applied to a `ASetEnumSetExp` node. The case method has a `ASetEnumSetExp`
 argument and that corresponds to the node that it was applied to. You can
 process this node however you need inside the visitor case.
+
 
 **Exercise 1:** Write a visitor that counts the number of elements in a set
 enumeration. Store the result in an instance variable and make it
@@ -83,14 +84,14 @@ default cases:
 * `defaultS*`: these apply to a sub-family of nodes. Ex: `defaultSFunctionDefinition`
   applies to any `SFunctionDefinition` node.
 
-There is a default case method for every root node in the AST so it is easy to
-figure out which one you need to use. Just look for the common ancestor.
+There is a default case method for every root node in the AST so it is possible to
+figure out which one you need to use by looking for the common ancestor.
 
 Note that the default cases only have the root superclass as argument so 
 attributes that are only present in the subclasses are not visible. For
 example, the `defaultSSetExp` cannot see the members in `ASetCompSetExp` node.
 If you need access to attributes in the specific node class, use the specific
-case method. Don't do `instanceof` checks and casts inside default case
+case method. Don't do `instanceof` checks and casts on nodes inside default case
 methods!
 
 Finally, it is **very** important to note that if a visitor has multiple cases that
@@ -111,7 +112,7 @@ as you did for exercise 1.
 
 Cross-case dispatching
 ---
-So far, all the visitor uses we have seen were single case. In other words,
+So far, the visitor uses we have discussed were single case. In other words,
 apply once and you're done. Most of the time, you will not be so lucky and
 after visiting the initial node, you will have to visit additional sub-nodes.
 While you can do this by direct invocation of the case method, it's better to
@@ -151,7 +152,9 @@ better solution this in the form of question and answer visitors. There are
   must be returned.
 * `QuestionAnswerAdaptor` this visitor combines the functionalities of the two
  previous ones. `Q` and `A` can any two classes you wish. This visitor also
- needs the two `createNewReturnValue` methods.
+ needs the two `createNewReturnValue` methods. The Overture type checker is implemented as
+a `QuestionAnswerAdaptor` where the question is the environment for the definition being type checked
+and the answer is the of the definition.
 
 **Exercise 4:** Rewrite all previous exercises to use question and answers
 visitors. If you've implemented all exercises in a single class, you will need
@@ -165,8 +168,8 @@ There is another way to declare visitors, in addition to subclassing the
 adaptors. You can also implement the various interfaces in
 `org.overture.ast.analysis.intf`. These provide the same set of case methods
 but because they are interfaces you must implement all of them. Generally,
-you're better off subclassing the adaptors but there are some very specific
-situations that require using the interfaces.
+you're better off subclassing the adaptors but the interfaces are necessary
+for some advanced cases.
 
 You may have seen a `DepthFirstAdaptor` in the analysis package. This is a
 special visitor that, in addition to any behaviour you implement, performs an
