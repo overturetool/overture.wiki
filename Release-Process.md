@@ -88,7 +88,7 @@ Finally, we need to prepare the `development` branch for future development
 
 ```
 git checkout development
-git merge release
+git rebase release
 git branch -D release
 ```
 
@@ -110,3 +110,9 @@ git push origin :release
 
 [guide]: https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide "Sonatype OSS Maven Repository Usage Guide"
 [issues.sonatype]: https://issues.sonatype.org/ "Sonatype JIRA tracker"
+
+## Other things that need to be done
+
+* Regenerate examples for the overturetool.org website
+* Create a GitHub Release for the binaries
+* Update the Eclipse Update Site for the Overture Eclipse Jars
