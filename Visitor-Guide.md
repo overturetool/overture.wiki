@@ -56,8 +56,25 @@ A visitor has a specific case method for each kind of node in the AST. When the
 visitor is applied to an AST node, the corresponding case method is executed.
 For example, the `caseASetEnumSetExp` method is executed when the visitor is
 applied to a `ASetEnumSetExp` node. The case method has a `ASetEnumSetExp`
-argument and that corresponds to the node that it was applied to. You can
-process this node however you need inside the visitor case.
+argument and that corresponds to the node that it was applied to. The node can
+then be analyzed in whatever way is necessary. For example, the code below
+checks if a sequence enumeration is empty.
+```java
+public class EmptySeq extends AnalysisAdaptor {
+
+  boolean isEmpty;
+  
+  @Override
+  public void caseASeqEnumSeqExp(ASeqEnumSeqExp node)
+      throws AnalysisException {
+  
+    isEmpty = node.getMembers().isEmpty();
+    
+  }
+  
+}
+```
+
 
 
 **Exercise 1:** Write a visitor that counts the number of elements in a set
@@ -99,6 +116,12 @@ can be applied to a node, the most specific one is applied. So, for
 `APlusNumericBinaryExp` it would go:
 
 `caseAPlusNumericBinaryExp` > `defaultSNumericBinaryExp` > `defaultSBinaryExp` > `defaultPExp` > `defaultINode` 
+
+There is a direct correspondence between case priority and node class
+hierarchy. For reference, here is the class hierarchy for `APlusNumericBinaryExp`:
+
+
+`APlusNumericBinaryExp` > `SNumericBinaryExp` > `SBinaryExp` > `PExp` > `INode` 
 
 If you're getting some unexpected behaviour, check to make sure there isn't a
 narrower case method being applied.
