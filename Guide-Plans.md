@@ -27,6 +27,7 @@ Tour of the AST:
 * Importance of preserving the AST (clone a lot!)
 * *weird* side-effects when setting new nodes 
 * how to use the AST specification file
+* class hierarchy diagram for the AST
 
 Advanced Visitor Guide:
 ---
