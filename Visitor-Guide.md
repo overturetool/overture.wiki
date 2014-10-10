@@ -22,7 +22,9 @@ about the visitor pattern,
 [Wikipedia](http://en.wikipedia.org/wiki/Visitor_pattern) is a nice place to
 start.
 
-
+Code stubs and validation test for the exercises in this guide are available in
+the [dev tutorials repository](https://github.com/overturetool/dev-tutorials). Just clone the
+repository and import the `visitor` project.
 
 
 Visitor basics
@@ -81,7 +83,7 @@ public class EmptySeqVisitor extends AnalysisAdaptor {
 enumeration. Store the result in an instance variable and make it
 accessible via getter method.
 
-*Check back soon for solutions to exercises*
+*Click [[here | Visitor Guide Solutions]] for solutions.*
 
 
 
@@ -130,7 +132,7 @@ narrower case method being applied.
 can be done with 1 case. Store and provide access to the result in the same way
 as you did for exercise 1.
 
-*Check back soon for solutions to exercises*
+*Click [[here | Visitor Guide Solutions]] for solutions.*
 
 
 Cross-case dispatching
