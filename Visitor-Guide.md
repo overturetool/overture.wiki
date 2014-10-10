@@ -60,7 +60,7 @@ argument and that corresponds to the node that it was applied to. The node can
 then be analyzed in whatever way is necessary. For example, the code below
 checks if a sequence enumeration is empty.
 ```java
-public class EmptySeq extends AnalysisAdaptor {
+public class EmptySeqVisitor extends AnalysisAdaptor {
 
   boolean isEmpty;
   
