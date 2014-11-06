@@ -1,3 +1,5 @@
+*Note: This guide was migrated from the original Overture wiki and is out of date. Updates to come.*
+
 ## Eclipse Setup
 1. Download standard Eclipse v4.3+ available at [Eclipse.org](http://www.eclipse.org/downloads). 
 2. Unzip and launch eclipse
