@@ -36,6 +36,7 @@ Advanced Visitor Guide:
 * explain about ancestors and parent (*advanced*)
 * how to do tree transformations: give an example
 * how to use the depth-first visitor
+* there's an existing AST spec somewhere. use that
 
 Test Framework
 ---
