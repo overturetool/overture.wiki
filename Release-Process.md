@@ -4,6 +4,7 @@
 
 _Before you do anything with relases,_ you will need a login to access oss.sonatype.org; get it by signing up to their [issues tracker][issues.sonatype].
 
+*This needs update; links have moved: some of which is in [their requirements][sona-reqs]*
 The reference guide for the whole process is in [the guide in Sonatype's documentation][guide].  Check section 5 in that document to make sure you can run this; check the root `pom.xml` to make sure it complies with section 6 (it should!); and make sure your local `settings.xml` conforms with the stuff in section 7a.1
 
 Some of the skeleton settings are in `overture_settings.xml`, and should be copied into your local `~/.m2/settings.xml` file.
@@ -108,6 +109,7 @@ git push origin development Dev/2.0.5
 git push origin :release
 ```
 
+[sona-reqs]: http://central.sonatype.org/pages/requirements.html "Maven Central Repository Requirements"
 [guide]: https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide "Sonatype OSS Maven Repository Usage Guide"
 [issues.sonatype]: https://issues.sonatype.org/ "Sonatype JIRA tracker"
 
