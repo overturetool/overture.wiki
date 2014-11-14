@@ -95,3 +95,28 @@ public class Exercise41Visitor extends AnswerAdaptor<Integer> {
 
 }
 ```
+
+---
+
+Exercise 4.2
+---
+```java
+public class Exercise42Visitor extends AnswerAdaptor<String>{
+
+	@Override
+	public String createNewReturnValue(INode arg0) throws AnalysisException {
+		return "";
+	}
+
+	@Override
+	public String createNewReturnValue(Object arg0) throws AnalysisException {
+		return "";
+	}
+
+    @Override
+    public String defaultPDefinition(PDefinition node) throws AnalysisException {
+        return node.getName().getName();
+    }
+
+}
+```
