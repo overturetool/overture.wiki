@@ -185,7 +185,7 @@ and the answer is the of the definition.
 visitors. If you've implemented all exercises in a single class, you will need
 to separate them now. Sorry.
 
-*Check back soon for solutions to exercises*
+*Click [[here | Visitor Guide Solutions]] for solutions.*
 
 Final Notes
 ---
