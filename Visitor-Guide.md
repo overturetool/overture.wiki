@@ -22,10 +22,9 @@ about the visitor pattern,
 [Wikipedia](http://en.wikipedia.org/wiki/Visitor_pattern) is a nice place to
 start.
 
-Code stubs and validation test for the exercises in this guide are available in
-the [dev tutorials repository](https://github.com/overturetool/dev-tutorials). Just clone the
-repository and import the `visitor` project.
-
+Code stubs and validation tests for the exercises in this guide are available in
+the [dev tutorials repository](https://github.com/overturetool/dev-tutorials). To use them, clone the
+repository then build and import the `visitor` project. You will get test failures in the beginning but they will go away once you solve the exercises.
 
 Visitor basics
 ---
@@ -81,7 +80,9 @@ public class EmptySeqVisitor extends AnalysisAdaptor {
 
 **Exercise 1:** Write a visitor that counts the number of elements in a set
 enumeration. Store the result in an instance variable and make it
-accessible via getter method.
+accessible via getter method. If you are using the exercise project, add the 
+cases to `Exercise01Visitor` in the `exercises123` package. Check your work
+with the tests in `Exercise01Test` in the `exercises123` package.
 
 *Click [[here | Visitor Guide Solutions]] for solutions.*
 
@@ -130,7 +131,9 @@ narrower case method being applied.
 
 **Exercise 2:** Write a visitor that computes the name of any definition. This
 can be done with 1 case. Store and provide access to the result in the same way
-as you did for exercise 1.
+as you did for exercise 1. If you are using the exercise project, add the 
+cases to `Exercise02Visitor` in the `exercises123` package. Check your work
+with the tests in `Exercise02Test` in the `exercises123` package.
 
 *Click [[here | Visitor Guide Solutions]] for solutions.*
 
@@ -152,6 +155,9 @@ node.getLeft().apply(this);
 
 **Exercise 3:** Write a visitor that, for any arithmetic expression,
 calculates how many terms the expression has. Handle the result as before.
+If you are using the exercise project, add the 
+cases to `Exercise03Visitor` in the `exercises123` package. Check your work
+with the tests in `Exercise03Test` in the `exercises123` package.
 
 *Click [[here | Visitor Guide Solutions]] for solutions.*
 
@@ -183,7 +189,9 @@ and the answer is the of the definition.
 
 **Exercise 4:** Rewrite all previous exercises to use question and answers
 visitors. If you've implemented all exercises in a single class, you will need
-to separate them now. Sorry.
+to separate them now. If you are using the exercise project, add the 
+cases to `Exercise4{1,2,3}Visitor` in the `exercise4` package. Check your work
+with the tests in `Exercise4{1,2,3}Test` in the `exercise4` package.
 
 *Click [[here | Visitor Guide Solutions]] for solutions.*
 
