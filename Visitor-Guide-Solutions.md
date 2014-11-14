@@ -36,3 +36,36 @@ public class Exercise02Visitor extends AnalysisAdaptor {
 	}
 }
 ```
+
+---
+
+Exercise 03
+---
+```java
+public class Exercise03Visitor extends AnalysisAdaptor {
+
+	int termCount = 0;
+
+	public int exercise03() {
+		return termCount;
+	}
+
+	@Override
+	public void caseAPlusNumericBinaryExp(APlusNumericBinaryExp node)
+			throws AnalysisException {
+		node.getLeft().apply(this);
+		node.getRight().apply(this);
+	}
+	
+	public void caseASubtractNumericBinaryExp(ASubtractNumericBinaryExp node) throws AnalysisException {
+		node.getLeft().apply(this);
+		node.getRight().apply(this);
+	}
+
+	@Override
+	public void defaultPExp(PExp node) throws AnalysisException {
+		termCount++;
+	}
+
+}
+```
