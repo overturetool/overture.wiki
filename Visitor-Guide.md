@@ -153,7 +153,7 @@ node.getLeft().apply(this);
 **Exercise 3:** Write a visitor that, for any arithmetic expression,
 calculates how many terms the expression has. Handle the result as before.
 
-*Check back soon for solutions to exercises*
+*Click [[here | Visitor Guide Solutions]] for solutions.*
 
 Additional types of visitors
 ---
