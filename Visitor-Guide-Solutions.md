@@ -69,3 +69,29 @@ public class Exercise03Visitor extends AnalysisAdaptor {
 
 }
 ```
+
+---
+
+Exercise 4.1
+---
+```java
+public class Exercise41Visitor extends AnswerAdaptor<Integer> {
+
+	@Override
+	public Integer createNewReturnValue(INode arg0) throws AnalysisException {
+		return 0;
+	}
+
+	@Override
+	public Integer createNewReturnValue(Object arg0) throws AnalysisException {
+		return 0;
+	}
+
+	@Override
+	public Integer caseASetEnumSetExp(ASetEnumSetExp node)
+			throws AnalysisException {
+		return node.getMembers().size();
+	}
+
+}
+```
