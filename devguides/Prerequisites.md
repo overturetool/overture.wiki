@@ -9,7 +9,7 @@ know how to work with them. Links to relevant external guides are provided.
   not familiar with it, [Pro Git](http://git-scm.com/book/en/v2) is the
   resource of choice.
 * [Eclipse 4](https://www.eclipse.org/downloads/) -- our development platform
-  and IDE. Overture currently runs on version 4.3 but you will be fine on
+  and IDE. Overture currently runs on version 4.3 but you will be fine using
   4.4.
 
 
@@ -21,8 +21,7 @@ other IDES. If not, [documentation](http://www.eclipse.org/documentation/) is
 pleantiful.
 
 We provide some information on Eclipse as an application framework but only as
-it relates to Overture specifically. General development documentation is 
-also available from the previous link (look for "Platform Plug-in Developer
-Guide").
+it relates to Overture specifically. General development [documentation](http://help.eclipse.org/luna/index.jsp?nav=%2F2) is 
+also available.
 
 
