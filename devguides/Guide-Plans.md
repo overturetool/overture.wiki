@@ -73,8 +73,10 @@ My First Mdule:
 * How to write a very simple visitor, step-by-step
 * Something like operation counter or something
 * Wrap in a full module, with AST-getting, parser and TC calls
+* configwise, create a git branch for it, set up the poms, build with maven
 * Test it
 
 Complete Project:
 ---
 * Follow-up to previous guide that takes the module and makes a Eclipse plug-in for it
+* configwise, explain how to set up the tycho dependencies
