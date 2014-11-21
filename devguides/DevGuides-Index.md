@@ -1,4 +1,4 @@
-# Overture Developer Guides Index Page
+# Developer Guides Index Page
 
 Setting Up
 ---
