@@ -15,13 +15,13 @@ In Overture set up a launch configuration for the VDM project you want to debug 
 
 In Eclipse set up a debug configuration that enables you to execute the interpreter remotely. Such a debug configuration is shown in the figure below.
 
-![](figures/remoteDebugging/step2_1.png)
+![](devguides/figures/remotedebug/Step2_1.png)
 
 ## Step 3 - Configuring remote interpretation
 
 One way to configure the remote execution of the interpreter is to have Eclipse prompt you for a string upon execution of the launch configuration. In order to do this go to the ‘Arguments’ tab in the launch configuration, and configure it as shown in the figure below. Now when you execute the launch configuration it will prompt you for a string that is input to the interpreter – don’t do this yet!
 
-![](figures/remoteDebugging/step3_1.png)
+![](devguides/figures/remotedebug/Step3_1.png)
 
 ## Step 4
 
@@ -33,15 +33,15 @@ Now execute the VDM launch configuration like you normally would execute a debug
 
 Copy this string from the Eclipse console. The output as printed in the Eclipse console is shown in the figure below.
 
-![](figures/remoteDebugging/step4_1.png)
+![](devguides/figures/remotedebug/Step4_1.png)
 
 Now execute the launch configuration you set up for the remote interpreter. When you do this Eclipse will prompt you for a string argument and you simply paste the string that Eclipse provided you with when you executed the VDM launch configuration – see the figure below. Click ‘OK’.
 
-![](figures/remoteDebugging/step4_2.png)
+![](devguides/figures/remotedebug/Step4_2.png)
 
 Now Overture should establish a connection to the remote interpreter and execute the VDM launch configuration. The output should appear in the Overture console as shown in the figure below:
 
-![](figures/remoteDebugging/step4_3.png)
+![](devguies/figures/remotedebug/Step4_3.png)
 
 Please note that from the moment you execute the VDM launch configuration you must manage to run the remote interpreter before it times out. You may need to practice a little before you can do this quickly enough. However, the string produced by Eclipse can be reused for subsequent executions and thus you don’t need to copy it from the Eclipse console every time you execute the interpreter remotely.
 
