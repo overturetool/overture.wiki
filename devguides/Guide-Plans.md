@@ -36,6 +36,10 @@ Tour of the AST:
 Eclipse Setup Guide:
 ---
 * Existing guide was migrated from the old wiki. It's out of date and needs cleanup and improving
+* add/correct information on which projects to import (leafs vs roots, etc.)
+* more detail on interaction between Maven and Eclipse and the git -> mvn -> eclipse cycle
+* how to set up an Eclipse run configuration for running Overture
+* troubleshooting section (Artifact not packaged, etc.)
 
 Advanced Visitor Guide:
 ---
