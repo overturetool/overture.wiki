@@ -41,7 +41,7 @@ Now execute the launch configuration you set up for the remote interpreter. When
 
 Now Overture should establish a connection to the remote interpreter and execute the VDM launch configuration. The output should appear in the Overture console as shown in the figure below:
 
-![](devguies/figures/remotedebug/Step4_3.png)
+![](devguides/figures/remotedebug/Step4_3.png)
 
 Please note that from the moment you execute the VDM launch configuration you must manage to run the remote interpreter before it times out. You may need to practice a little before you can do this quickly enough. However, the string produced by Eclipse can be reused for subsequent executions and thus you don’t need to copy it from the Eclipse console every time you execute the interpreter remotely.
 
