@@ -1,6 +1,5 @@
 *Note: we are currently producing new developer guides. Please excuse any
-broken links in the meantime. You can follow along (and help!) at [[Guide
-Plans]].*
+broken links in the meantime. You can follow along (and help!) at [[Guide Plans]].*
 
 Welcome to the Overture developer wiki! 
 
