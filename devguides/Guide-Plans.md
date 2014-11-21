@@ -68,11 +68,13 @@ Stub Project:
 * Place in documentation folder under code templates or something
 
 
-My First Visitor:
+My First Mdule:
 ---
 * How to write a very simple visitor, step-by-step
-* Something like operation counter or something.
+* Something like operation counter or something
+* Wrap in a full module, with AST-getting, parser and TC calls
+* Test it
 
 Complete Project:
 ---
-* Follow-up to previous guide that takes the visitor and makes a Eclipse plug-in for it
+* Follow-up to previous guide that takes the module and makes a Eclipse plug-in for it
