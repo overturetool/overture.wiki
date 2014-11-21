@@ -18,7 +18,7 @@ Exercise Project:[done](https://github.com/overturetool/dev-tutorials)
 ---
 Special Eclipse project with pre-loaded code and tests to perform the tutorial exercises.
 
-Pre-Requisites Guide:
+Pre-Requisites Guide: [[done | Prerequisites]]
 ---
 * quick mention of required tools and versions
 * links to git, eclipse and maven guides
