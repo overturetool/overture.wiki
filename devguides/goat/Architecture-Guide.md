@@ -1,4 +1,4 @@
-_This guide gives a general overview of the Overture modules and their connections. Where everything is and what it does. For new developers of the tool, it's a good place to start. See also the [[Survival Guide]]._
+*This guide gives a general overview of the Overture modules and their connections. Where everything is and what it does. For new developers looking to get oriented, this is a good place to start.* 
 
 Contents
 --------
