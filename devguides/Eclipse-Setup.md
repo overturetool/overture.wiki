@@ -22,7 +22,7 @@ Start Eclipse with Maven support and create a workspace. Then:
 2. Select the projects of interest to import. We recommend to '''only import the leafs of the tree''' to 
 minimize the number of imported projects (the roots are empty projects anyway)
 
-![](https://raw.githubusercontent.com/wiki/overturetool/overture/figures/800px-EclipseMavenImportProjects.png) 
+![](devguides/figures/800px-EclipseMavenImportProjects.png) 
 
 Also keep in mind that there are multiple dependencies among projects so you must import a complete set of projects for the tool to compile in Eclipse.
  1. From the core projects, import the following: 

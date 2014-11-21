@@ -26,7 +26,7 @@ Maven modules), But it should give you a good idea of the overall architecture o
 Overture core. If you're curious, [here](goat/figures/coredeps.png) is the whole
 thing.
 
-![Core Modules Architecture](goat/figures/idarch.png)
+![Core Modules Architecture](devguides/goat/figures/idarch.png)
 
 Each module is explained below but there are some points worth making right
 away: 
