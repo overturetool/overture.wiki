@@ -1,10 +1,11 @@
-##### [[Overture Developer Guides |DevGuides-Index]]
+*[[Overture Developer Guides |DevGuides-Index]]*
 
-###### Setting Up
+*Setting Up*
+* [[Prerequisites]]
 * [[Checkout and Build Overture]]
 * [[Eclipse Setup]]
 
-###### Main Guides
+*Main Guides*
 * [[AST Guide]]
 * [[Visitor Guide]]
 * [[Test Framework]]

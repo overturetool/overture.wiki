@@ -4,7 +4,9 @@ Setting Up
 ---
 Before you can do any work on Overture, you need to grab the code and set up a development environment.
 
-1. [[Checkout and Build Overture]] tells you how to get the code and build the tool. You'll need to do this before anything else.
+1.[[Prerequisites]] lists the required tools for Overture development. It also
+links to relevant external guides about them.
+* [[Checkout and Build Overture]] tells you how to get the code and build the tool. You'll need to do this before anything else.
 * [[Eclipse Setup]] explains how to set up the development environment and launch Overture in debug mode.
 
 Main Guides 
