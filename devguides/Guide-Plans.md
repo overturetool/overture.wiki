@@ -14,10 +14,14 @@ Visitor Guide: [[done | Visitor-Guide]]
 * mention the adaptor family classes (that you inherit from)
 * mention the create return value methods since they always have to be implemented
 
-
 Exercise Project:[done](https://github.com/overturetool/dev-tutorials)
 ---
 Special Eclipse project with pre-loaded code and tests to perform the tutorial exercises.
+
+Pre-Requisites Guide:
+---
+* quick mention of required tools and versions
+* links to git, eclipse and maven guides
 
 Tour of the AST:
 ---
@@ -28,6 +32,10 @@ Tour of the AST:
 * *weird* side-effects when setting new nodes 
 * how to use the AST specification file
 * class hierarchy diagram for the AST (connect with visitor guide case priority section)
+
+Eclipse Setup Guide:
+---
+* Existing guide was migrated from the old wiki. It's out of date and needs cleanup and improving
 
 Advanced Visitor Guide:
 ---
