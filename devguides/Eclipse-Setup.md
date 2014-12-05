@@ -22,9 +22,7 @@ The first step is to ensure you have Eclipse properly configured. Overture requi
  * UML2 Extender SDK *(optional. Only needed to work on the VDM-UML plugin)*
  * Graphical Editing Framework GEF SDK *(also optional. Only needed to work on the RT Trace Viewer plugin)*
 
-
-![Installing the m2e plugin](devguides/figures/eclipsesetup/m2einstall.png)
-![Plugin instalation confirmation](devguides/figures/eclipsesetup/pluginsconfirmed.png)
+![Installing the m2e plugin](devguides/figures/eclipsesetup/plugins.png)
 
 How to import projects
 ---
@@ -39,9 +37,9 @@ We are now ready to import Overture into Eclipse. Once again, make sure Overture
   * Do not import any project under `features`. They are only used for build
     configuration purposes.
 
-Note that during the import process, you may have to install additional maven connectors. 
+Note that during the import process, you may be prompted to install additional
+maven connectors. Do so.
 
-![Installing additional maven connectors](devguides/figures/eclipsesetup/connectors.png)
 
 Which projects to import
 ---
