@@ -1,4 +1,4 @@
-# Developer Guides Index Page
+# Developer Documentation Index Page
 
 Setting Up
 ---
@@ -9,7 +9,7 @@ links to relevant external guides about them.
 * [[Checkout and Build Overture]] tells you how to get the code and build the tool. You'll need to do this before anything else.
 * [[Eclipse Setup]] explains how to set up the development environment and launch Overture in debug mode.
 
-Main Guides 
+Main Documentation 
 ---
 
 Overture is roughly divided into `core` modules that implement the actual
