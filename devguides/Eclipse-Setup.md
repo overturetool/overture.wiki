@@ -1,7 +1,22 @@
+*Once you have built Overture (see [[Checkout and Build Overture]]), you need to setup your development. This guide tells you how.*
+
+TOC
+---
+1. [Initial Setup](Eclipse-Setup#initial-eclipse-setup)
+
+
+Initial Eclipse Setup
+---
+The first step is to ensure you have Eclipse properly configured. Overture requires that a few Ecipse plugins be installed so we will set those up first.
+
+1. If you haven't already, download and install Eclipse 4.3, available at http://www.eclipse.org/downloads. 
+2. Start Eclipse and
+
+
 *Note: This guide was migrated from the original Overture wiki and is out of date. Updates to come.*
 
 ## Eclipse Setup
-1. Download standard Eclipse v4.3+ available at [Eclipse.org](http://www.eclipse.org/downloads). 
+1. Download standard Eclipse v4.3+ available at [Eclipse.org]
 2. Unzip and launch eclipse
 3. Go to `Help->Install New Software...` and install the following from the update site for the downloaded version of eclipse (http://download.eclipse.org/releases/ "version name"):
   1. m2e - Maven Integration for Eclipse
