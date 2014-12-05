@@ -23,6 +23,15 @@ Pre-Requisites Guide: [[done | Prerequisites]]
 * quick mention of required tools and versions
 * links to git, eclipse and maven guides
 
+Eclipse Setup Guide [[done |Eclipse Setup]]:
+---
+* Existing guide was migrated from the old wiki. It's out of date and needs cleanup and improving
+* add/correct information on which projects to import (leafs vs roots, etc.)
+* more detail on interaction between Maven and Eclipse and the git -> mvn -> eclipse cycle
+* how to set up an Eclipse run configuration for running Overture
+* troubleshooting section (Artifact not packaged, etc.)
+
+
 Tour of the AST:
 ---
 * Relate it to the VDM grammar
@@ -33,13 +42,6 @@ Tour of the AST:
 * how to use the AST specification file
 * class hierarchy diagram for the AST (connect with visitor guide case priority section)
 
-Eclipse Setup Guide:
----
-* Existing guide was migrated from the old wiki. It's out of date and needs cleanup and improving
-* add/correct information on which projects to import (leafs vs roots, etc.)
-* more detail on interaction between Maven and Eclipse and the git -> mvn -> eclipse cycle
-* how to set up an Eclipse run configuration for running Overture
-* troubleshooting section (Artifact not packaged, etc.)
 
 Advanced Visitor Guide:
 ---
