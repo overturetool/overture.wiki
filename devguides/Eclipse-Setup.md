@@ -107,7 +107,7 @@ but it's easier to select `all workspace and enabled target plug-ins`.
 Troubleshooting
 ---
 
-#### Artifact has not been packaged yet: 
+##### Artifact has not been packaged yet: 
 This error will show up in Eclipse after importing or updating IDE projects It
 is, unfortunately, common and recurring. To solve it, perform the following
 steps:
@@ -119,14 +119,14 @@ steps:
 Note that bulk updates can cause projects to constantly cycle through the
 various error stages. So this fix should be applied to one project at a time.
 
-#### Jar is not on its project's build path
+##### Jar is not on its project's build path
 This error can appear while doing a Maven update in Eclipse of an IDE project
 with a Core counterpart.  Its cause is linked to the two-stage build process we
 use and an inability of the m2e plug-in to determine whether or not the
 respective core project has been built. You can simply ignore this and run the
 Maven update again. Also, see the error above.
 
-####Import or bundle not resolved: 
+##### Import or bundle not resolved: 
 This error usually means that you have some unresolved dependencies in IDE
 projects because you have not imported all necessary projects. Check through
 the error messages and MANIFEST.MF files of your projects to make sure that you
