@@ -1,4 +1,4 @@
-# Developer Documentation Index Page
+# Developer Documentation Index
 
 Setting Up
 ---
