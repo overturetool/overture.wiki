@@ -1,4 +1,4 @@
-*Once you have built Overture (see [[Checkout and Build Overture]]), you need to setup your development. This guide tells you how.*
+*Once you have built Overture (see [[Checkout and Build Overture]]), you need to setup your development environment. This guide tells you how.*
 
 TOC
 ---
