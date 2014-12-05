@@ -1,12 +1,12 @@
 **[[Developer Documentation |DevDocs-Index]]**
 
-**Setting Up**
+**Set Up**
 
 1. [[Prerequisites]]
 * [[Checkout and Build Overture]]
 * [[Eclipse Setup]]
 
-**Main Documentation**
+**Main**
 
 1. [[AST Guide]]
 * [[Visitor Guide]]
