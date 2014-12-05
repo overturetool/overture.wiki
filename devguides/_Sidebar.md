@@ -6,7 +6,7 @@
 * [[Checkout and Build Overture]]
 * [[Eclipse Setup]]
 
-**Main Guides**
+**Main Documentation**
 
 1. [[AST Guide]]
 * [[Visitor Guide]]
