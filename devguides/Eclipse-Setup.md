@@ -3,10 +3,11 @@
 TOC
 ---
 1. [Initial Setup](Eclipse-Setup#initial-setup)
-1. [How to import projects](Eclipse-Setup#how-to-import-projects)
-1. [Which projects to import](Eclipse-Setup#which-projects-to-import)
-1. [Organizing projects](Eclipse-Setup#organizing-projects)
-1. [Troubleshooting](Eclipse-Setup#troubleshooting)
+* [How to import projects](Eclipse-Setup#how-to-import-projects)
+* [Which projects to import](Eclipse-Setup#which-projects-to-import)
+* [Organizing projects](Eclipse-Setup#organizing-projects)
+* [Running in debug mode](Eclipse-setup#running-overture-in-debug-mode)
+* [Troubleshooting](Eclipse-Setup#troubleshooting)
 
 
 Initial setup
@@ -77,9 +78,8 @@ Here are a few recommendations of which projects to import.
 
 Organizing Projects
 ---
-
-Due to the sheer number of projects in Overture, it's recommended you use
-Eclipse working sets to organize them. Here is a suggested setup:
+Due to the number of projects in Overture, it's recommended you use
+Eclipse Working Sets to organize them. Here is a suggested setup:
 
 * Core Primary: any core projects you are directly working on
 * Core Secondary: test frameworks and infrequently used core projects 
@@ -88,7 +88,48 @@ Eclipse working sets to organize them. Here is a suggested setup:
 * IDE Dependencies: IDE projects used only to satisfy dependencies
 
 
+Running Overture in debug mode
+---
+Overture can be launched (and debugged) from within Eclipse. This is sometimes
+called tethered mode. In order to launch Overture in tethered mode follow 
+these steps:
+
+1. Go to `Run` ==> `Run Configurations`
+2. Create a new `Eclipse Application` configuration
+3. Choose Run a product and select `org.overture.ide.platform.product` 
+4. In the Plug-ins tab make sure that you tick `Validate plug-ins automatically prior
+to launching`.
+5. You can also use this tab to customize which plug-ins you actually want to run,
+but it's easier to select `all workspace and enabled target plug-ins`.
+
+
+
 Troubleshooting
 ---
 
+#### Artifact has not been packaged yet: 
+This error will show up in Eclipse after importing or updating IDE projects It
+is, unfortunately, common and recurring. To solve it, perform the following
+steps:
+1. Right-click the project in error and select `Maven` ==> `Update Project`.
+* You may get a jar error (see below). Ignore it for now.
+* You will get a series of type and package errors. This is expected. Perform
+  `Update Project` once again but this time untick `Clean projects`.
 
+Note that bulk updates can cause projects to constantly cycle through the
+various error stages. So this fix should be applied to one project at a time.
+
+#### Jar is not on its project's build path
+This error can appear while doing a Maven update in Eclipse of an IDE project
+with a Core counterpart.  Its cause is linked to the two-stage build process we
+use and an inability of the m2e plug-in to determine whether or not the
+respective core project has been built. You can simply ignore this and run the
+Maven update again. Also, see the error above.
+
+####Import or bundle not resolved: 
+This error usually means that you have some unresolved dependencies in IDE
+projects because you have not imported all necessary projects. Check through
+the error messages and MANIFEST.MF files of your projects to make sure that you
+have imported all of necessary dependencies. Remember that only IDE projects
+can be used to satisfy dependencies.  Alternatively, you may need to install
+some of the Eclipse plug-ins mentioned in the setup section.
