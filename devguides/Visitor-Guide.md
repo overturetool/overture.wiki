@@ -1,7 +1,6 @@
 *Note: This guide assumes basic knowledge of the structure of the Overture AST.
 An AST guide is forthcoming but until then the best source is the VDM language
-manual, bundled with the tool or available in the `documentation` folder of
-the repository.*
+manual, bundled with the tool or available in the [language repository](https://github.com/overturetool/language).*
 
 ## TOC
 1. [Introduction](Visitor-Guide#introduction)
@@ -29,7 +28,7 @@ repository then build and import the `visitor` project. You will get test failur
 Visitor basics
 ---
 
-The basic idea being the visitor pattern is to detach an algorithm from the
+The basic idea behind the visitor pattern is to detach an algorithm from the
 data it runs on. To put it another way, we replace method invocation with
 visitor application. For example: `node.typecheck()` becomes
 `node.apply(typecheckVisitor)`.  
