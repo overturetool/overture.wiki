@@ -1,70 +1,77 @@
-# Release Process
+* [Prerequisites](#prerequisites)
+* [Ensuring that the codebase is ready](#ensuring-that-the-codebase-is-ready)
+* [Snapshot Deployment to Sonatype](#snapshot-deployment-to-sonatype)
+* [Releasing to Maven Central](#releasing-to-maven-central)
+* [Cleaning up after the Maven release process](#cleaning-up-after-the-maven-release-process)
+* [Preparing the development branch for future development](#preparing-the-development-branch-for-future-development)
+* [Other things that need to be done](#other-things-that-need-to-be-done)
 
 ## Prerequisites
 
-_Before you do anything with relases,_ you will need a login to access oss.sonatype.org; get it by signing up to their [issues tracker][issues.sonatype].
+_Before you do anything with releases,_ you will need a login to access oss.sonatype.org; get it by signing up to their [issues tracker][sona-issues].  Once that's done, ask Joey Coleman, Kenneth Lausdahl, or Luís Couto to submit a ticket there to have your userid granted rights to publish to the `org.overturetool` repository on Maven Central.  This [ticket](https://issues.sonatype.org/browse/OSSRH-12418) is a reasonable template for this.
 
-*This needs update; links have moved: some of which is in [their requirements][sona-reqs]*
-The reference guide for the whole process is in [the guide in Sonatype's documentation][guide].  Check section 5 in that document to make sure you can run this; check the root `pom.xml` to make sure it complies with section 6 (it should!); and make sure your local `settings.xml` conforms with the stuff in section 7a.1
+You will need to set up GPG per the [Working with PGP Signatures][sona-gpg] page.
 
-Some of the skeleton settings are in `overture_settings.xml`, and should be copied into your local `~/.m2/settings.xml` file.
+The `pom.xml` files should occasionally be verified against [Sonatype's requirements for projects][sona-reqs].  If this is the first time you've done a release, it is strongly suggested that you check the requirements against the `pom.xml` files.  Even if everything checks out, it's a good exercise to familiarise yourself with the structure of the build.
 
-You will also need to have created a public key for use with `gpg`, per [Sonatype's guide][guide].
+The reference guide for the whole process is in [Sonatype's OSSRH guide][sona-ossrh].  The specific [deployment guide for Maven][sona-maven] describes a slightly different process than is described below; at some point Overture should update to the current process.  In the meantime, make sure your local `~/.m2/settings.xml` has the (filled-in version of) the skeleton settings are in the file `overture_settings.xml` in the repository.
 
-This guide assumes that the current version is `2.0.3-SNAPSHOT`, the next release is `2.0.4`, and the next development version is `2.0.5-SNAPSHOT`.  All commands are executed from the root of the working tree of the code repository.
+This guide assumes that the current development version is `${OLD_DEV_VER}`, the next release is `${RELEASE_VER}`, and the next development version is `${NEW_DEV_VER}`.  Note that the numbering scheme we use for development versions is `x.y.z-SNAPSHOT` where `z` is odd; and for release versions is `x.y.z` where `z` is even.  This constraint is an artefact of the interaction between Maven, Eclipse, and our particular build configuration.  We also use `${NEW_DEV_VER_PLAIN}` to mean the new development version without the `-SNAPSHOT` suffix.
+
+Finally, all commands are executed from the root of the working tree of the code repository.
 
 ## Ensuring that the codebase is ready
 
-Start by creating the new release notes: move any open bugs that won't be fixed in the current version milestone to the next expected version milestone, and create the release notes in `documentation/releasenotes`.
+Start by creating the new release notes: move any open issues on GitHub that won't be fixed in the current version milestone to the next expected version milestone, and create the release notes in `documentation/releasenotes`, and commit & push them.
 
-Then do `mvn clean -PWith-IDE -Dtycho.mode=maven` --- this is not so much to actually clean the working directory, but rather to make sure that all of the `pom.xml` files are sound.  If that succeeds, follow it with a `git clean -dfx` to clean out everything; **beware: this will kill all of the Eclipse settings, too**.  As such, it may be wise to simply create a fresh clone of the repository to preserve your working environment.
+Create a fresh clone of the whole Overture repository; the simplest way of doing this is to clone it directly from GitHub; however, it is faster to clone it locally and fix the remote settings to point to GitHub (how to do the latter method is out of scope of this document).  Once cloned, ensure that the correct revision is checked out into the working directory.
 
-Then do `mvn -Dmaven.repo.local=repository` to build the core libraries; setting the repo variable will use a new repository, and force a fresh download of everything.  Follow that with `mvn -Dmaven.repo.local=repository -Pall-platforms -f ide/pom.xml` to build the Eclipse plugins.
+Run `mvn -Dmaven.repo.local=repository` to build the core libraries; setting the repo variable will use a new repository, and force a fresh download of everything.  Follow that with `mvn -Dmaven.repo.local=repository -Pall-platforms -f ide/pom.xml` to build the Eclipse plugins.
 
 Do not go any further unless the previous build steps succeeded completely.
 
 ## Snapshot Deployment to Sonatype
 
-1. Ensure that your settings.xml is correctly configured with your Sonatype login details (see the `overture_settings.xml` in the root of the overture repository.
-2. Then do `mvn deploy`
+1. Ensure that your `~/.m2/settings.xml` is correctly configured with your Sonatype login details (see the `overture_settings.xml` in the root of the overture repository.
+2. Then do `mvn -Dmaven.repo.local=repository deploy`
 
 Once the deploy has finished, that snapshot will be available via the Sonatype Maven repositories.
 
 ## Releasing to Maven Central
 
-Before anything else, make sure you've created a `release` branch at the point you wish to base the release on, and that you currently have that branch checked out.
+Run `git checkout -b release` to create a new `release` branch to work in.
 
-First, the procedure in [Sonatype's Guide][guide] is the primary source.  An actual release of the core libraries comes down to:
+An actual release of the core libraries comes down to:
 
 ~~~
 mvn -Dmaven.repo.local=repository release:clean
-mvn -Dmaven.repo.local=repository release:prepare -DreleaseVersion=2.0.4 -DdevelopmentVersion=2.0.5-SNAPSHOT
+mvn -Dmaven.repo.local=repository release:prepare -DreleaseVersion=${RELEASE_VER} -DdevelopmentVersion=${NEW_DEV_VER}
 mvn -Dmaven.repo.local=repository release:perform
 ~~~
 
-1. The first command is a straightforward clean; no harm done.
+1. The first command is a straightforward clean.
 2. The second preps for a release, which involves changing pom versions, tagging the git repo, and making a few commits.  Because of the way our build is split between the core, maven-managed portion and the tycho-managed `ide/` subtree, we will have to move some branches around afterwards.
-3. The third actually does the release build of the core jars --- this includes checking out the whole repository fresh from GitHub in the `<repo>/target` directory, then building in there.
+3. The third actually does the build and release of the core jars --- this includes checking out the whole repository fresh from GitHub in the `<repo>/target` directory, then building in there.
 
-After the `release:perform` step has completed successfully, follow the [Guide][guide] to do what's necessary on Sonatype's servers to make the release public to the Maven world.
+After the `release:perform` step has completed successfully, log into [Sonatype's OSS Nexus server](https://oss.sonatype.org), choose *Staging Repositories* from the left side-menu, and scroll down to find and select the *overturetool.org* repository (it should be there if the `release:perform` step, above, succeeded).  Once selected you will need to *Close* then *Release* the repository (with a delay between them to allow the server to perform some validation and verification of the metadata).  Once that has been done, the core jars are released.
 
 ## Cleaning up after the Maven release process
 
-Now we need to get the `ide/` subtree up to date.  Start by resetting some branches (from the repo root):
+Now we need to get the `ide/` subdirectory up to date.  Start by resetting some branches (from the repo root):
 
 ```
 git branch -f development
-git checkout -B release Release/2.0.4
+git checkout -B release Release/${RELEASE_VER}
 ```
 
-This will move the main development branch pointer up to the `2.0.5-SNAPSHOT` commit that `release:prepare` created, and then shift the release branch back *down* to the 2.0.4 version that was deployed out to Sonatype.
+This will move the main development branch pointer up to the `${NEW_DEV_VER}` commit that `release:prepare` created, and then shift the release branch back *down* to the `${RELEASE_VER}` version that was deployed out to Sonatype.
 
-Then open `ide/pom.xml` and manually correct the parent pom version to `2.0.4`, and add a `<version>2.0.3-SNAPSHOT</version>` tag (outside the `<parent>` tags), then run:
+Then open `ide/pom.xml` and manually correct the parent pom version to `${RELEASE_VER}`, and add a `<version>${OLD_DEV_VER}</version>` tag (outside the `<parent>` tags), then run:
 
 ```
-mvn -Dmaven.repo.local=repository -Dtycho.mode=maven tycho-versions:set-version -DnewVersion=2.0.4 -f ide/pom.xml
+mvn -Dmaven.repo.local=repository -Dtycho.mode=maven tycho-versions:set-version -DnewVersion=${RELEASE_VER} -f ide/pom.xml
 git add .
-git commit -m "Bump ide/ to version 2.0.4"
+git commit -m "Bump ide/ to version ${RELEASE_VER}"
 ```
 
 That will toast the `<version>` tag that was just added to the `pom.xml` (which is fine), and update all of the relevant version numbers in the `ide/` subtree.  Also check `ide/product/overture.product` to make sure that the `osgi.instance.area.default` property is valid.  Commit this and note the commit id, as you will need it later to merge back into development.
@@ -72,20 +79,21 @@ That will toast the `<version>` tag that was just added to the `pom.xml` (which 
 ```
 git checkout master
 git merge --no-ff release
-git tag -f Release/2.0.4
+git tag -f Release/${RELEASE_VER}
 ```
 
 The following git commands will then reset the Release tag and push the release branch and tag up to GitHub.
 
 ```
-git push -f origin master Release/2.0.4
+git push -f origin master Release/${RELEASE_VER}
 ```
 
 Then it's a matter of triggering the _overture-master_ job on the buildserver and uploading the results to various places (**still needs documenting**).
 
+
 ## Preparing the development branch for future development
 
-Finally, we need to prepare the `development` branch for future development
+Finally, we need to prepare the `development` branch for future development.  The use of the `rebase` command below looks scary, but as long as the commands above were followed precisely, this will work.  The idea is to move the commit that set the versions to `${NEW_DEV_VER}` in the `core/` directories from behind the versioning of `ide/` to after.
 
 ```
 git checkout development
@@ -93,25 +101,27 @@ git rebase release
 git branch -D release
 ```
 
-Next we need to correct the versions in `ide/` (again, but for development this time).  Open `ide/pom.xml` and manually correct the parent pom version to `2.0.5-SNAPSHOT`, and add a `<version>2.0.4</version>` tag (outside the `<parent>` tags), then run:
+Next we need to correct the versions in `ide/` (again, but for development this time).  Open `ide/pom.xml` and manually correct the parent pom version to `${NEW_DEV_VER}`, and add a `<version>${RELEASE_VER}</version>` tag (outside the `<parent>` tags), then run:
 
 ```
-mvn -Dmaven.repo.local=repository -Dtycho.mode=maven tycho-versions:set-version -DnewVersion=2.0.5-SNAPSHOT -f ide/pom.xml
+mvn -Dmaven.repo.local=repository -Dtycho.mode=maven tycho-versions:set-version -DnewVersion=${NEW_DEV_VER} -f ide/pom.xml
 git add .
-git commit -m "Bump ide/ to version 2.0.5-SNAPSHOT"
-git tag Dev/2.0.5
+git commit -m "Bump ide/ to version ${NEW_DEV_VER}"
+git tag Dev/${NEW_DEV_VER_PLAIN}
 ```
 
 The `development` branch should now be ready to go.  Push it and the corresponding tag up to GitHub, then delete the release branch.
 
 ```
-git push origin development Dev/2.0.5
+git push origin development Dev/${NEW_DEV_VER_PLAIN}
 git push origin :release
 ```
 
+[sona-issues]: https://issues.sonatype.org/ "Sonatype JIRA tracker"
+[sona-gpg]: http://central.sonatype.org/pages/working-with-pgp-signatures.html "Working with PGP Signatures"
 [sona-reqs]: http://central.sonatype.org/pages/requirements.html "Maven Central Repository Requirements"
-[guide]: https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide "Sonatype OSS Maven Repository Usage Guide"
-[issues.sonatype]: https://issues.sonatype.org/ "Sonatype JIRA tracker"
+[sona-ossrh]: http://central.sonatype.org/pages/ossrh-guide.html "Sonatype OSSRH (OSS Repository Hosting) Guide"
+[sona-maven]: http://central.sonatype.org/pages/apache-maven.html "Guide for Apache Maven"
 
 ## Other things that need to be done
 
