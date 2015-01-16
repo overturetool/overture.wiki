@@ -26,7 +26,7 @@ Start by creating the new release notes: move any open issues on GitHub that won
 
 Create a fresh clone of the whole Overture repository; the simplest way of doing this is to clone it directly from GitHub; however, it is faster to clone it locally and fix the remote settings to point to GitHub (how to do the latter method is out of scope of this document).  Once cloned, ensure that the correct revision is checked out into the working directory.
 
-Run `mvn -Dmaven.repo.local=repository` to build the core libraries; setting the repo variable will use a new repository, and force a fresh download of everything.  Follow that with `mvn -Dmaven.repo.local=repository -Pall-platforms -f ide/pom.xml` to build the Eclipse plugins.
+Run `mvn -Dmaven.repo.local=repository -Pforce-download-externals` to build the core libraries; setting the repo variable will use a new repository, and force a fresh download of everything.  Follow that with `mvn -Dmaven.repo.local=repository -Pall-platforms -f ide/pom.xml` to build the Eclipse plugins.
 
 Do not go any further unless the previous build steps succeeded completely.
 
@@ -88,7 +88,11 @@ The following git commands will then reset the Release tag and push the release 
 git push -f origin master Release/${RELEASE_VER}
 ```
 
-Then it's a matter of triggering the _overture-master_ job on the buildserver and uploading the results to various places (**still needs documenting**).
+Then it's a matter of triggering the _overture-master_ job on the buildserver and uploading the results to various places.  This inclues:
+
+* Creating a new release on GitHub at <https://github.com/overturetool/overture/releases>
+* Uploading the distribution files (`ide/product/target/products/*.zip`) and commandline jar (`core/commandline/target/Overture-${RELEASE_VER}.jar`) to the GitHub release.
+* Uploading the Eclipse update site (`ide/product/target/repository/`) to SourceForge at <sftp://web.sourceforge.net/home/project-web/o/ov/overture/htdocs/updates/> (*This ultimately needs a better home, but it's what we have for now.*)
 
 
 ## Preparing the development branch for future development
@@ -126,5 +130,4 @@ git push origin :release
 ## Other things that need to be done
 
 * Regenerate examples for the overturetool.org website
-* Create a GitHub Release for the binaries
-* Update the Eclipse Update Site for the Overture Eclipse Jars
+
