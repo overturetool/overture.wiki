@@ -75,8 +75,16 @@ of the more important ones:
 Lex Tokens
 ---
 We have already discussed `PType` nodes as an example of an AST node that does
-not represent a syntactic element. Th
-
+not represent a syntactic element. There is another node family that does not
+strictly correspond to syntax: the Lex Tokens. In fact, the tokens are not part
+of the tree in the traditional sense (they are not part of the tree
+specification file). Nonetheless, they are subclasses of `Node` and they're
+part of any tree produced by the parser.  This family, defined by the
+`IToken` interface and the `Token` abstract class, represents the various
+lexical tokens produced by the lexer and fed to the parser. These nodes are
+always attributes of other nodes in the tree. Their only use is when pretty-printing
+the tree except for the `LexNameToken` which is used to identify names in the
+tree (for lookups, disambiguations, etc.).
 
 Important Notes
 ---
