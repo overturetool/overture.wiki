@@ -32,7 +32,7 @@ Eclipse Setup Guide [[done |Eclipse Setup]]:
 * troubleshooting section (Artifact not packaged, etc.)
 
 
-Tour of the AST:
+Tour of the AST:[[started | AST-Guide]]
 ---
 * Relate it to the VDM grammar
 * Discuss the main families
