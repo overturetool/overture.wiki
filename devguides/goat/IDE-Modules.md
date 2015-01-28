@@ -1,3 +1,5 @@
+*We are currently importing content from the old Overture wiki to this page. Please excuse the mess.*
+
 The IDE components form the Eclipse based Overture IDE. All of the components are prefixed by `org.overture.ide`.
 
 Builders.Vdmj
@@ -27,9 +29,23 @@ Interesting sources in the builder component include:
 
 For more about builders in Eclipse, see http://www.eclipse.org/articles/Article-Builders/builders.html
 
+IDE-Core
+---
+The Core of the IDE (do not confuse with Overture core modules) - contains IDE core classes such as VdmProject, VdmBuilder, VdmModel, VdmModelManager and ResourceManager. These are cornerstone definitions that are used throughout almost all the other IDE projects. Pervasive classes such as VdmProject, a more specialized version of Eclipse Project, is present here. There is also an abstract Parser and Builder class; these classes can be used to both parse and type-check projects.  The rest of the IDE-Core deals with Resource and models in memory management.
+
+Packages worth looking into are:
+* `java.org.overture.ide.core.ast`- contains the class `VdmModel`, which represents a model in memory, after being parsed and possibly type-checked.
+* `org.overture.ide.core.builder` - contains the generic VdmBuilder that uses the Builder extension points to find the specific dialect builders and calls the appropriate builder for the project nature. The finding of the specific builders is done at run-time.
+* `org.overture.ide.core.parser` like the builder package, this package contains a generic VDM parser which can be used to parse VDM files. The generic parser discovers at run-time the available dialect specific parsers and calls the appropriate one, depending on the project's nature
+* `org.overture.ide.core.resources` - defines the `IVdmProject` interface. This interface has methods that are interesting to perform on a VDM project, e.g. `getDialect`, `typeCheck`, etc. The `VdmProjectAdapterFactory` makes it possible to adapt a generic Eclipse `IProject` to a `IVdmProject` and vice-versa. The `VdmSourceUnit` class represents the source of a VDM model.
+* `org.overture.ide.internal.core` - contains the `ResourceManager` and `DeltaProcessor` classes that are responsible for keeping the `VdmSourceUnit` objects in sync with the actual resources in the file system.
+
+
+
+
 Misc
 ---
-* IDE-Core - contains IDE core classes such as VdmProject, VdmBuilder, VdmModel, VdmModelManager and ResourceManager.
+
 * Debug- contains the IDE parts related with launching a debug session (Launch Configurations) and the Debug Perspective. Also contains the client side of the Debug protocol (http://xdebug.org/docs-dbgp.php) used to communicate with the interpreter.
 * Help - contains the Overture Help Pages
 * Parsers.Vdmj - contains the parsers for specific dialects of VDM; 
@@ -56,4 +72,5 @@ TODO:
 * mention the adapter stuff
 * mention the model utilities
 * mention the UI utilities
+
 
