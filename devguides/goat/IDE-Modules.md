@@ -41,7 +41,7 @@ Packages worth looking into are:
 * `org.overture.ide.internal.core` - contains the `ResourceManager` and `DeltaProcessor` classes that are responsible for keeping the `VdmSourceUnit` objects in sync with the actual resources in the file system.
 
 
-IDE Debug
+IDE-Debug
 ---
 The Debug component contains the IDE parts related with launching a debug session (Launch Configurations) and defining the Debug Perspective and
 Views. Also contains the client side of the Debug protocol (http://xdebug.org/docs-dbgp.php) used to communicate with the interpreter.  Typically, `org.overture.ide.debug.core` packages are related with the internal workings of the debug component and `org.overture.ide.debug.ui` packages are related with UI parts of the IDE. 
@@ -61,6 +61,31 @@ class that configures the VDM interpreter according to the Launch Configuration.
 * `org.overture.ide.debug.ui.propertypages` - creates the Vdm Breakpoint property page (used to add conditional breakpoints)
 
 
+IDE-UI
+---
+The UI component defines a great deal of the UI parts of Overture e.g. VDM Perspective, VDM Navigator, VDM Editor, etc.. Because it is Eclipse-based, most UI elements are defined partly in Java code packages and partly in the `plugin.xml` of the component.
+
+#### Editor 
+
+The `editor.core` package contains the `VdmEditor` and associated classes. One of the most relevant classes is `VdmSourceViewerConfiguration` where
+all editor configuration is done. `VdmReconcilingStrategy` is also important; this class has methods that run after a user makes a change in the editor - typically in Overture that means calling the parser. `VdmAnnotationHover` is where we define what to show when a user hovers the mouse over a document annotation (Warnings/Errors).
+
+#### Wizards
+
+Wizards and wizard pages classes are in `org.overture.ide.ui.wizard` and `org.overture.ide.ui.wizard.pages` respectively.  Specific dialect wizards to create projects and files are defined in under the specific dialect UI packages.
+`
+
+#### Other UI Packages
+* `org.overture.ide.ui.perspective` - has the code for initializing the perspective in the `VdmPerspectiveFactory` class.
+* `org.overture.ide.ui.editor.partitioning` - defines the document partitions
+* `org.overture.ide.ui.handlers` - has handlers for various commands in Overture
+* `org.overture.ide.ui.editor.syntax` - contains classes related with recognizing the VDM Syntax. There are some abstract classes which are extended in the specific dialect UI packages with e.g. specific keywords for each dialect.
+* `org.overture.ide.ui.navigator` - contains code related with the VDM explorer.
+* `org.overture.ide.ui.outline` - contains the outline provider and filters. Relevant classes are `VdmContentOutlinePage`, `VdmOutlineTreeContentProvider` and `MemberFilterActionGroup` 
+* `org.overture.ide.ui.internal.viewsupport` - provides images and labels for the outlines. The `VdmElementImageDescriptor` can be used to obtain the icon images with overlays.
+* `org.overture.ide.ui.preferences` contains preferences related to Overture.
+* `org.overture.ide.ui.property` implements the project specific properties.
+
 
 Other Components
 ---
@@ -68,7 +93,6 @@ Other Components
 * Help - contains the Overture Help Pages
 * Parsers.Vdmj - contains the parsers for specific dialects of VDM; 
 * Platform - countains the branding parts (Overture splash screen, icons, about box, etc.) and features to be included in Overture
-* UI - a great deal of the UI parts of Overture are defined here e.g. VDM Perspective, VDM Navigator, VDM Editor, etc.
 * VdmSL.Core - contains VDM-SL project Nature
 * VdmSL.Debug - contains dialect specific classes related with launching and Debug Configurations
 * VdmSL.UI - contains dialect specific editor features like: keywords, templates and content assist. Also includes the dialect specific wizards.
