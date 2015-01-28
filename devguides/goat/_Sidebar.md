@@ -1,4 +1,4 @@
-**[[Architectrue Guide |Architecture-Guide]]**
+**[[Architecture Guide |Architecture-Guide]]**
 
 
 1. [[Introduction]]
