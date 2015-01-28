@@ -1,3 +1,23 @@
+The IDE components contain the components that form the Eclipse based IDE. All of the components are prefixed by '''org.overture.ide''':
+
+* Builders.Vdmj - contains the builders for Overture; a builder is a process that runs after a change occurs in a project resource. In Overture, a builder parses and type-checks a project after a change has been made.
+* IDE-Core - contains IDE core classes such as VdmProject, VdmBuilder, VdmModel, VdmModelManager and ResourceManager.
+* Debug- contains the IDE parts related with launching a debug session (Launch Configurations) and the Debug Perspective. Also contains the client side of the Debug protocol (http://xdebug.org/docs-dbgp.php) used to communicate with the interpreter.
+* Help - contains the Overture Help Pages
+* Parsers.Vdmj - contains the parsers for specific dialects of VDM; 
+* Platform - countains the branding parts (Overture splash screen, icons, about box, etc.) and features to be included in Overture
+* UI - a great deal of the UI parts of Overture are defined here e.g. VDM Perspective, VDM Navigator, VDM Editor, etc.
+* VdmSL.Core - contains VDM-SL project Nature
+* VdmSL.Debug - contains dialect specific classes related with launching and Debug Configurations
+* VdmSL.UI - contains dialect specific editor features like: keywords, templates and content assist. Also includes the dialect specific wizards.
+* VdmPP.Core - contains VDM-PP project Nature and constants
+* VdmPP.Debug - contains dialect specific classes related with launching and Debug Configurations
+* VdmPP.UI - contains dialect specific editor features like: keywords, templates and content assist. Also includes the dialect specific wizards.
+* VdmRT.Core - contains VDM-RT project Nature
+* VdmRT.Debug - contains dialect specific classes related with launching and Debug Configurations
+* VdmRt.UI - contains dialect specific editor features like: keywords, templates and content assist. Also includes the dialect specific wizards.
+
+
 TODO:
 -----
 * talk about the eclipse influences (plug-ins and features)
