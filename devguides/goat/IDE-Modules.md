@@ -1,4 +1,4 @@
-The IDE components contain the components that form the Eclipse based IDE. All of the components are prefixed by '''org.overture.ide''':
+The IDE components form the Eclipse based Overture IDE. All of the components are prefixed by `org.overture.ide`.
 
 Builders.Vdmj
 ---
