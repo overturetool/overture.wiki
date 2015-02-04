@@ -129,5 +129,31 @@ git push origin :release
 
 ## Other things that need to be done
 
-* Regenerate examples for the overturetool.org website
+### Regenerate examples for the overturetool.org website
+
+Once the build process has finished, the main website must be updated to use the same examples as are present in the shipped tool.  As a general rule, the website may have examples more recent than those of the current tool release, but it should not have examples older than those of the current release.
+
+To perform the update two repositories must be cloned locally:
+
+* [the documentation repository](https://github.com/overturetool/documentation), which is the canonical source for the examples; and,
+* [the website repository](https://github.com/overturetool/overturetool.github.io), which stores the source for the <http://overturetool.org/> website.
+
+We will use `${DOC}` and `${WEB}` to refer to the root directories of the checkouts of these repositories, and we'll assume that the appropriate version is checked out.
+
+First, generate the web-ready versions of the examples:
+
+```
+cd ${DOC}/examples
+mvn
+```
+
+This will run through all of the examples and place ready-to-publish versions into `${DOC}/examples/target`.  Then we need to replace the examples in the website repsitory.
+
+```
+cd ${WEB}/download/examples
+rm -r Examples-VDM*.zip VDM*
+mv ${DOC}/examples/target/Examples-VDM*.zip ${DOC}/examples/target/Web/VDM* .
+```
+
+Once that is done, commit everything in the `${WEB}/download/examples` directory and push it up to GitHub.  The website at overturetool.org is built using [GitHub Pages](https://pages.github.com), and a push will automatically rebuild the website (within a 10 minute window, typically).
 
