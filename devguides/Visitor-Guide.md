@@ -1,6 +1,4 @@
-*Note: This guide assumes basic knowledge of the structure of the Overture AST.
-An AST guide is forthcoming but until then the best source is the VDM language
-manual, bundled with the tool or available in the [language repository](https://github.com/overturetool/language).*
+*Note: This guide assumes basic knowledge of the structure of the Overture AST. Head over to the [[AST Guide]] for an intro to the topic.*
 
 ## TOC
 1. [Introduction](Visitor-Guide#introduction)
