@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-_Before you do anything with releases,_ you will need a login to access oss.sonatype.org; get it by signing up to their [issues tracker][sona-issues].  Once that's done, ask Joey Coleman, Kenneth Lausdahl, or Luís Couto to submit a ticket there to have your userid granted rights to publish to the `org.overturetool` repository on Maven Central.  This [ticket](https://issues.sonatype.org/browse/OSSRH-12418) is a reasonable template for this.
+_Before you do anything with releases,_ you will need a login to access <http://oss.sonatype.org>; get it by signing up to their [issues tracker][sona-issues].  Once that's done, ask Joey Coleman, Kenneth Lausdahl, or Luís Couto to submit a ticket there to have your userid granted rights to publish to the `org.overturetool` repository on Maven Central.  This [ticket](https://issues.sonatype.org/browse/OSSRH-12418) is a reasonable template for this.
 
 You will need to set up GPG per the [Working with PGP Signatures][sona-gpg] page.
 
@@ -74,13 +74,15 @@ git add .
 git commit -m "Bump ide/ to version ${RELEASE_VER}"
 ```
 
-That will toast the `<version>` tag that was just added to the `pom.xml` (which is fine), and update all of the relevant version numbers in the `ide/` subtree.  Also check `ide/product/overture.product` to make sure that the `osgi.instance.area.default` property is valid.  Commit this and note the commit id, as you will need it later to merge back into development.
+That will toast the `<version>` tag that was just added to the `pom.xml` (which is fine), and update all of the relevant version numbers in the `ide/` subtree.  Commit this and note the commit id, as you will need it later to merge back into development.
 
 ```
 git checkout master
 git merge --no-ff release
 git tag -f Release/${RELEASE_VER}
 ```
+
+Check `ide/product/overture.product` to make sure that the `osgi.instance.area.default` property is valid.  This should have been handled correctly by the merge of release into master and the fact that we're using `--no-ff` to do this.
 
 The following git commands will then reset the Release tag and push the release branch and tag up to GitHub.
 
@@ -92,7 +94,7 @@ Then it's a matter of triggering the _overture-master_ job on the buildserver an
 
 * Creating a new release on GitHub at <https://github.com/overturetool/overture/releases>
 * Uploading the distribution files (`ide/product/target/products/*.zip`) and commandline jar (`core/commandline/target/Overture-${RELEASE_VER}.jar`) to the GitHub release.
-* Uploading the Eclipse update site (`ide/product/target/repository/`) to SourceForge at <sftp://web.sourceforge.net/home/project-web/o/ov/overture/htdocs/updates/> (*This ultimately needs a better home, but it's what we have for now.*)
+* Uploading the Eclipse update site (`ide/product/target/repository/`) to some location.  Hosting for this needs to be resolved and is [issue #412](https://github.com/overturetool/overture/issues/412) in the issue tracker.
 
 
 ## Preparing the development branch for future development
