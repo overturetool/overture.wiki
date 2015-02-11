@@ -22,7 +22,7 @@ Finally, all commands are executed from the root of the working tree of the code
 
 ## Ensuring that the codebase is ready
 
-Start by creating the new release notes: move any open issues on GitHub that won't be fixed in the current version milestone to the next expected version milestone, and create the release notes in `documentation/releasenotes`, and commit & push them.
+Start by creating the new release notes: move any open issues on GitHub that won't be fixed in the current version milestone to the next expected version milestone, and create the release notes in `documentation/releasenotes` (see the [README.md](https://github.com/overturetool/overture/blob/development/documentation/releasenotes/README.md) for details), and commit & push them.
 
 Create a fresh clone of the whole Overture repository; the simplest way of doing this is to clone it directly from GitHub; however, it is faster to clone it locally and fix the remote settings to point to GitHub (how to do the latter method is out of scope of this document).  Once cloned, ensure that the correct revision is checked out into the working directory.
 
@@ -156,4 +156,3 @@ mv ${DOC}/examples/target/Examples-VDM*.zip ${DOC}/examples/target/Web/VDM* .
 ```
 
 Once that is done, commit everything in the `${WEB}/download/examples` directory and push it up to GitHub.  The website at overturetool.org is built using [GitHub Pages](https://pages.github.com), and a push will automatically rebuild the website (within a 10 minute window, typically).
-
