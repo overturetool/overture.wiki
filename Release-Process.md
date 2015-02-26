@@ -74,7 +74,7 @@ git add .
 git commit -m "Bump ide/ to version ${RELEASE_VER}"
 ```
 
-That will toast the `<version>` tag that was just added to the `pom.xml` (which is fine), and update all of the relevant version numbers in the `ide/` subtree.  Commit this and note the commit id, as you will need it later to merge back into development.
+That will toast the `<version>` tag that was just added to the `pom.xml` (which is fine), and update all of the relevant version numbers in the `ide/` subtree.
 
 ```
 git checkout master
