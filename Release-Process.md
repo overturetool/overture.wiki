@@ -84,17 +84,26 @@ git tag -f Release/${RELEASE_VER}
 
 Check `ide/product/overture.product` to make sure that the `osgi.instance.area.default` property has the value `"@user.home/Documents/Overture/workspace`.  This should have been handled correctly by the merge of release into master and the fact that we're using `--no-ff` to do this.
 
-The following git commands will then reset the Release tag and push the release branch and tag up to GitHub.
+Finally, you must configure the update site for IDE so that it points to the release site instead of development. This is done by editing `ide/product/src/main/resources/overture.p2.inf`. Look for the following lines: 
+```
+addRepository(type:0,name:Overture,enabled:false,location:http${#58}//dl.bintray.com/overturetool/overturetool/);\
+addRepository(type:1,name:Overture,enabled:false,location:http${#58}//dl.bintray.com/overturetool/overturetool/);\
+addRepository(type:0,name:Overture Development,enabled:true,location:http${#58}//dl.bintray.com/overturetool/overturetool-development/);\
+addRepository(type:1,name:Overture Development,enabled:true,location:http${#58}//dl.bintray.com/overturetool/overturetool-development/);
+```
+Switch the 4 booleans around so that `Overture` becomes `enabled:true` and `Overture Development` becomes `enabled:false`.
+
+You should now be ready to push out the release. The following git commands will then reset the Release tag and push the release branch and tag up to GitHub.
 
 ```
 git push -f origin master Release/${RELEASE_VER}
 ```
 
-Then it's a matter of triggering the _overture-master_ job on the buildserver and uploading the results to various places.  This inclues:
+Then it's a matter of triggering the _overture-master_ job on the buildserver and uploading the results to various places.  This includes:
 
 * Creating a new release on GitHub at <https://github.com/overturetool/overture/releases>
 * Uploading the distribution files (`ide/product/target/products/*.zip`) and commandline jar (`core/commandline/target/Overture-${RELEASE_VER}.jar`) to the GitHub release.
-* Uploading the Eclipse update site (`ide/product/target/repository/`) to some location.  Hosting for this needs to be resolved and is [issue #412](https://github.com/overturetool/overture/issues/412) in the issue tracker.
+
 
 
 ## Preparing the development branch for future development
@@ -115,6 +124,9 @@ git add .
 git commit -m "Bump ide/ to version ${NEW_DEV_VER}"
 git tag Dev/${NEW_DEV_VER_PLAIN}
 ```
+
+Finally, set the update site back to development by editing `ide/product/src/main/resources/overture.p2.inf` and resetting the booleans back.
+
 
 The `development` branch should now be ready to go. Please check `ide/product/overture.product` and make sure that the `osg.instance.area.default` property is not set. If everything is ok, push `delopment` and the corresponding tag up to GitHub, then delete the release branch.
 
