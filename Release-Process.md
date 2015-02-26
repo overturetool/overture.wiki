@@ -82,7 +82,7 @@ git merge --no-ff release
 git tag -f Release/${RELEASE_VER}
 ```
 
-Check `ide/product/overture.product` to make sure that the `osgi.instance.area.default` property is valid.  This should have been handled correctly by the merge of release into master and the fact that we're using `--no-ff` to do this.
+Check `ide/product/overture.product` to make sure that the `osgi.instance.area.default` property has the value `"@user.home/Documents/Overture/workspace`.  This should have been handled correctly by the merge of release into master and the fact that we're using `--no-ff` to do this.
 
 The following git commands will then reset the Release tag and push the release branch and tag up to GitHub.
 
@@ -116,7 +116,7 @@ git commit -m "Bump ide/ to version ${NEW_DEV_VER}"
 git tag Dev/${NEW_DEV_VER_PLAIN}
 ```
 
-The `development` branch should now be ready to go.  Push it and the corresponding tag up to GitHub, then delete the release branch.
+The `development` branch should now be ready to go. Please check `ide/product/overture.product` and make sure that the `osg.instance.area.default` property is not set. If everything is ok, push `delopment` and the corresponding tag up to GitHub, then delete the release branch.
 
 ```
 git push origin development Dev/${NEW_DEV_VER_PLAIN}
