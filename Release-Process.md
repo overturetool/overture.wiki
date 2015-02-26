@@ -125,10 +125,7 @@ git commit -m "Bump ide/ to version ${NEW_DEV_VER}"
 git tag Dev/${NEW_DEV_VER_PLAIN}
 ```
 
-Finally, set the update site back to development by editing `ide/product/src/main/resources/overture.p2.inf` and resetting the booleans back. Commit this change.
-
-
-The `development` branch should now be ready to go. Please check `ide/product/overture.product` and make sure that the `osg.instance.area.default` property is not set. If everything is ok, push `delopment` and the corresponding tag up to GitHub, then delete the release branch.
+The `development` branch should now be ready to go. Please check `ide/product/overture.product` and make sure that the `osg.instance.area.default` property is not set. Also check `ide/product/src/main/resources/overture.p2.inf` and make sure that the booleans are set correctly (`Overture, enabled:false` and `Overture Development, enabled:true`). If everything is ok, push `delopment` and the corresponding tag up to GitHub, then delete the release branch.
 
 ```
 git push origin development Dev/${NEW_DEV_VER_PLAIN}
