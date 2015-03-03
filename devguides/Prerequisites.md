@@ -1,5 +1,5 @@
 The following are necessary to compile, run and develop Overture. While we'll
-give a few instructions on use of these tools, it's assumed that developers
+give a few instructions on how use of these tools, it's assumed that developers
 know how to work with them. Links to relevant external guides are provided.
 
 * [Java Development Kit 1.7](http://www.oracle.com/technetwork/java/javase/downloads/index.html)  -- make sure that JAVA HOME is pointing to your JDK installation.
@@ -17,11 +17,11 @@ know how to work with them. Links to relevant external guides are provided.
 
 Eclipse is used both as a Java IDE and as an application framework on top of
 which we build Overture. We assume developers are familiar with Eclipse or
-other IDES. If not, [documentation](http://www.eclipse.org/documentation/) is
+other IDEs. If not, [documentation](http://www.eclipse.org/documentation/) is
 pleantiful.
 
 We provide some information on Eclipse as an application framework but only as
-it relates to Overture specifically. General development [documentation](http://help.eclipse.org/luna/index.jsp?nav=%2F2) is 
+it relates to Overture specifically. General Eclipse development [documentation](http://help.eclipse.org/luna/index.jsp?nav=%2F2) is 
 also available.
 
 
