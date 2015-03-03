@@ -2,7 +2,7 @@ The following are necessary to compile, run and develop Overture. While we'll
 give a few instructions on use of these tools, it's assumed that developers
 know how to work with them. Links to relevant external guides are provided.
 
-* [Java Development Kit 1.6](http://www.oracle.com/technetwork/java/javase/downloads/index.html)  -- make sure that JAVA HOME is pointing to your JDK installation. Also note that Overture development will have to move to Java 7 sometime in the next few months.
+* [Java Development Kit 1.7](http://www.oracle.com/technetwork/java/javase/downloads/index.html)  -- make sure that JAVA HOME is pointing to your JDK installation.
 * [Maven 3](http://maven.apache.org/download.cgi#Installation) (3.2 recommended) -- Maven is used for building Overture and dependency management. We have a basic Maven guide but if you're unfamiliar with it, we recommend checking out the [official documentation](http://maven.apache.org/guides/getting-started/). 
 * [Git](http://git-scm.com/downloads) -- our wonderful version control system.
   Like with Maven, we provide some information about Git but if you're
