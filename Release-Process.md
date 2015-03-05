@@ -2,7 +2,7 @@
 * [Ensuring that the codebase is ready](#ensuring-that-the-codebase-is-ready)
 * [Snapshot Deployment to Sonatype](#snapshot-deployment-to-sonatype)
 * [Releasing to Maven Central](#releasing-to-maven-central)
-* [Cleaning up after the Maven release process](#cleaning-up-after-the-maven-release-process)
+* [Releasing the IDE](#releasing-the-ide)
 * [Preparing the development branch for future development](#preparing-the-development-branch-for-future-development)
 * [Other things that need to be done](#other-things-that-need-to-be-done)
 
@@ -55,7 +55,7 @@ mvn -Dmaven.repo.local=repository release:perform
 
 After the `release:perform` step has completed successfully, log into [Sonatype's OSS Nexus server](https://oss.sonatype.org), choose *Staging Repositories* from the left side-menu, and scroll down to find and select the *overturetool.org* repository (it should be there if the `release:perform` step, above, succeeded).  Once selected you will need to *Close* then *Release* the repository (with a delay between them to allow the server to perform some validation and verification of the metadata).  Once that has been done, the core jars are released.
 
-## Cleaning up after the Maven release process
+## Releasing the IDE
 
 Now we need to get the `ide/` subdirectory up to date.  Start by resetting some branches (from the repo root):
 
