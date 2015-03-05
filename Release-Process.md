@@ -98,6 +98,7 @@ Finally, you must ensure that any documentation updates are shipped with the too
 ```
 git clone https://github.com/overturetool/documentation.git
 cd documentation
+git checkout master
 git merge origin/editing
 git push origin master
 ```
