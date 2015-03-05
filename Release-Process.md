@@ -93,6 +93,15 @@ addRepository(type:1,name:Overture Development,enabled:true,location:http${#58}/
 ```
 Switch the 4 booleans around so that `Overture` becomes `enabled:true` and `Overture Development` becomes `enabled:false`. Commit this change.
 
+Finally, you must ensure that any documentation updates are shipped with the tool. This is done in the [documentation repository](https://github.com/overturetool/documentation) by merging the `editing` branch into `master`.
+
+```
+git clone https://github.com/overturetool/documentation.git
+cd documentation
+git merge origin/editing
+git push origin master
+```
+
 You should now be ready to push out the release. The following git commands will then reset the Release tag and push the release branch and tag up to GitHub.
 
 ```
