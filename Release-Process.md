@@ -1,7 +1,7 @@
 * [Prerequisites](#prerequisites)
 * [Ensuring that the codebase is ready](#ensuring-that-the-codebase-is-ready)
 * [Snapshot Deployment to Sonatype](#snapshot-deployment-to-sonatype)
-* [Releasing to Maven Central](#releasing-to-maven-central)
+* [Releasing the Core to Maven Central](#releasing-core-to-maven-central)
 * [Releasing the IDE](#releasing-the-ide)
 * [Preparing the development branch for future development](#preparing-the-development-branch-for-future-development)
 * [Other things that need to be done](#other-things-that-need-to-be-done)
@@ -37,7 +37,7 @@ Do not go any further unless the previous build steps succeeded completely.
 
 Once the deploy has finished, that snapshot will be available via the Sonatype Maven repositories.
 
-## Releasing to Maven Central
+## Releasing Core to Maven Central
 
 Run `git checkout -b release` to create a new `release` branch to work in.
 
@@ -84,7 +84,7 @@ git tag -f Release/${RELEASE_VER}
 
 Check `ide/product/overture.product` to make sure that the `osgi.instance.area.default` property has the value `"@user.home/Documents/Overture/workspace`.  This should have been handled correctly by the merge of release into master and the fact that we're using `--no-ff` to do this.
 
-Finally, you must configure the update site for IDE so that it points to the release site instead of development. This is done by editing `ide/product/src/main/resources/overture.p2.inf`. Look for the following lines: 
+Next, you must configure the update site for IDE so that it points to the release site instead of development. This is done by editing `ide/product/src/main/resources/overture.p2.inf`. Look for the following lines: 
 ```
 addRepository(type:0,name:Overture,enabled:false,location:http${#58}//dl.bintray.com/overturetool/overturetool/);\
 addRepository(type:1,name:Overture,enabled:false,location:http${#58}//dl.bintray.com/overturetool/overturetool/);\
@@ -93,7 +93,7 @@ addRepository(type:1,name:Overture Development,enabled:true,location:http${#58}/
 ```
 Switch the 4 booleans around so that `Overture` becomes `enabled:true` and `Overture Development` becomes `enabled:false`. Commit this change.
 
-Finally, you must ensure that any documentation updates are shipped with the tool. This is done in the [documentation repository](https://github.com/overturetool/documentation) by merging the `editing` branch into `master`.
+Finally, you must ensure that any documentation updates are shipped with the tool. This is done in the [documentation repository](https://github.com/overturetool/documentation) by merging the `editing` branch into `master` (the documents from the master branch are automatically downloaded and included in the tool as part of the IDE build).
 
 ```
 git clone https://github.com/overturetool/documentation.git
