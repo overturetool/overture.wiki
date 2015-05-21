@@ -34,7 +34,5 @@ By default, Maven will only build the binaries for whatever platform you are cur
 mvn install -PWith-IDE -Pall-platforms
 ~~~
 
-<!--
-Checkout the main overture repository using the prefered Import from 
 
-http://wiki.overturetool.org/index.php/Building_Overture_Headless -->
+*Note: Overture is built using Java 7. Technically, you can build with Java 8 but this will cause test failures when building the Combinatorial Testing module. As long as you are aware of what you're doing, you can skip tests and Overture will build successfully.*
