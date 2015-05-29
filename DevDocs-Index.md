@@ -25,7 +25,7 @@ introducing the basics of the core modules and then move on to IDE basics.
   Overture core module from scracth.
 * [[Eclipse Reference Guide]] has information on Eclipse concepts that are
   relevant in Overture.
-* [[New Eclipse Plugin Tutorial]] takes the module built in the previous
+* [[New IDE Plugin Tutorial]] takes the module built in the previous
   tutorial and integrates it into the Overture IDE via an Eclipse plug-in.
 * [[Advanced Visitor Guide]] discusses some of the more sophisticated features
   of the visitor implementation in Overture.
