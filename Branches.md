@@ -29,6 +29,7 @@ These branches are old/outdated/not-maintained/etc. They are candidates for remo
 | `cpusleep`          | @peter-wvj      | CPU sleep feature in VDM-RT
 | `prettyprinter`     | @ldcouto        | Visitor-based pretty printer
 | `autocomplete`      | @gkanos         | Auto-Completion improvements to VDM editors
+| `issue27_prepostoperations` | @lausdahl | Special branch to build a custom version of Overture. See https://github.com/overturetool/language/issues/27
 | `rtlogger-large-data`| ?? | ??| 
 
 
