@@ -5,7 +5,7 @@
 1. [General Hierarchy](AST-Guide#general-hierarchy)
 1. [Node Families](AST-Guide#node-families)
 1. [Lex Tokens](AST-Guide#lex-tokens)
-1. [Graph and Tree Field](AST-Guide#graph-vs-tree)
+1. [Graph vs Tree Field](AST-Guide#graph-vs-tree-field)
 1. [AST Specification](AST-Guide#ast-specification)
 
 Introduction
@@ -97,7 +97,7 @@ lookups, disambiguations, etc.). Unless you are doing fairly sophisticated tree
 transformations, you shouldn't need to worry too much about them. The only one
 you will use with any regularity is `LexNameToken`
 
-Graph vs Tree
+Graph vs Tree Field
 ---
 This section notes some unintuitive behaviour of the AST. It's particularly
 relevant for anyone doing tree transformations. The main issue is one of node
