@@ -86,3 +86,4 @@ Complete Project:
 ---
 * Follow-up to previous guide that takes the module and makes a Eclipse plug-in for it
 * configwise, explain how to set up the tycho dependencies
+* explain all the features stuff to get it into the standalone version
