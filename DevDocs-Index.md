@@ -22,7 +22,7 @@ introducing the basics of the core modules and then move on to IDE basics.
 * [[IO Guide]] explains how to interact with the Overture parser and type
   checker to grab and unpack an AST.
 * [[New Module Tutorial]] is a tutorial project that helps you build a new
-  Overture core module from scracth.
+  Overture core module from scratch.
 * [[Eclipse Reference Guide]] has information on Eclipse concepts that are
   relevant in Overture.
 * [[New IDE Plugin Tutorial]] takes the module built in the previous
@@ -34,7 +34,8 @@ Other Topics
 ---
 These guides cover specific issues that you may encounter in Overture. They are
 more or less independent of each other.
-
+* [[Release a plug-in]] explain the specific steps to build and distribute a new plug-in in the
+standalone releases of Overture.
 * [[Language Extensions]] gives a step-by-step explanation of how to add a VDM
   language extension to the Overture tool.
 * [[Remote Debugging]] explains how to debug Overture models through Eclipse.
