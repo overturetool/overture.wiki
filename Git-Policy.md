@@ -1,4 +1,5 @@
-This page isn't intended to be an exercise in bureaucracy, but it is good to have some base policies that everyone should adhere to. 
+This page isn't intended to be an exercise in bureaucracy, but it is good to have some base policies that everyone should adhere to. All branches are listed in [[Branches]]. Please do your part to keep the page up to date.
+
 
 Terminology
 ---
@@ -25,8 +26,7 @@ In general, the typical workflow should be as follows:
 * push up your work
  * <code>git push origin coolfeature</code>
 
-This seems a bit excessive, but is quite easy to follow. This cycle ensures that you never stray from the main branches. And the less you drift, the easier it is to stay up to date. Another advantage is that this
-makes it very easy for a maintainer to pull your changes into the main branches.
+This seems a bit excessive, but is quite easy to follow. This cycle ensures that you never stray from the main branches. And the less you drift, the easier it is to stay up to date. Another advantage is that this makes it very easy for a maintainer to pull your changes into the main branches.
 
 
 Branches
@@ -40,14 +40,14 @@ Naming-wise, branches fall into one of two categories:
 * **"Bare" branches**
 
   These are branches where their names are simple and unstructured. These are further subdivided into
-**primary** and **feature** branches. Please chat with @joey-coleman before creating a bare branch.
+**primary** and **feature** branches. Please confer with other developers before creating bare branches.
 
 * **"Folder" branches**
 
   These branch names have structure: the first part acts as a prefix to allow for grouping.
 
   * The personal branch prefixes, which are a person's initials followed by a `/` then some further descriptor.
-  * Complex feature or sub-project branches, such as those for `vdmj`, `symphony`, etc.
+  * Complex feature or sub-project branches, such as those for `symphony`.
 
   Note that you cannot create just the prefix: you actually have to create a branch like `jwc/main` that uses the prefix.
 
@@ -68,18 +68,18 @@ These branches track ongoing large projects. These branches should only exists a
 
 #### User Branches
 
-A user branch is the playground of its owner. There are no guarantees that a personal branch is stable or even compiling. We record them here only so we so that we know who to get in touch with. Two guidelines:
+A user branch is the playground of its owner. There are no guarantees that a personal branch is stable or even compiling. We record them here only so we so that we know who to get in touch with. Guidelines:
 
-1. Do not commit to or otherwise make changes to branches with someone else's prefix.
-2. Merge from `development` frequently.
-
-All branches are listed in [[Branches]]. Please do your part to keep the page up to date.
+1. Please do not abuse this by creating a dozen personal branches.
+* Do not commit to or otherwise make changes to branches with someone else's prefix.
+* Merge from `development` frequently.
 
 
 Misc.
 ---
 * Do NOT push up your tags
 * Branching is great! Branch as often as you want and need.
+* Once you are done with a branch, delete it!
 * Git has a local repository. Take advantage of this by committing frequently. Multiple small commits are easier for others to work with than a single big one.
 * Watch out for line endings! Try to avoid committing files with CRLF terminators. In theory, this should be taken care of automatically by our Git settings but it pops up occasionally .
 * Once a personal branch is no longer being used for anything, delete it on the remote.
