@@ -1,8 +1,12 @@
 *This page currently under construction.*
 
 ## TOC
-1. [Introduction](Visitor-Guide#introduction)
-
+1. [Introduction](AST-Guide#introduction)
+1. [General Hierarchy](AST-Guide#general-hierarchy)
+1. [Node Families](AST-Guide#node-families)
+1. [Lex Tokens](AST-Guide#lex-tokens)
+1. [Graph and Tree Field](AST-Guide#graph-and-tree-field)
+1. [AST Specification](AST-Guide#ast-specification)
 
 Introduction
 ---
