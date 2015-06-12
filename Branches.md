@@ -28,6 +28,7 @@ These branches are old/outdated/not-maintained/etc. They are candidates for remo
 |---------------------|-----------------|-------|
 | `cpusleep`          | @peter-wvj      | CPU sleep feature in VDM-RT
 | `prettyprinter`     | @ldcouto        | Visitor-based pretty printer
+| `autocomplete`      | @gkanos         | Auto-Completion improvements to VDM editors
 | `rtlogger-large-data`| ?? | ??| 
 
 
@@ -40,6 +41,7 @@ These branches are old/outdated/not-maintained/etc. They are candidates for remo
 |`ldc/`         | @ldcouto
 |`ncb/`         | @nickbattle
 |`pvj/`         | @peter-wvj
+|`gk/`          | @gkanos
 
 
 
