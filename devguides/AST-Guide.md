@@ -54,7 +54,6 @@ a small excerpt of the tree, showing plus and times arithmetic expressions.
 
 ![Top-level AST families](devguides/figures/astguide/binexph.png)
 
-
 Node Families
 ---
 Broadly speaking the P families correspond to the various syntatical elements
@@ -98,8 +97,7 @@ lookups, disambiguations, etc.). Unless you are doing fairly sophisticated tree
 transformations, you shouldn't need to worry too much about them. The only one
 you will use with any regularity is `LexNameToken`
 
-
-Graph vs Tree 
+Graph vs Tree
 ---
 This section notes some unintuitive behaviour of the AST. It's particularly
 relevant for anyone doing tree transformations. The main issue is one of node
