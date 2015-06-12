@@ -35,7 +35,6 @@ These branches are old/outdated/not-maintained/etc. They are candidates for remo
 
 | Branch Prefix | Owner |
 |---------------|-------|
-|`cbn/`         | @clausbn
 |`his/`         | @ishihiro
 |`kel/`         | @lausdahl
 |`ldc/`         | @ldcouto
