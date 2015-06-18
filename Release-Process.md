@@ -20,6 +20,11 @@ This guide assumes that the current development version is `${OLD_DEV_VER}`, the
 
 Finally, all commands are executed from the root of the working tree of the code repository.
 
+## Release Candidate
+
+Before performing an actual actual, it's necessary to produce a release candidate. The candidate is just the HEAD of `development` and builds for it can be grabbed from the build server. The release candidate then needs to be distributed internally for testing (usually a couple of days -- see https://github.com/overturetool/overture/issues/383). Once internal testing is cleared, you can proceed.
+
+
 ## Ensuring that the codebase is ready
 
 Start by creating the new release notes: move any open issues on GitHub that won't be fixed in the current version milestone to the next expected version milestone, and create the release notes in `documentation/releasenotes` (see the [README.md](https://github.com/overturetool/overture/blob/development/documentation/releasenotes/README.md) for details), and commit & push them.
