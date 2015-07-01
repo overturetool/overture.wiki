@@ -88,4 +88,4 @@ for (ExtIrClassDeclStatus status : transformed)
 Validate
 ---
 
-Step 5 - Validate the translation: Validation of the translation should be done by means of the test infrastructure by comparing the translation output to a reference. This test should then be stored to use as regression in the continued development of the CGP extension.
+Step 5 - Validate the translation: Validation of the translation should be done by means of the test infrastructure by comparing the translation output to a reference. This test should contain the minimum amount of VDM to exercise the latest bit of translation and a reference syntax for the result. The reference and actual result can be compared using string comparison or something more sophisticated, if necessary.
