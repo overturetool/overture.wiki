@@ -20,7 +20,9 @@ Setup
 
 Step 1 - Set up the CGP extension: Broadly speaking, the setting up of the CGP extension consists of subclassing the base code generator class – `CodeGenBase` – that is the common extension point of the CGP. The base code generator is responsible for driving the code generation and providing access to the Intermediate Representation (IR) and various settings. It is also responsible for storing data used and generated throughout the code generation process.
 
-Next, it is necessary to construct a new template manager for the extension. This can be done by subclassing the base `TemplateManager`. This will provide access to the basic CGP `TemplateStructure` class which manages an initial collection of template locations. If additional template locations are necessary, the template manager can be used to configure them. Finally, it is worth setting up a basic test infrastructure to drive the development process. This test infrastructure is responsible for processing a VDM source, passing the respective AST to the code generator and validating the translation outcome.
+Next, it is necessary to construct a new template manager for the extension. This can be done by subclassing the base `TemplateManager`. This will provide access to the basic CGP `TemplateStructure` class which manages an initial collection of template locations. If additional template locations are necessary, the template manager can be used to configure them.
+
+Finally, it is worth setting up a basic test infrastructure to drive the development process. This test infrastructure is responsible for processing a VDM source, passing the respective AST to the code generator and validating the translation outcome. In Overture there is a [[Test Framework]] you should use to set up your test.
 
 New Nodes
 ---
@@ -56,9 +58,34 @@ for (IRClassDeclStatus status : untransformed)
 Generate
 ---
 
-Step 4 - Generate syntax: Once the IR is in a form suitable for code generation, syntax can be generated using the syntax generation framework of the CGP. This is done by creating the [Apache Velocity](http://velocity.apache.org/) template files for each of the nodes that is to be translated and updating the `TemplateManager` accordingly.
+Step 4 - Generate syntax: Once the IR is in a form suitable for code generation, syntax can be generated using the syntax generation framework of the CGP. The CGP will automatically traverse the IR and generate code according to defined templates. All that needs to be done is to write those templates. This is done by creating the [Apache Velocity](http://velocity.apache.org/) template files for each of the nodes that is to be translated and updating the `TemplateManager` accordingly.
+
+The following code snippets show you how to trigger the syntax generation
+
+~~~java
+MergeVisitor pp = new MergeVisitor(...);
+for (ExtIrClassDeclStatus status : transformed)
+{
+  AExtClassDeclCG irClass = status.getEClassCg();
+  StringWriter sw = new StringWriter();
+  irClass.apply(pp, sw);
+
+  if (pp.hasMergeErrors())
+  {
+    result.add(new GeneratedModule(irClass.getBaseClass().getName(), irClass, pp.getMergeErrors()));
+  } else if (pp.hasUnsupportedTargLangNodes())
+  {
+    result.add(new GeneratedModule(irClass.getBaseClass().getName(), new HashSet<VdmNodeInfo>(),   pp.getUnsupportedInTargLang()));
+  } else
+  {
+    GeneratedModule generatedModule = new GeneratedModule(irClass.getBaseClass().getName(), irClass, sw.toString());
+    generatedModule.setTransformationWarnings(status.getTransformationWarnings());
+    result.add(generatedModule);
+  }
+}
+~~~
 
 Validate
 ---
 
-Step 5 - Validate the translation: Validation of the translation should be done by means of the test infrastructure by comparing the translation output to a reference. This test should then be stored to use as regression in the continued development of the CGP extension. In Overture there is a [[Test Framework]] you should use to set up your test.
+Step 5 - Validate the translation: Validation of the translation should be done by means of the test infrastructure by comparing the translation output to a reference. This test should then be stored to use as regression in the continued development of the CGP extension.
