@@ -32,6 +32,8 @@ Transform
 
 Step 3 - Transform the IR: Constructs that are not supported by the code generator need to be transformed away, using either base IR nodes or extended nodes generated in the previous step. This is done by implementing one or more necessary transformations. It is recommended that transformations be as small as possible so that each transformation only changes the IR in terms of one concept such as removing comprehensions or reordering definitions.
 
+There are two kinds of transformations: A partial transformation is easier to apply but can only change the internal structure of a node, and a total transformation can change the node itself.
+
 The following code snippet shows how to apply transformations.
 
 ~~~java
