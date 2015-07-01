@@ -37,15 +37,15 @@ List<ExtIrClassDeclStatus> transformed = new Vector<>();
 
 for (IRClassDeclStatus status : untransformed)
 {
-        // Partial transformation applied directly
-	PartialTransformationFoo t1 = new PartialTransformationFoo();
-	generator.applyPartialTransformation(status, t1);
+  // Partial transformation applied directly
+  PartialTransformationFoo t1 = new PartialTransformationFoo();
+  generator.applyPartialTransformation(status, t1);
 
-        // Total transformations need wrapping
-	ExtIrClassDeclStatus eStatus = new ExtIrClassDeclStatus(status);
-	TotalTransformationBar t2 = new TotalTransformationBar();
-	generator.applyTotalTransformation(eStatus, t2);
-	transformed.add(eStatus);
+  // Total transformations need wrapping
+  ExtIrClassDeclStatus eStatus = new ExtIrClassDeclStatus(status);
+  TotalTransformationBar t2 = new TotalTransformationBar();
+  generator.applyTotalTransformation(eStatus, t2);
+  transformed.add(eStatus);
 }
 ~~~
 
