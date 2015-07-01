@@ -32,6 +32,23 @@ Transform
 
 Step 3 - Transform the IR: Constructs that are not supported by the code generator need to be transformed away, using either base IR nodes or extended nodes generated in the previous step. This is done by implementing one or more necessary transformations. It is recommended that transformations be as small as possible so that each transformation only changes the IR in terms of one concept such as removing comprehensions or reordering definitions.
 
+~~~java
+List<ExtIrClassDeclStatus> transformed = new Vector<>();
+
+for (IRClassDeclStatus status : untransformed)
+{
+        // Partial transformation applied directly
+	PartialTransformationFoo t1 = new PartialTransformationFoo();
+	generator.applyPartialTransformation(status, t1);
+
+        // Total transformations need wrapping
+	ExtIrClassDeclStatus eStatus = new ExtIrClassDeclStatus(status);
+	TotalTransformationBar t2 = new TotalTransformationBar();
+	generator.applyTotalTransformation(eStatus, t2);
+	transformed.add(eStatus);
+}
+~~~
+
 Generate
 ---
 
