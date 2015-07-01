@@ -2,6 +2,11 @@ This page proposes a five-step methodology for how to develop a code generator b
 
 ## TOC
 1. [Introduction](CGP-Tutorial#introduction)
+* [Set up the CGP extension](CGP-Tutorial#setup)
+* [Add new nodes](CGP-Tutorial#new-nodes)
+* [Transform the IR](CGP-Tutorial#transform)
+* [Generate syntax](CGP-Tutorial#generate)
+* [Validate the translation](CGP-Tutorial#validate)
 
 Introduction
 ---
@@ -26,10 +31,22 @@ Step 1 - Set up the CGP extension: Broadly speaking, the setting up of the CGP e
 
 Next, it is necessary to construct a new template manager for the extension. This can be done by subclassing the base template manager. This will provide access to the basic CGP template structure which manages an initial collection of template locations. If additional template locations are necessary, the template manager can be used to configure them. Finally, it is worth setting up a basic test infrastructure to drive the development process. This test infrastructure is responsible for processing a VDM source, passing the respective AST to the code generator and validating the translation outcome.
 
+New Nodes
+---
+
 Step 2 - Add new nodes: If the target language construct being translated is sufficiently different from those of the base IR, then it is likely that a code generator needs extra nodes. If necessary, these can be provided by extending the IR as described in subsection 2.2. Once the extension is defined, the AstCreator tool must be invoked in order to generate the extension nodes.
+
+Transform
+---
 
 Step 3 - Transform the IR: Constructs that are not supported by the code generator need to be transformed away, using either base IR nodes or extended nodes generated in the previous step. This is done by implementing one or more necessary transformations. It is recommended that transformations be as small as possible so that each transformation only changes the IR in terms of one concept such as removing comprehensions or reordering definitions.
 
+Generate
+---
+
 Step 4 - Generate syntax: Once the IR is in a form suitable for code generation, syntax can be generated using the syntax generation framework of the CGP. This is done by creating the Apache Velocity template files for each of the nodes that is to be translated and updating the template manager accordingly.
+
+Validate
+---
 
 Step 5 - Validate the translation: Validation of the translation should be done by means of the test infrastructure by comparing the translation output to a reference. Alternatively, executable translated code may also be compiled and executed to ensure it produces the right result. This test should then be stored to use as regression in the continued development of the CGP extension.
