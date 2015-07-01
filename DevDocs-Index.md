@@ -48,5 +48,6 @@ standalone releases of Overture.
 * [[Architecture Guide]] has an overview of the Overture architecture. It
   doesn't really tell you how to do anything but it's good for orienting
   yourself around the code base.
+* [[CGP Tutorial]] gives a quick overview of how to extend the code generation platform to support a new language.
 
 
