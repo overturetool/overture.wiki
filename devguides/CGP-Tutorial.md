@@ -32,6 +32,8 @@ Transform
 
 Step 3 - Transform the IR: Constructs that are not supported by the code generator need to be transformed away, using either base IR nodes or extended nodes generated in the previous step. This is done by implementing one or more necessary transformations. It is recommended that transformations be as small as possible so that each transformation only changes the IR in terms of one concept such as removing comprehensions or reordering definitions.
 
+The following code snippet shows how to apply transformations.
+
 ~~~java
 List<ExtIrClassDeclStatus> transformed = new Vector<>();
 
@@ -52,9 +54,9 @@ for (IRClassDeclStatus status : untransformed)
 Generate
 ---
 
-Step 4 - Generate syntax: Once the IR is in a form suitable for code generation, syntax can be generated using the syntax generation framework of the CGP. This is done by creating the Apache Velocity template files for each of the nodes that is to be translated and updating the template manager accordingly.
+Step 4 - Generate syntax: Once the IR is in a form suitable for code generation, syntax can be generated using the syntax generation framework of the CGP. This is done by creating the [Apache Velocity](http://velocity.apache.org/) template files for each of the nodes that is to be translated and updating the `TemplateManager` accordingly.
 
 Validate
 ---
 
-Step 5 - Validate the translation: Validation of the translation should be done by means of the test infrastructure by comparing the translation output to a reference. Alternatively, executable translated code may also be compiled and executed to ensure it produces the right result. This test should then be stored to use as regression in the continued development of the CGP extension.
+Step 5 - Validate the translation: Validation of the translation should be done by means of the test infrastructure by comparing the translation output to a reference. This test should then be stored to use as regression in the continued development of the CGP extension.
