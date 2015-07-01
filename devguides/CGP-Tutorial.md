@@ -1,5 +1,7 @@
 This page proposes a five-step methodology for how to develop a code generator based on the Overture Code Generation Platform (CGP). The methodology was originally proposed in the paper "Extending the Overture code generator towards Isabelle syntax", which is available from the [proceedings of the 13th Overture workshop](http://grace-center.jp/wp-content/uploads/2012/05/13thOverture-Proceedings.pdf)
 
+1. [Setup]
+
 Below we outline the steps used to develop the Isabelle syntax generator. These steps constitute a general methodology for development of code generation support in Overture using the CGP. Others who want
 to use the CGP to develop code generation support for another target language may benefit from following these steps.
 
@@ -12,6 +14,9 @@ We start out by listing the steps to be carried out by the developer and afterwa
 5. Validate the translation
 
 The first step in the process is only necessary once. The remaining steps are done in an iterative manner. The approach is to start with a very small VDM example and go through the steps until the example is completely translated. Afterwards, the example should be expanded as little as possible and the steps repeated. This is done iteratively until the new CGP extension is complete.
+
+Setup
+---
 
 Step 1 - Set up the CGP extension: Broadly speaking, the setting up of the CGP extension consists of subclassing the base code generator class – CodeGenBase – that is the common extension point of the CGP. The base code generator is responsible for driving the code generation and providing access to the IR and various settings. It is also responsible for storing data used and generated throughout the code generation process.
 
