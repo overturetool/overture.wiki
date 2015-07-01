@@ -59,4 +59,4 @@ Step 4 - Generate syntax: Once the IR is in a form suitable for code generation,
 Validate
 ---
 
-Step 5 - Validate the translation: Validation of the translation should be done by means of the test infrastructure by comparing the translation output to a reference. This test should then be stored to use as regression in the continued development of the CGP extension.
+Step 5 - Validate the translation: Validation of the translation should be done by means of the test infrastructure by comparing the translation output to a reference. This test should then be stored to use as regression in the continued development of the CGP extension. In Overture there is there is a [[Test Framework]] you may use to set up your test.
