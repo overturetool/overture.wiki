@@ -2,7 +2,7 @@
 
 The Overture examples and the VDM libs are hosted and maintained at in the [documentation repository](https://github.com/overturetool/documentation). However, they are used for a couple of things in normal Overture builds:
 
-* the libs are used as resources when building the `ide/ui` plug-in. They are needed for the `Add VDM library`.
+* the libs are used as resources when building the `ide/ui` plug-in. They are needed for the `Add VDM library` feature.
 * the libs and the examples are used as resources when building the `ide/help` plug-in. They are need for the `Import Examples` feature.
 * the libs and the examples are used as resources for testing various core modules through the testing framework.
 
