@@ -49,5 +49,5 @@ standalone releases of Overture.
   doesn't really tell you how to do anything but it's good for orienting
   yourself around the code base.
 * [[CGP Tutorial]] gives a quick overview of how to extend the code generation platform to support a new language.
-
+* [[Working With Examples]] explains how the standard Overture examples are used in the build process.
 
