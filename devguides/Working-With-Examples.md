@@ -14,4 +14,4 @@ In order to depend on different versions we now use [git submodules](https://git
 
 That was all very confusing so think of it like this. The plugin downloads the files specified in the submodule. In order to change the specification, you use `git submodule update --remote`. The change in specification can be committed like any other change. So, if someone else bumps the submodule, you will get that.
 
-To avoid any kind of issues, **you should never commit changes to the examples via the submodule**. Whenever you need to change an example, do so via the documentation repository.
+To avoid any kind of issues, **you should never make or commit changes to the examples via the submodule**. Whenever you need to change an example, do so via the documentation repository.
