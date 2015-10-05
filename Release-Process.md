@@ -98,16 +98,6 @@ addRepository(type:1,name:Overture Development,enabled:true,location:http${#58}/
 ```
 Switch the 4 booleans around so that `Overture` becomes `enabled:true` and `Overture Development` becomes `enabled:false`. Commit this change.
 
-Finally, you must ensure that any documentation updates are shipped with the tool. This is done in the [documentation repository](https://github.com/overturetool/documentation) by merging the `editing` branch into `master` (the documents from the master branch are automatically downloaded and included in the tool as part of the IDE build).
-
-```
-git clone https://github.com/overturetool/documentation.git
-cd documentation
-git checkout master
-git merge origin/editing
-git push origin master
-```
-
 You should now be ready to push out the release. The following git commands will then reset the Release tag and push the release branch and tag up to GitHub.
 
 ```
@@ -166,7 +156,14 @@ To perform the update two repositories must be cloned locally:
 
 We will use `${DOC}` and `${WEB}` to refer to the root directories of the checkouts of these repositories, and we'll assume that the appropriate version is checked out.
 
-First, generate the web-ready versions of the examples:
+Finally, you must ensure that any documentation updates are shipped with the tool. This is done in `${DOC}` `editing` branch into `master` (the documents from the master branch are used for the website examples and manuals).
+
+```
+git checkout master
+git merge origin/editing
+git push origin master
+```
+Now, generate the web-ready versions of the examples:
 
 ```
 cd ${DOC}/examples
