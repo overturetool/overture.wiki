@@ -156,7 +156,7 @@ To perform the update two repositories must be cloned locally:
 
 We will use `${DOC}` and `${WEB}` to refer to the root directories of the checkouts of these repositories, and we'll assume that the appropriate version is checked out.
 
-Finally, you must ensure that any documentation updates are shipped with the tool. This is done in `${DOC}` `editing` branch into `master` (the documents from the master branch are used for the website examples and manuals).
+The first step is to grab the documentation and example updates. This is done in `${DOC}` by merging the `editing` branch into `master` (the master branch is used for the website examples and manuals).
 
 ```
 git checkout master
