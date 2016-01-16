@@ -1,3 +1,5 @@
+# UI Testing Checklist
+
 Below is a check-list for testing the Overture UI.
 
 * Creating projects
