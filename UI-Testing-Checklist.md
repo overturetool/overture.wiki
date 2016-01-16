@@ -1,4 +1,4 @@
-Before Overture is released it must be checked that all of the basic operations of the tool are sound. The following is a check-list for testing the Overture UI.
+Before Overture is released it must be checked that all basic operations of the tool are sound. The following is a check-list for testing the Overture UI.
 
 * Creating projects
   * For each type: SL, PP, RT
