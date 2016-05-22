@@ -9,7 +9,7 @@ know how to work with them. Links to relevant external guides are provided.
   not familiar with it, [Pro Git](http://git-scm.com/book/en/v2) is the
   resource of choice.
 * [Eclipse 4](https://www.eclipse.org/downloads/) -- our development platform
-  and IDE. Overture currently runs on version 4.4 - Luna.
+  and IDE. Overture currently runs on version 4.5 - Mars.
 
 
 **A note on Eclipse:**
