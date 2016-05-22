@@ -17,10 +17,7 @@ know how to work with them. Links to relevant external guides are provided.
 Eclipse is used both as a Java IDE and as an application framework on top of
 which we build Overture. We assume developers are familiar with Eclipse or
 other IDEs. If not, [documentation](http://www.eclipse.org/documentation/) is
-pleantiful.
-
-We provide some information on Eclipse as an application framework but only as
-it relates to Overture specifically. General Eclipse development [documentation](http://help.eclipse.org/luna/index.jsp?nav=%2F2) is 
-also available.
+pleantiful. We provide some information on Eclipse as an application framework but only as
+it relates to Overture specifically.
 
 
