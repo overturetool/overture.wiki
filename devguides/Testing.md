@@ -32,7 +32,7 @@ In order to add a new input to an existing, place the VDM source somewhere under
 In order pass the external sources to a `ParamExternalsTest`, use the Java VM Property `externalTestsPath=/path/to/files`. This property can be set in the run configurations of most IDEs. On the command line, you
 can do it with maven by using the argument `-DexternalTestsPath=/path/to/files`
 
-When a test fails, you should see a message like this: `[Input: x, Result: y, Update Property:z]` along with the details of the test failure (differences in actual versus expected result, etc.).
+When a test fails, you should see a message like this: `[Input: x, Result: y, Update Property:z]` along with the details of the test failure (differences in actual versus expected result, etc.). From this information, you can decide if there is a problem with the test input source (in which case, you simply edit the file) or the result file (in which case, you update it by rerunning the test while passing the listed property). Note that you only get this information for tests that fail due to assertion errors. If there is an unexpected internal tool error during the test, you will only see the standard exception stack trace.
 
 
 * how to add new inputs for existing tests;
@@ -49,3 +49,4 @@ Advanced
 ---
 * using assumptions
 * language releases
+* bulk property passing
