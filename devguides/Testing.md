@@ -22,19 +22,19 @@ The primary test class in the framework (`ParamStandard`) automates steps 1-2, p
 * `ParamExternalsTest` runs tests with VDM sources available externally (that is, outside of the overture repository). Since external sources can contain errors, this is a subclass of `ParamFineGrainTest`. To run tests defined with this class, the path to the external sources must be passed via a Java property (see below).
 * `ParamNoResultFileTest` runs tests that do not store results. This is a variation of `ParamStandardTest` but step 4 simply provides a hook to analyze the result. This class is useful for "No crash" and other kinds of tests that do not need any stored results.
 
-In addition to `ParamStandard`, there are a few other kinds of tests available in the framework:
-
-
-
-
-* All tests meant to be parameterised (test w/ multiple sources as inputs).
-* Standard workflow for all tests.
-* 3 versions: Standard, FineGrain and Externals
-* Some utility stuff (ParseTfFacade, etc.)
-
 
 Working with existing tests
 ---
+There are 3 things to know when working with existing tests: how to add a new input, how to pass external inputs and how to inspect failures and update results.
+
+In order to add a new input to an existing, place the VDM source somewhere under the root for that test. You can find the root in the test code (look for the `@Parameters` annotation). When you add a source for a standard test, you must use the correct extension as those are used by the framework to work out which dialect needs to be used.
+
+In order pass the external sources to a `ParamExternalsTest`, use the Java VM Property `externalTestsPath=/path/to/files`. This property can be set in the run configurations of most IDEs. On the command line, you
+can do it with maven by using the argument `-DexternalTestsPath=/path/to/files`
+
+When a test fails, you should see a message like this: `[Input: x, Result: y, Update Property:z]` along with the details of the test failure (differences in actual versus expected result, etc.).
+
+
 * how to add new inputs for existing tests;
 * how to use external input files when testing (via property)
 * how to inspect test failures and update results.
@@ -48,3 +48,4 @@ Writing new tests
 Advanced
 ---
 * using assumptions
+* language releases
