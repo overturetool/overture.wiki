@@ -1,3 +1,5 @@
+*Note: This guide refers to the original Overture test framework. This framework is being phased in favor of a new one (see [[Testing]]). We maintain this guide because some tests still run on the old framework but if you are creating new tests, use the new framework.*
+
 This page is a quick guide on how to write tests for overture. Mostly, you will rely on the Test Framework. The framework is quite idiosyncratic for a variety of reasons but once you get the hang of it, it can be quite useful.  The test framework is in `core/testframework`. Have a look around if you have any questions.  
 
 A new test framework is on its way (yay!) but this should help until then. Some developers also use custom test frameworks for their stuff. But we should standardize testing at some point.
