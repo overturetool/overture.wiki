@@ -44,3 +44,7 @@ Writing new tests
 ---
 * how to write a new test;
 * how to write tests that use the external inputs;
+
+Advanced
+---
+* using assumptions
