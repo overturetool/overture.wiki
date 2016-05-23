@@ -10,7 +10,7 @@
 
 1. [[AST Guide]]
 * [[Visitor Guide]]
-* [[Test Framework]]
+* [[Testing]]
 * [[IO Guide]]
 * [[New Module Tutorial]]
 * [[Eclipse Reference Guide]]
