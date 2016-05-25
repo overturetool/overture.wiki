@@ -47,3 +47,4 @@ Advanced
 * using assumptions
 * language releases
 * bulk property passing
+* great result classes
