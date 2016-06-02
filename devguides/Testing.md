@@ -88,4 +88,5 @@ Good result classes need to be human-readable so it's easy to understand when te
 * using assumptions
 * language releases
 * bulk property passing
+* folder layouts for external inputs and the associated stored results
 
