@@ -36,24 +36,32 @@ When a test fails, you should see a message like this: `[Input: x, Result: y, Up
 
 Creating new tests
 ---
-To create a new test, select the appropriate test class and subclass it. The class is parameterised on the type of its results `R`. You are free to use whatever results class you want (but see below for tips). In addition to the result type, there are a few methods you have to implement:
+
+### Full Guide:
+To create a new test, select the appropriate test class and subclass it. The class is parameterised on the type of its results `R`. You are free to use whatever results class you want (but see below for tips). Also, the class must be annotated with `@RunWith(Parameterized.class)` in order to run the parameterised tests. Once this is done, you must implement a few methods:
 
 #### `@Parameters` Method
+This method provides the parameterised inputs to the test case. Due to some annoying limitations in JUnit, it has to be manually written for every test class. The method must have the `@Parameters` annotation, be public static and return a collection of Object arrays. The framework provides a helper method that you can call that does all of this for you. All you need to do is call that method with the path to your test inputs:
+```java
+@Parameters(name = "{index} : {0}")
+public static Collection<Object[]> sampleParameters(){
+		return PathsProvider.computePaths("path/to/test/srcs");
+}
+```
 
 
 #### `processModel(List<INode> ast)`
-This method takes the parsed and type checked model from the input source and must return a result type. Normally, you will invoke the analysis of your module on the ast, perform some data conversion to the result type and return it. 
+This method takes the parsed and type checked model from the input source and must return an object of the result type. Normally, you will invoke the analysis of your module on the ast, perform some data conversion to the result type and return it. 
 
 #### `getResultType()`
 This method must return the type of the test result. It's here to help out with reflection and JSon serialisation. You can copy the code snippet below and replace `R` with the actual type of your test results:
 ```java
 Type resultType = new TypeToken<R>() {}.getType();
 return resultType;
-```
+``
 
-
-
-* `getUpdatePropertyString()`:
+* `getUpdatePropertyString()`
+This method must return a string that indicates the property used to update results. The convention for this property is the following: `tests.update.[maven-module].[test-class]`. Please follow convention. It makes it much easier to update results.
 
 * `compareResults(R actual, R expected)`:
 
