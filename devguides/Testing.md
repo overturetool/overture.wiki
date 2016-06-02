@@ -52,14 +52,14 @@ public static Collection<Object[]> sampleParameters(){
 ##### `processModel(List<INode> ast)`
 This method takes the parsed and type checked model from the input source and must return an object of the result type. Normally, you will invoke the analysis of your module on the ast, perform some data conversion to the result type and return it. 
 
-#### `getResultType()`
+##### `getResultType()`
 This method must return the type of the test result. It's here to help out with reflection and JSon serialisation. You can copy the code snippet below and replace `R` with the actual type of your test results:
 ```java
 Type resultType = new TypeToken<R>() {}.getType();
 return resultType;
 ```
 
-#### `getUpdatePropertyString()`
+##### `getUpdatePropertyString()`
 This method must return a string that indicates the property used to update results. The convention for this property is the following: `tests.update.[maven-module].[test-class]`. Please follow convention. It makes it much easier to update results.
 
 
@@ -69,8 +69,6 @@ You can optionally define a `compareResults(R actual, R expected)` method. This 
 For fine grain tests, instead of processing a model, you must process a source. This is done in the `processSource()` method. This method must a test result but has no arguments. Instead, you can use the instance
 variable `modelPath` which points to the test input source. From here, you can process the source as needed.
 
-
-For examples of this, check out the sample tests on `core/testing/samples`.
 
 
 Advanced
