@@ -37,10 +37,9 @@ When a test fails, you should see a message like this: `[Input: x, Result: y, Up
 Creating new tests
 ---
 
-### Full Guide:
 To create a new test, select the appropriate test class and subclass it. The class is parameterised on the type of its results `R`. You are free to use whatever results class you want (but see below for tips). Also, the class must be annotated with `@RunWith(Parameterized.class)` in order to run the parameterised tests. Once this is done, you must implement a few methods:
 
-#### `@Parameters` Method
+##### `@Parameters` Method
 This method provides the parameterised inputs to the test case. Due to some annoying limitations in JUnit, it has to be manually written for every test class. The method must have the `@Parameters` annotation, be public static and return a collection of Object arrays. The framework provides a helper method that you can call that does all of this for you. All you need to do is call that method with the path to your test inputs:
 ```java
 @Parameters(name = "{index} : {0}")
@@ -50,7 +49,7 @@ public static Collection<Object[]> sampleParameters(){
 ```
 
 
-#### `processModel(List<INode> ast)`
+##### `processModel(List<INode> ast)`
 This method takes the parsed and type checked model from the input source and must return an object of the result type. Normally, you will invoke the analysis of your module on the ast, perform some data conversion to the result type and return it. 
 
 #### `getResultType()`
@@ -58,24 +57,30 @@ This method must return the type of the test result. It's here to help out with 
 ```java
 Type resultType = new TypeToken<R>() {}.getType();
 return resultType;
-``
+```
 
-* `getUpdatePropertyString()`
+#### `getUpdatePropertyString()`
 This method must return a string that indicates the property used to update results. The convention for this property is the following: `tests.update.[maven-module].[test-class]`. Please follow convention. It makes it much easier to update results.
 
-* `compareResults(R actual, R expected)`:
+
+#### Other methods
+You can optionally define a `compareResults(R actual, R expected)` method. This overrides the default comparison of results which is based on equals. If you need more complex processing of results, this is where to do it. If you do override this method remember that you must write assertions yourself. In these assertions, please write a failure message and call `testInfo()` to get a string reporting the input and result files and the update property.
+
+For fine grain tests, instead of processing a model, you must process a source. This is done in the `processSource()` method. This method must a test result but has no arguments. Instead, you can use the instance
+variable `modelPath` which points to the test input source. From here, you can process the source as needed.
 
 
-The best way to write a test i, 
-*TBD. For now, look at the samples*
+For examples of this, check out the sample tests on `core/testing/samples`.
 
-* how to write a new test;
-* how to write tests that use the external inputs;
 
 Advanced
 ---
+
+### Result Classes
+
+
 *TBD*
 * using assumptions
 * language releases
 * bulk property passing
-* great result classes
+
