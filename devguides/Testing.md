@@ -48,6 +48,7 @@ public static Collection<Object[]> sampleParameters(){
 }
 ```
 
+For external tests, there is no need to write a `@Parameters` method. The framework already takes care of calling the `PathsProvider` on the provided external path.
 
 ##### `processModel(List<INode> ast)`
 This method takes the parsed and type checked model from the input source and must return an object of the result type. Normally, you will invoke the analysis of your module on the ast, perform some data conversion to the result type and return it. 
@@ -75,6 +76,12 @@ Advanced
 ---
 
 ### Result Classes
+Good result classes need to be human-readable so it's easy to understand when tests go wrong. The key thing is to have something that's diffable. Normally, you will have collections of elements.
+
+* Use un-ordered collections whenever possible. This avoids test failures because a list has been re-ordered.
+* implement a custom `toString()` method that orders the elements before printing. This makes it easier to spot if an element is missing
+* use a value class for the elements of the collection. Value classes are read-only and only have primitive types inside them
+* Use only the minimal amount of data
 
 
 *TBD*
