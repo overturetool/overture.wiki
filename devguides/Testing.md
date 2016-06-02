@@ -34,8 +34,31 @@ can do it with maven by using the argument `-DexternalTestsPath=/path/to/files`
 
 When a test fails, you should see a message like this: `[Input: x, Result: y, Update Property:z]` along with the details of the test failure (differences in actual versus expected result, etc.). From this information, you can decide if there is a problem with the test input source (in which case, you simply edit the file) or the result file (in which case, you update it by rerunning the test while passing the listed property). Note that you only get this information for tests that fail due to assertion errors. If there is an unexpected internal tool error during the test, you will only see the standard exception stack trace.
 
-Writing new tests
+Creating new tests
 ---
+To create a new test, select the appropriate test class and subclass it. The class is parameterised on the type of its results `R`. You are free to use whatever results class you want (but see below for tips). In addition to the result type, there are a few methods you have to implement:
+
+#### `@Parameters` Method
+
+
+#### `processModel(List<INode> ast)`
+This method takes the parsed and type checked model from the input source and must return a result type. Normally, you will invoke the analysis of your module on the ast, perform some data conversion to the result type and return it. 
+
+#### `getResultType()`
+This method must return the type of the test result. It's here to help out with reflection and JSon serialisation. You can copy the code snippet below and replace `R` with the actual type of your test results:
+```java
+Type resultType = new TypeToken<R>() {}.getType();
+return resultType;
+```
+
+
+
+* `getUpdatePropertyString()`:
+
+* `compareResults(R actual, R expected)`:
+
+
+The best way to write a test i, 
 *TBD. For now, look at the samples*
 
 * how to write a new test;
