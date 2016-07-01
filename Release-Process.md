@@ -50,7 +50,7 @@ Run `git checkout -b release` to create a new `release` branch to work in.
 
 An actual release of the core libraries comes down to:
 
-~~~
+~~~bash
 mvn -Dmaven.repo.local=repository release:clean
 mvn -Dmaven.repo.local=repository release:prepare -DreleaseVersion=${RELEASE_VER} -DdevelopmentVersion=${NEW_DEV_VER}
 mvn -Dmaven.repo.local=repository release:perform
@@ -66,7 +66,7 @@ After the `release:perform` step has completed successfully, log into [Sonatype'
 
 Now we need to get the `ide/` subdirectory up to date.  Start by resetting some branches (from the repo root):
 
-```
+```bash
 git branch -f development
 git checkout -B release Release/${RELEASE_VER}
 ```
@@ -75,7 +75,7 @@ This will move the main development branch pointer up to the `${NEW_DEV_VER}` co
 
 Then open `ide/pom.xml` and manually correct the parent pom version to `${RELEASE_VER}`, and add a `<version>${OLD_DEV_VER}</version>` tag (outside the `<parent>` tags), then run:
 
-```
+```bash
 mvn -Dmaven.repo.local=repository -Dtycho.mode=maven tycho-versions:set-version -DnewVersion=${RELEASE_VER} -f ide/pom.xml
 git add .
 git commit -m "Bump ide/ to version ${RELEASE_VER}"
@@ -83,7 +83,7 @@ git commit -m "Bump ide/ to version ${RELEASE_VER}"
 
 That will toast the `<version>` tag that was just added to the `pom.xml` (which is fine), and update all of the relevant version numbers in the `ide/` subtree.
 
-```
+```bash
 git checkout master
 git merge --no-ff release
 git tag -f Release/${RELEASE_VER}
@@ -102,7 +102,7 @@ Switch the 4 booleans around so that `Overture` becomes `enabled:true` and `Over
 
 You should now be ready to push out the release. The following git commands will then reset the Release tag and push the release branch and tag up to GitHub.
 
-```
+```bash
 git push -f origin master Release/${RELEASE_VER}
 ```
 
@@ -117,7 +117,7 @@ Then it's a matter of triggering the _overture-master_ job on the buildserver an
 
 Finally, we need to prepare the `development` branch for future development.  The use of the `rebase` command below looks scary, but as long as the commands above were followed precisely, this will work.  The idea is to move the commit that set the versions to `${NEW_DEV_VER}` in the `core/` directories from behind the versioning of `ide/` to after.
 
-```
+```bash
 git checkout development
 git rebase release
 git branch -D release
@@ -125,7 +125,7 @@ git branch -D release
 
 Next we need to correct the versions in `ide/` (again, but for development this time).  Open `ide/pom.xml` and manually correct the parent pom version to `${NEW_DEV_VER}`, and add a `<version>${RELEASE_VER}</version>` tag (outside the `<parent>` tags), then run:
 
-```
+```bash
 mvn -Dmaven.repo.local=repository -Dtycho.mode=maven tycho-versions:set-version -DnewVersion=${NEW_DEV_VER} -f ide/pom.xml
 git add .
 git commit -m "Bump ide/ to version ${NEW_DEV_VER}"
@@ -134,7 +134,7 @@ git tag Dev/${NEW_DEV_VER_PLAIN}
 
 The `development` branch should now be ready to go. Please check `ide/product/overture.product` and make sure that the `osg.instance.area.default` property is not set. Also check `ide/product/src/main/resources/overture.p2.inf` and make sure that the booleans are set correctly (`Overture, enabled:false` and `Overture Development, enabled:true`). If everything is ok, push `delopment` and the corresponding tag up to GitHub, then delete the release branch.
 
-```
+```bash
 git push origin development Dev/${NEW_DEV_VER_PLAIN}
 git push origin :release
 ```
@@ -160,21 +160,21 @@ We will use `${DOC}` and `${WEB}` to refer to the root directories of the checko
 
 The first step is to grab the documentation and example updates. This is done in `${DOC}` by merging the `editing` branch into `master` (the master branch is used for the website examples and manuals).
 
-```
+```bash
 git checkout master
 git merge origin/editing
 git push origin master
 ```
 Now, generate the web-ready versions of the examples:
 
-```
+```bash
 cd ${DOC}/examples
 mvn
 ```
 
 This will run through all of the examples and place ready-to-publish versions into `${DOC}/examples/target`.  Then we need to replace the examples in the website repsitory.
 
-```
+```bash
 cd ${WEB}/download/examples
 rm -r Examples-VDM*.zip VDM*
 mv ${DOC}/examples/target/Examples-VDM*.zip ${DOC}/examples/target/Web/VDM* .
