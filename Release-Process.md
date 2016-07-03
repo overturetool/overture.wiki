@@ -64,6 +64,8 @@ After the `release:perform` step has completed successfully, log into [Sonatype'
 
 <iframe width="420" height="315" src="https://www.youtube.com/embed/qCr1rBLIhf8" frameborder="0" allowfullscreen></iframe>
 
+[![How to release in Sonatype's OSS Nexus server](https://img.youtube.com/vi/qCr1rBLIhf8/0.jpg)](https://www.youtube.com/watch?v=qCr1rBLIhf8)
+
 ## Releasing the IDE
 
 Now we need to get the `ide/` subdirectory up to date.  Start by resetting some branches (from the repo root):
