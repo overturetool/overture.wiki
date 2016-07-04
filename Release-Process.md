@@ -37,6 +37,10 @@ Run `mvn -Dmaven.repo.local=repository -Pforce-download-externals` to build the 
 
 Do not go any further unless the previous build steps succeeded completely.
 
+>
+> The following sections needs to be updated. We have a new release script which runs release:perform and corrects the branches before pushing and releasing. The is done automatically using the task described below but such that all maven-release-plugin commits are correct and enables the maven-release-plugin to perform a single normal release or the complete repo in one-go 
+>
+
 ## Snapshot Deployment to Sonatype
 
 1. Ensure that your `~/.m2/settings.xml` is correctly configured with your Sonatype login details (see the `overture_settings.xml` in the root of the overture repository.
@@ -87,6 +91,10 @@ git commit -m "Bump ide/ to version ${RELEASE_VER}"
 
 That will toast the `<version>` tag that was just added to the `pom.xml` (which is fine), and update all of the relevant version numbers in the `ide/` subtree.
 
+>
+> This needs rewriting. Now there is a `release` profile which handles this
+>
+
 ```bash
 git checkout master
 git merge --no-ff release
@@ -114,6 +122,7 @@ Then it's a matter of triggering the _overture-master_ job on the buildserver an
 
 * Creating a new release on GitHub at <https://github.com/overturetool/overture/releases>
 * Uploading the distribution files (`ide/product/target/products/*.zip`) and commandline jar (`core/commandline/target/Overture-${RELEASE_VER}.jar`) to the GitHub release.
+* the *master* job pushed the `p2` repository to bintray.com making it show up in self-update
 
 
 
