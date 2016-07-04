@@ -121,8 +121,16 @@ git push -f origin master Release/${RELEASE_VER}
 Then it's a matter of triggering the _overture-master_ job on the buildserver and uploading the results to various places.  This includes:
 
 * Creating a new release on GitHub at <https://github.com/overturetool/overture/releases>
-* Uploading the distribution files (`ide/product/target/products/*.zip`) and commandline jar (`core/commandline/target/Overture-${RELEASE_VER}.jar`) to the GitHub release.
-* the *master* job pushed the `p2` repository to bintray.com making it show up in self-update
+* Uploading the distribution files (`target/checkout/ide/product/target/products/*.zip`) and commandline jar (`target/checkout/core/commandline/target/Overture-${RELEASE_VER}.jar`) to the GitHub release.
+ * `target/checkout/core/commandline/target`
+    * `Overture-${RELEASE_VER}.jar`
+ * `target/checkout/ide/product/target/product/`
+    * `Overture-${RELEASE_VER}-linux.gtk.x86.zip`
+    * `Overture-${RELEASE_VER}-linux.gtk.x86_64.zip`
+    * `Overture-${RELEASE_VER}-macosx.cocoa.x86_64.zip`
+    * `Overture-${RELEASE_VER}-win32.win32.x86.zip`
+    * `Overture-${RELEASE_VER}-win32.win32.x86_64.zip`
+* the *master* job pushes the `p2` repository to bintray.com making it show up in self-update
 
 
 
