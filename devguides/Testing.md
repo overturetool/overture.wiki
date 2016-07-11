@@ -27,7 +27,7 @@ Working with existing tests
 ---
 There are 3 things to know when working with existing tests: how to add a new input, how to pass external inputs and how to inspect failures and update results.
 
-In order to add a new input to an existing, place the VDM source somewhere under the root for that test. You can find the root in the test code (look for the `@Parameters` annotation). When you add a source for a standard test, you must use the correct extension as those are used by the framework to work out which dialect needs to be used.
+In order to add a new input to an existing, place the VDM source somewhere under the root for that test. You can find the root in the test code (look for the `@Parameters` annotation). When you add a source for a standard test, you must use the correct extension as those are used by the framework to work out which dialect needs to be used. When you add a new input there will be no result file. Run the test in update mode (see below) to generate a result file.
 
 In order pass the external sources to a `ParamExternalsTest`, use the Java VM Property `externalTestsPath=/path/to/files`. This property can be set in the run configurations of most IDEs. On the command line, you
 can do it with maven by using the argument `-DexternalTestsPath=/path/to/files`
