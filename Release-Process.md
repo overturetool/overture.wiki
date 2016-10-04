@@ -12,6 +12,8 @@ _Before you do anything with releases,_ you will need a login to access <http://
 
 You will need to set up GPG per the [Working with PGP Signatures][sona-gpg] page.
 
+You will also need to obtain a certificate store to sign the release, and configure the settings.xml properties accordingly.
+
 The `pom.xml` files should occasionally be verified against [Sonatype's requirements for projects][sona-reqs].  If this is the first time you've done a release, it is strongly suggested that you check the requirements against the `pom.xml` files.  Even if everything checks out, it's a good exercise to familiarise yourself with the structure of the build.
 
 The reference guide for the whole process is in [Sonatype's OSSRH guide][sona-ossrh].  The specific [deployment guide for Maven][sona-maven] describes a slightly different process than is described below; at some point Overture should update to the current process.  In the meantime, make sure your local `~/.m2/settings.xml` has the (filled-in version of) the skeleton settings are in the file `overture_settings.xml` in the repository.
@@ -40,6 +42,27 @@ Do not go any further unless the previous build steps succeeded completely.
 >
 > The following sections needs to be updated. We have a new release script which runs release:perform and corrects the branches before pushing and releasing. The is done automatically using the task described below but such that all maven-release-plugin commits are correct and enables the maven-release-plugin to perform a single normal release or the complete repo in one-go 
 >
+
+## Code Signing
+1. Ensure that your `~/.m2/settings.xml` is correctly configured with the keystore path and passwords (see the `overture_settings.xml` in the root of the overture repository.
+
+## Assemble keystore from existing certificats
+If you need to assemble the keystore from a cert, chain and key you can do as follows:
+```bash
+openssl pkcs12 -export -in cert.crt -inkey private.key -certfile cert.crt -name <certificate(alias)_name> -out keystore.p12
+```
+
+and then make the keystore:
+
+```bash
+keytool -importkeystore -srckeystore keystore.p12 -srcstoretype pkcs12 -destkeystore keystore.jks -deststoretype JKS
+```
+
+## Create self-signed keystore
+```bash
+keytool -genkey -alias   -keystore eclipse-signing.keystore \
+-storepass PASSWORD -validity 4360
+```
 
 ## Snapshot Deployment to Sonatype
 
