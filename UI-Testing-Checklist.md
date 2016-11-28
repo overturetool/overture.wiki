@@ -41,6 +41,8 @@ Before Overture is released it must be checked that all of the basic operations 
   * Check VDMTools integration
 * Code Generation
   * Check basic generation works
+* Pretty printing
+  * Check that the pretty printer works with/without test coverage
 * Miscellaneous
   * Check basic Eclipse functions, like Find in Files, Search etc.
   * Check project export and import works
