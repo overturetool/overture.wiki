@@ -217,7 +217,8 @@ _Pains_
 * Unpredictability
 * Too slow compared to competition (time to market)
 * Different disciplines working together
-* Price erosionTechnology adoption
+* Price erosion
+* Technology adoption
 * Change way of working is difficult
 * Cost of formal specification may be high
 * Why use VDM
