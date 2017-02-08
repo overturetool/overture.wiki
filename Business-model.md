@@ -163,5 +163,139 @@ This page is (at least initially) intended to reflect the results of the session
 * Video presentations of examples that are slick/professional and offer the benefits of VDM, success stories
 * Advertise Overture student projects more
 
+## Value Proposition Canvas (PVC)
+
+_Gain creators_
+* Open support community
+* Robust tool support
+* Version management: continuous integration for specification/design
+* Give them highly functional tools
+* Code generation
+* Code generation reduces code writing + maintainability
+* More prototypes + design space exploration = confidence
+* Soundness (equals guarantees)
+* Consistency of design artefacts
+
+_Pain relievers_
+* System abstract modelling
+* Abstraction
+* The first choice to start formal (easy to try)
+
+_Gains_
+* Shorter feedback loop on designs
+* Reputation high availability of formally verified or checked systems
+* Improved communication
+* Real-time systems
+* Safety critical systems
+* Good to clarify requirements and communication between stake holders
+* System realisation (code generation)
+* Formal technology for agile working
+* Expect lower maintenance costs
+* Deeper understanding of requirements
+* Validating change requests/impact analysis
+* Optimize designs = better product
+* Early results (prototyping)
+* Prototype for customer validation
+* Prove properties
+
+_Pains_
+* Too hard to understand complex systems
+* Skills shortage (system engineering is not the same as software engineering)
+* Increasing complexity
+* Legacy versus innovation
+* Reputation damage
+* Can’t deliver
+* Low quality
+* Personnel turn over (knowledge management)
+* Implicit assumptions, not validated, unspoken
+* Lack of tools
+* Unclear, changing requirements
+* Expensive to correct implementation (if informally specified)
+* Software always late
+* Difficulty of determining the right next product
+* Definition and discussion on right product with customers 
+* Unpredictability
+* Too slow compared to competition (time to market)
+* Different disciplines working together
+* Price erosionTechnology adoption
+* Change way of working is difficult
+* Cost of formal specification may be high
+* Why use VDM
+
+**Business Model Canvas**
+
+_Key partners_
+* Controllab Products
+* Modelica
+* Eclipse foundation
+* EU Commission
+* EPSRC
+* IPA
+* Kyosu University
+
+_Key activities_
+* Tool development
+* Release management
+* Support
+
+_Key resources_
+* Phd./students
+* Volunteers
+* PR/sales people
+* Videographer
+
+_Cost structure_
+* Website
+* Build servers
+* Hardware
+* Staff
+
+_Revenue streams_
+* EU projects
+* Research grants
+* Crowd funding
+* Selling support(?)
+* Consultancy(?)
+
+_Customer relationships_
+* Online
+* Academic conferences
+* Industrial trade shows
+
+_Channels_
+* Mailing lists
+* Stack overflow
+* Overture website
+* Twitter ☹
+* Online teaching material
+
+_Customer segments_
+* University courses
+* Industry projects (which industry? Existing? New?)
+* Building automation
+* Automotive + Transport
+* Smart agriculture
+* Embedded systems
+* Space
+* Aircraft design + build
+* Defence
+* Medical sector
+* Safety/reliability
+* Real-time systems
+* General software producers
+* System developers (integrators)
+* System integrators who only write specifications to outsource
+
+_Customer jobs_
+* Make profit
+* Maintain/improve reputation
+* Build products or systems
+* Reach agreement
+* Problem understanding
+* Outsourcing, supply management
+* Development and testing
+
+
+
 
 
