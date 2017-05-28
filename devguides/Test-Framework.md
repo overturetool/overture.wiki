@@ -66,10 +66,10 @@ Test results are automatically generated and maintained by the framework. For th
 To do this run the tests under Maven with `mvn test -Dtesting.ID.override.TYPE`. You can also pass the
 property as a VM argument in Eclipse. The `ID` and `TYPE` fields are used to identify which tests you want to override results for. 
 
-`ID` can be `tc` for the type checker, `po` for the POG and `interpreter` for the interpreter. `TYPE` refers to the type of tests you want to override such as `sl` or `all`. You can check the `getPropertyID()` method on the various test cases to find out more possibilities.
+`ID` can be `tc` for the type checker, `po` for the POG and `interpreter` for the interpreter. `TYPE` refers to the type of tests you want to override such as `module.sl` or `all`. You can check the `getPropertyID()` method on the various test cases to find out more possibilities.
 
-So, for example, to regenerate all type checker test results use `-Dtesting.tc.override.all`.
-Or, to regenerate all SL POG test results use `-Dtesting.po.override.sl`.
+So, for example, to regenerate all type checker test results use `-Dtesting.tc.override.module.sl`.
+Or, to regenerate all SL POG test results use `-Dtesting.po.override.all`.
 
 
 
