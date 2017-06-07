@@ -12,9 +12,9 @@ The framework works predominantly with parameterised tests. You define the basic
 The workflow for a test is:
 
 1. grab the source from its path
-* parse and type-check it to make an AST
-* process the AST to produce some result (proof obligations, interpreter results, generated code, etc.)
-* compare the produced result against a previously stored one
+1. parse and type-check it to make an AST
+1. process the AST to produce some result (proof obligations, interpreter results, generated code, etc.)
+1. compare the produced result against a previously stored one
 
 The primary test class in the framework (`ParamStandard`) automates steps 1-2, provides a mandatory hook for step 3 and an optional hook for step 4. This class should be adequate for writing most kinds of tests. However, there are a few alternatives for dealing with special cases:
 
