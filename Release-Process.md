@@ -151,6 +151,7 @@ Then it's a matter of triggering the _overture-master_ job on the buildserver an
     * `Overture-${RELEASE_VER}-linux.gtk.x86.zip`
     * `Overture-${RELEASE_VER}-linux.gtk.x86_64.zip`
     * `Overture-${RELEASE_VER}-macosx.cocoa.x86_64.zip`
+      * Make sure you sign this before uploading it
     * `Overture-${RELEASE_VER}-win32.win32.x86.zip`
     * `Overture-${RELEASE_VER}-win32.win32.x86_64.zip`
 * the *master* job pushes the `p2` repository to bintray.com making it show up in self-update
