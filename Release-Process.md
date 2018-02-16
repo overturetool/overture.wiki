@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-_Before you do anything with releases,_ you will need a login to access <http://oss.sonatype.org>; get it by signing up to their [issues tracker][sona-issues].  Once that's done, ask Kenneth Lausdahl or Luis Diogo Couto to submit a ticket there to have your userid granted rights to publish to the `org.overturetool` repository on Maven Central.  This [ticket](https://issues.sonatype.org/browse/OSSRH-12418) is a reasonable template for this.
+_Before you do anything with releases,_ you will need a login to access <http://oss.sonatype.org>; get it by signing up to their [issues tracker][sona-issues].  Once that's done, ask @peterwvj or @CThuleHansen to submit a ticket there to have your userid granted rights to publish to the `org.overturetool` repository on Maven Central.  This [ticket](https://issues.sonatype.org/browse/OSSRH-35910) is a reasonable template for this.
 
 You will need to set up GPG per the [Working with PGP Signatures][sona-gpg] page.
 
