@@ -10,6 +10,12 @@ The development branch should already be checked out after you clone. In case it
 git checkout development
 ~~~
 
+Finally, initialize all submodules:
+
+~~~
+git submodule update --init
+~~~
+
 ## Building the Tool
 The build system used is Maven and requires version 3.x. 
 
