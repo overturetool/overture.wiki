@@ -9,7 +9,7 @@
 
 ## Introduction
 
-This page describes the *old* release procedure, which consists of a number of manual steps. Although this approach in principle still does work it is recommended to use the release scripts, which can be found in [this repository](https://github.com/overturetool/overture-release-scripts). However, we do strongly recommend that you read this page in order to make sure you meet the requirements necessary to perform releases.
+This page describes the *old* release procedure, which consists of a number of manual steps. Although this approach in principle still does work it is recommended to use the release scripts, which can be found in [this repository](https://github.com/overturetool/overture-release-scripts). Irregardless, we do strongly recommend that you read this page in order to make sure you meet the requirements necessary to perform releases.
 
 ## Prerequisites
 
