@@ -1,3 +1,4 @@
+* [Introduction](#introduction)
 * [Prerequisites](#prerequisites)
 * [Ensuring that the codebase is ready](#ensuring-that-the-codebase-is-ready)
 * [Snapshot Deployment to Sonatype](#snapshot-deployment-to-sonatype)
@@ -5,6 +6,10 @@
 * [Releasing the IDE](#releasing-the-ide)
 * [Preparing the development branch for future development](#preparing-the-development-branch-for-future-development)
 * [Other things that need to be done](#other-things-that-need-to-be-done)
+
+## Introduction
+
+This page describe the *old* release procedure, which consists of a number of steps that must be manually performed in order to release the tool. Although this approach in principle does work it is recommended to use the release script, which can be found in [this repository](https://github.com/overturetool/overture-release-scripts).
 
 ## Prerequisites
 
