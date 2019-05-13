@@ -29,7 +29,7 @@ Finally, all commands are executed from the root of the working tree of the code
 
 ## Release Candidate
 
-Before performing an actual actual, it's necessary to produce a release candidate. The candidate is just the HEAD of `development` and builds for it can be grabbed from the build server. The release candidate then needs to be distributed internally via the core mailing list (overturetool-core@overturetool.org) for testing (usually a couple of weeks -- see https://github.com/overturetool/overture/issues/383). Once internal testing is cleared, you can proceed.
+Before performing an actual actual, it's necessary to produce a release candidate. The candidate is just the HEAD of `development` and builds for it can be grabbed from the build server. The release candidate then needs to be distributed internally via the core mailing list (overturetool-core@overturetool.org) for testing (usually a couple of weeks -- see https://github.com/overturetool/overture/wiki/UI-Testing-Checklist). Once internal testing is cleared, you can proceed.
 
 As a minimum it must be checked that the main features of the tool work - see [[UI Testing Checklist]].
 
