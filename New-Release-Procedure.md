@@ -2,7 +2,7 @@
 
 # Release procedure
 
-The following page describes the steps that must be taken when releasing the Overture tool. Please read all the steps *carefully* to familiarise yourself with the procedure before you perform the release. Note that this page is an updated version of the [old release procure](https://github.com/overturetool/overture/wiki/Old-Release-Process). Essentially, the new release procedure automates most of the release tasks using scripts and introduces some additional release steps.
+The following page describes the steps that must be taken when releasing the Overture tool. Please read all the steps *carefully* to familiarise yourself with the release procedure before you perform the release. Note that this page is an updated version of the [old release procure](https://github.com/overturetool/overture/wiki/Old-Release-Process). Essentially, the new release procedure automates most of the release tasks using scripts and introduces some additional release steps.
 
 ## Prerequisites
 
@@ -14,19 +14,19 @@ You will need access to Aarhus University's [public build server](https://build.
 
 Make sure you can post messages to the [Overture core](https://maillist.au.dk/mailman/listinfo/overturetool-core.eng) and [users](https://maillist.au.dk/mailman/listinfo/overture-users.eng) mailing lists maintained by Aarhus University.
 
-You need to obtain a certificate store to sign the release and configure your Maven settings (stored in the `settings.xml` file) correctly. The certificates used for signing Overture is available on [Aarhus University's Gitlab server](https://gitlab.au.dk/overture/certificates) so make sure you can access this repository. In particular, make sure your local `~/.m2/settings.xml` has the (filled-in version of) the skeleton settings are in the file `overture_settings.xml` in the repository.
+You need to obtain a certificate store to sign the release and configure your Maven settings (stored in the `settings.xml` file) correctly. The certificates used for signing Overture are available on [Aarhus University's Gitlab server](https://gitlab.au.dk/overture/certificates) so make sure you can access this repository. In particular, make sure your local `~/.m2/settings.xml` has the filled-in version of the skeleton settings in the file `overture_settings.xml` in the repository.
 
-The `pom.xml` files should occasionally be verified against [Sonatype's requirements for projects][sona-reqs].  If this is the first time you've done a release, it is strongly suggested that you check the requirements against the `pom.xml` files.  Even if everything checks out, it's a good exercise to familiarise yourself with the structure of the build.
+The `pom.xml` files should occasionally be verified against [Sonatype's requirements for projects](https://central.sonatype.org/pages/requirements.html).  If this is the first time you've done a release, it is strongly suggested that you check the requirements against the `pom.xml` files.  Even if everything checks out, it's a good exercise to familiarise yourself with the structure of the build.
 
-This guide assumes that the current development version is `${OLD_DEV_VER}`, the next release is `${RELEASE_VER}`, and the next development version is `${NEW_DEV_VER}`.  Note that the numbering scheme we use for development versions is `x.y.z-SNAPSHOT` where `z` is odd; and for release versions is `x.y.z` where `z` is even.  This constraint is an artefact of the interaction between Maven, Eclipse, and our particular build configuration.  We also use `${NEW_DEV_VER_PLAIN}` to mean the new development version without the `-SNAPSHOT` suffix.
+This guide assumes that the next release is `${RELEASE_VER}`, and the next development version is `${NEW_DEV_VER}`.  Note that the numbering scheme we use for development versions is `x.y.z-SNAPSHOT` where `z` is odd; and for release versions is `x.y.z` where `z` is even.  This constraint is an artefact of the interaction between Maven, Eclipse, and our particular build configuration.
 
 _Please reach out the one of the lead developers_ in case you can't access some of the resources needed to perform the release.
 
 ## Release Candidate
 
-The release candidate must be send out two or three weeks before the release date. This will allow for some time to test the tool and possibly send out a second release candidate, if needed. The release candidate is created by triggering the `overture-development` [build job](https://build.overture.au.dk/jenkins/view/Overture/job/overture-development/), which will automatically upload the release candidate to [this website](http://overture.au.dk/overture/development/). The release candidate must be announced via the `overturetool-core@overturetool.org` mailing list. Testers are encouraged to follow the [UI Testing Checklist](https://github.com/overturetool/overture/wiki/UI-Testing-Checklist).
+The release candidate must be send out two or three weeks before the release date. This will allow for some time to test the tool and possibly send out a second release candidate, if needed. The release candidate is created by triggering the [overture-development build job](https://build.overture.au.dk/jenkins/view/Overture/job/overture-development/), which will automatically upload the release candidate to [this website](http://overture.au.dk/overture/development/). The release candidate must be announced via the `overturetool-core@overturetool.org` mailing list. Testers are encouraged to follow the [UI Testing Checklist](https://github.com/overturetool/overture/wiki/UI-Testing-Checklist).
 
-## The release
+## The Release
 
 ### Updating the website examples and the user manual
 
@@ -36,19 +36,19 @@ Updating the website examples and making the most recent version of the user gui
 
 ### Creating the release note
 
-We will use the [github-fetch-milestone-issues.py](https://github.com/overturetool/overture-release-scripts/blob/master/github-fetch-milestone-issues.py) script to generate a template for the release note. Essentially, this script will generate a template, named `ReleaseNotes_${RELEASE_VER}.md` that must be updated to describe the changes since the last release. However, this script requires a Github access token. So for this to work please [create one](https://help.github.com/en/articles/creating-a-personal-access-token-for-the-command-line) and export it using an environment variable, for example by adding the following to your `~/.bashrc` file:
+We will use the [github-fetch-milestone-issues.py](https://github.com/overturetool/overture-release-scripts/blob/master/github-fetch-milestone-issues.py) script to generate a template for the release note. However, this script requires a Github access token. So for this to work please [create one](https://help.github.com/en/articles/creating-a-personal-access-token-for-the-command-line) and export it using an environment variable, for example by adding the following to your `~/.bashrc` file:
 
 ```bash
 export GITHUB_API_TOKEN = <your token>
 ```
 
-The script will generate release notes for all [closed milestones](https://github.com/overturetool/overture/milestones) (each milestone corresponds to a release version) for which a release note does not yet exist. So for the script to work please go to Github and close the [milestone](https://github.com/overturetool/overture/milestones) associated with version `${RELEASE_VER}`. Afterwards, move all [open issues](https://github.com/overturetool/overture/issues) to some other milestone associated with a future release. By doing this, the `${RELEASE_VER}` milestone. will only be associated with closed issued. Once that is done, download the [github-fetch-milestones-issues.py](https://github.com/overturetool/overture-release-scripts/blob/master/github-fetch-milestone-issues.py) script to the `documentation/releasenotes` folder contained in the root of the repository.
+The script will generate release notes (e.g. `ReleaseNotes_${RELEASE_VER}.md`) for all [closed milestones](https://github.com/overturetool/overture/milestones) (each milestone corresponds to a release version) for which a release note does not yet exist. So for the script to work please go to Github and close the [milestone](https://github.com/overturetool/overture/milestones) associated with version `${RELEASE_VER}`. Afterwards, move all [open issues](https://github.com/overturetool/overture/issues) to some other milestone associated with a future release. By doing this, the `${RELEASE_VER}` milestone. will only be associated with closed issued. Once that is done, download the [github-fetch-milestones-issues.py](https://github.com/overturetool/overture-release-scripts/blob/master/github-fetch-milestone-issues.py) script to the `documentation/releasenotes` folder.
 
 Now, execute the script and commit the generated release note to the repository.
 
 ### Specifying the release version
 
-Next, we will specify the release version and the next development versions. To to this, update the version numbers in the `overture.release.properties` to `${RELEASE_VER}` and `${NEW_DEV_VER}` and commit/push your pushes.
+Next, we will specify the release version and the next development version. To to this, update the version numbers in the `overture.release.properties` file to match `${RELEASE_VER}` and `${NEW_DEV_VER}` and commit/push your pushes.
 
 ### Releasing Overture to the Maven central
 
@@ -75,18 +75,18 @@ To release the IDE to BIntray, check out the `master` branch and merge the relea
 
 ### Creating the release on Github
 
-Next, we'll create a release on Github by:
+Next, we will announce the release on Github by:
 
-* Creating a [new release on GitHub](https://github.com/overturetool/overture/releases)
+* Drafting a [new release on GitHub](https://github.com/overturetool/overture/releases)
 * Adding the contents of the previously generated release note to the release page
-* Uploading the distribution files to the release page (`target/checkout/ide/product/target/products/*.zip`) and commandline jar (`target/checkout/core/commandline/target/Overture-${RELEASE_VER}.jar`) to the GitHub release.
+* Uploading the distribution files (`target/checkout/ide/product/target/products/*.zip`) and commandline jar (`target/checkout/core/commandline/target/Overture-${RELEASE_VER}.jar`) to the GitHub release.
  * `target/checkout/core/commandline/target`
     * `Overture-${RELEASE_VER}.jar`
  * `target/checkout/ide/product/target/product/`
     * `Overture-${RELEASE_VER}-linux.gtk.x86.zip`
     * `Overture-${RELEASE_VER}-linux.gtk.x86_64.zip`
     * `Overture-${RELEASE_VER}-macosx.cocoa.x86_64.zip`
-      * Make sure you __sign the Mac app_ before announcing the release
+      * Make sure you _sign the Mac app_ before announcing the release
     * `Overture-${RELEASE_VER}-win32.win32.x86.zip`
     * `Overture-${RELEASE_VER}-win32.win32.x86_64.zip`
  * Publish the release
