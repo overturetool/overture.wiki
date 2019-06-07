@@ -2,11 +2,11 @@
 
 # Release procedure
 
-The following page describes the steps that must be taken when releasing the Overture tool. Please read all the steps *carefully* to familiarise yourself with the procedure before you perform the release. Note that this page is an updated version of the [old release procure](https://github.com/overturetool/overture/wiki/Release-Process). Essentially, the new release procedure automates most of the release tasks using scripts and introduces some additional release steps.
+The following page describes the steps that must be taken when releasing the Overture tool. Please read all the steps *carefully* to familiarise yourself with the procedure before you perform the release. Note that this page is an updated version of the [old release procure](https://github.com/overturetool/overture/wiki/Old-Release-Process). Essentially, the new release procedure automates most of the release tasks using scripts and introduces some additional release steps.
 
 ## Prerequisites
 
-_Before you do anything with releases,_ you will need a login to access <http://oss.sonatype.org>; get it by signing up to their [issues tracker][sona-issues].  Once that's done, ask one of the *lead developers* (@peterwvj or @CThuleHansen) to submit a ticket there to have your user id granted rights to publish to the `org.overturetool` repository on the Maven Central.  This [ticket](https://issues.sonatype.org/browse/OSSRH-35910) is a reasonable template for this.
+_Before you do anything with releases,_ you will need a login to access <http://oss.sonatype.org>; get it by signing up to their [issues tracker](https://issues.sonatype.org/).  Once that's done, ask one of the *lead developers* (@peterwvj or @CThuleHansen) to submit a ticket there to have your user id granted rights to publish to the `org.overturetool` repository on the Maven Central.  This [ticket](https://issues.sonatype.org/browse/OSSRH-35910) is a reasonable template for this.
 
 You will need to set up GPG per the [Working with PGP Signatures](https://central.sonatype.org/pages/working-with-pgp-signatures.html) page.
 
