@@ -10,5 +10,5 @@ This material is mostly for Overture developers (present and future). If you are
 * Of the guides above, special mention goes to the [[Architecture Guide]]. It
   gives an overview of the various components of Overture and how they're
   connected. It's worth a read if you're new.
-* If you need to do a release of Overture, see [[Release Process]].
+* If you need to do a release of Overture, see [[New Release Procedure]].
 
