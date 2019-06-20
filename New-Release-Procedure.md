@@ -22,7 +22,7 @@ This guide assumes that the next release is `${RELEASE_VER}`, and the next devel
 
 _Please reach out the one of the lead developers_ in case you can't access some of the resources needed to perform the release.
 
-## Release Candidate
+## The Release Candidate
 
 The release candidate must be send out two or three weeks before the release date. This will allow for some time to test the tool and possibly send out a second release candidate, if needed. The release candidate is created by triggering the [overture-development build job](https://build.overture.au.dk/jenkins/view/Overture/job/overture-development/), which will automatically upload the release candidate to [this website](http://overture.au.dk/overture/development/). The release candidate must be announced via the `overturetool-core@overturetool.org` mailing list. Testers are encouraged to follow the [UI Testing Checklist](https://github.com/overturetool/overture/wiki/UI-Testing-Checklist).
 
