@@ -12,9 +12,9 @@ TOC
 
 Initial setup
 ---
-The first step is to ensure you have Eclipse properly configured. Overture requires that a few Ecipse plugins be installed so we will set those up first.
+The first step is to ensure you have Eclipse properly configured. Overture requires that a few Eclipse plugins be installed so we will set those up first.
 
-1. If you haven't already, download and install Eclipse 4.3, available at http://www.eclipse.org/downloads. 
+1. If you haven't already, download and install Eclipse 2019-12, available at http://www.eclipse.org/downloads. (You may want to skip the download installer and download a package directly. The  "Eclipse IDE for Eclipse Committers" works fine.) 
 * Start Eclipse and go to `Help` ==> `Install New Software...`. From there,
   install the plugins below. All plugins are installed from the update site for
   the downloaded version of Eclipse
@@ -62,16 +62,16 @@ Here are a few recommendations of which projects to import.
  * Unlike the core projects, IDE projects solve their dependencies through
    Eclipse so you will need to import a larger set of projects: the ones you
    want to work on and the ones that satisfy their dependencies.
- * `core`, `ui`, `builders.vdmj`, `parsers.vdmj`. These projects provide
+      * `core`, `ui`, `debug`, `builders.vdmj`, `parsers.vdmj`. These projects provide
    essential functionality that most other projects depend on. You almost
    always need them.
- * The dialect projects: `core`, `ui` and `debug` under `vdmsl`, `vdmpp` and
+      * The dialect projects: `core`, `ui` and `debug` under `vdmsl`, `vdmpp` and
    `vdmrt`. These projects provide basic functionalities (such as editor and
    debugger support) for each dialect. Import them depending on your dialect
    needs.
- * `product` and `platform` are necessary for running Overture in debug
+      * `product` and `platform` are necessary for running Overture in debug
    mode from withing Eclipse.
- * plugin projects such as `poviewer` or `uml2` should be imported on a per
+      * plugin projects such as `poviewer` or `uml2` should be imported on a per
    need basis. 
 
 ![Selecting leaf projects](devguides/figures/eclipsesetup/importselect.png)
