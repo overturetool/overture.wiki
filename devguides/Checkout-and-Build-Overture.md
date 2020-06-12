@@ -40,5 +40,11 @@ By default, Maven will only build the binaries for whatever platform you are cur
 mvn install -PWith-IDE -Pall-platforms
 ~~~
 
+## Build without tests and docs
 
-*Note: Overture is built using Java 7. Technically, you can build with Java 8 but this will cause test failures when building the Combinatorial Testing module. As long as you are aware of what you're doing, you can skip tests and Overture will build successfully.*
+Overture is built using Java 7. Technically, you can build with Java 8 but this will cause test failures when building the Combinatorial Testing module. As long as you are aware of what you're doing, you can skip tests and Overture will install successfully.
+
+```
+mvn -Dmaven.javadoc.skip=true -Dmaven.test.skip=true install 
+mvn -o -Dmaven.javadoc.skip=true -Dmaven.test.skip=true install -PWith-IDE
+```
