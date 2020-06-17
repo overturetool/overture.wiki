@@ -46,5 +46,5 @@ Overture is built using Java 7. Technically, you can build with Java 8 but this 
 
 ```
 mvn -Dmaven.javadoc.skip=true -Dmaven.test.skip=true install 
-mvn -o -Dmaven.javadoc.skip=true -Dmaven.test.skip=true install -PWith-IDE
+mvn -Dmaven.javadoc.skip=true -Dmaven.test.skip=true install -PWith-IDE
 ```
