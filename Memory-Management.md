@@ -42,7 +42,7 @@ The debug flags of JVM are not well documented. To see the list of available deb
 ```
 java -XX:+UnlockDiagnosticVMOptions -XX:+PrintFlagsFinal -version
 ```
-
+A brief explanation of these debug flags is available on the man page (`man java`) or [oracle website](https://www.oracle.com/java/technologies/javase/vmoptions-jsp.html).
 
 ---------------------
 ### Log Analysis
