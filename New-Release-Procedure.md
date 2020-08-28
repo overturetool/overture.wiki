@@ -85,11 +85,9 @@ Next, we will announce the release on Github by:
  * `target/checkout/core/commandline/target`
     * `Overture-${RELEASE_VER}.jar`
  * `target/checkout/ide/product/target/product/`
-    * `Overture-${RELEASE_VER}-linux.gtk.x86.zip`
     * `Overture-${RELEASE_VER}-linux.gtk.x86_64.zip`
     * `Overture-${RELEASE_VER}-macosx.cocoa.x86_64.zip`
       * Make sure you _sign the Mac app_ before announcing the release
-    * `Overture-${RELEASE_VER}-win32.win32.x86.zip`
     * `Overture-${RELEASE_VER}-win32.win32.x86_64.zip`
  * Publish the release
  
