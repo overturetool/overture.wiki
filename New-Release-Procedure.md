@@ -81,7 +81,7 @@ Next, we will announce the release on Github by:
 
 * Drafting a [new release on GitHub](https://github.com/overturetool/overture/releases)
 * Adding the contents of the previously generated release note to the release page
-* Uploading the distribution files (`target/checkout/ide/product/target/products/*.zip`) and commandline jar (`target/checkout/core/commandline/target/Overture-${RELEASE_VER}.jar`) to the GitHub release.
+* Uploading the distribution files (`target/checkout/ide/product/target/product/*.zip`) and commandline jar (`target/checkout/core/commandline/target/Overture-${RELEASE_VER}.jar`) to the GitHub release.
  * `target/checkout/core/commandline/target`
     * `Overture-${RELEASE_VER}.jar`
  * `target/checkout/ide/product/target/product/`
